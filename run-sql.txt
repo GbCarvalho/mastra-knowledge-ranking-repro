@@ -1,0 +1,4 @@
+486 pages, 4.4 M chars, 665 queries; proposed SQL = proposed-order.mjs on 665/665
+  shipped (lower() at query time)    median   86.3 ms   p90  109.4 ms
+  shipped, stored lowercase          median   46.5 ms   p90   65.0 ms
+  proposed, stored lowercase         median  111.0 ms   p90  122.7 ms

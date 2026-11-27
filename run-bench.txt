@@ -1,0 +1,120 @@
+486 doc pages, 327 queries
+
+synthetic · keyword (109 queries)                                                      top 3    MRR@10
+  today (LibSQLStore as shipped)                                           87%    0.778
+  today, mean of 200 tie orders                                            87%    0.766
+  proposed order                                                           94%    0.861
+  workspace BM25                                                           94%    0.845
+  LibSQL FTS5 bm25                                                         94%    0.848
+  LibSQL FTS5 bm25 (prefix terms)                                          94%    0.843
+
+synthetic · keyword (109 queries), ablation: each part of the proposal                 top 3    MRR@10
+  today + punctuation trim                                                 87%    0.773
+  rarity × field weight                                                    91%    0.808
+  + occurrences, length norm on every field                                89%    0.826
+  + coverage, length norm on every field                                   94%    0.863
+  + length norm only for body hits (proposed)                              94%    0.861
+  proposed without the punctuation trim                                    94%    0.861
+
+synthetic · keyword (109 queries), simpler alternatives                                top 3    MRR@10
+  today, English stopwords removed                                         88%    0.784
+  today, words in over half the pages dropped                              88%    0.767
+  today across the 200 tie orders: MRR@10 from 0.742 to 0.796
+  proposed − today (mean tie order), MRR@10: +0.096 [0.052, 0.143]; proposed better on 39, worse on 8, same on 62
+  median body of the top 3 (corpus median 5732 chars): today (LibSQLStore as shipped) 13054 · today, mean of 200 tie orders 13167 · proposed order 9586 · workspace BM25 8604 · LibSQL FTS5 bm25 8604 · LibSQL FTS5 bm25 (prefix terms) 8335
+
+synthetic · question (109 queries)                                                     top 3    MRR@10
+  today (LibSQLStore as shipped)                                           22%    0.204
+  today, mean of 200 tie orders                                            22%    0.201
+  proposed order                                                           67%    0.558
+  workspace BM25                                                           72%    0.637
+  LibSQL FTS5 bm25                                                         73%    0.657
+  LibSQL FTS5 bm25 (prefix terms)                                          73%    0.647
+
+synthetic · question (109 queries), ablation: each part of the proposal                top 3    MRR@10
+  today + punctuation trim                                                 26%    0.221
+  rarity × field weight                                                    55%    0.483
+  + occurrences, length norm on every field                                73%    0.625
+  + coverage, length norm on every field                                   69%    0.566
+  + length norm only for body hits (proposed)                              67%    0.558
+  proposed without the punctuation trim                                    63%    0.520
+
+synthetic · question (109 queries), simpler alternatives                               top 3    MRR@10
+  today, English stopwords removed                                         45%    0.383
+  today, words in over half the pages dropped                              29%    0.263
+  today across the 200 tie orders: MRR@10 from 0.194 to 0.208
+  proposed − today (mean tie order), MRR@10: +0.357 [0.288, 0.427]; proposed better on 73, worse on 7, same on 29
+  median body of the top 3 (corpus median 5732 chars): today (LibSQLStore as shipped) 35427 · today, mean of 200 tie orders 34159 · proposed order 16584 · workspace BM25 12384 · LibSQL FTS5 bm25 11610 · LibSQL FTS5 bm25 (prefix terms) 11388
+
+synthetic · paraphrase (109 queries)                                                   top 3    MRR@10
+  today (LibSQLStore as shipped)                                            9%    0.086
+  today, mean of 200 tie orders                                             9%    0.074
+  proposed order                                                           19%    0.175
+  workspace BM25                                                           33%    0.293
+  LibSQL FTS5 bm25                                                         32%    0.298
+  LibSQL FTS5 bm25 (prefix terms)                                          28%    0.239
+
+synthetic · paraphrase (109 queries), ablation: each part of the proposal              top 3    MRR@10
+  today + punctuation trim                                                 10%    0.086
+  rarity × field weight                                                    14%    0.130
+  + occurrences, length norm on every field                                23%    0.202
+  + coverage, length norm on every field                                   19%    0.175
+  + length norm only for body hits (proposed)                              19%    0.175
+  proposed without the punctuation trim                                    20%    0.162
+
+synthetic · paraphrase (109 queries), simpler alternatives                             top 3    MRR@10
+  today, English stopwords removed                                         14%    0.118
+  today, words in over half the pages dropped                              11%    0.091
+  today across the 200 tie orders: MRR@10 from 0.060 to 0.089
+  proposed − today (mean tie order), MRR@10: +0.101 [0.060, 0.146]; proposed better on 31, worse on 4, same on 74
+  median body of the top 3 (corpus median 5732 chars): today (LibSQLStore as shipped) 34759 · today, mean of 200 tie orders 34289 · proposed order 17712 · workspace BM25 16596 · LibSQL FTS5 bm25 15769 · LibSQL FTS5 bm25 (prefix terms) 15769
+
+486 doc pages, 338 queries
+
+real · user's question (169 queries)                                                   answer in top 5   nDCG@5   ungraded top-5 slots
+  today (LibSQLStore as shipped)                                          38.6% of 114     0.253    0.0%
+  today, mean of 200 tie orders                                           38.9% of 114     0.251    4.6%
+  proposed order                                                          66.7% of 114     0.508    0.0%
+  workspace BM25                                                          72.8% of 114     0.548    0.0%
+  LibSQL FTS5 bm25                                                        69.3% of 114     0.495    0.0%
+  LibSQL FTS5 bm25 (prefix terms)                                         68.4% of 114     0.483    0.0%
+
+real · user's question (169 queries), ablation: each part of the proposal              answer in top 5   nDCG@5   ungraded top-5 slots
+  today + punctuation trim                                                39.5% of 114     0.258    6.4%
+  rarity × field weight                                                   63.2% of 114     0.447    0.0%
+  + occurrences, length norm on every field                               70.2% of 114     0.550    0.1%
+  + coverage, length norm on every field                                  66.7% of 114     0.510    0.0%
+  + length norm only for body hits (proposed)                             66.7% of 114     0.508    0.0%
+  proposed without the punctuation trim                                   62.3% of 114     0.457    2.6%
+
+real · user's question (169 queries), simpler alternatives                             answer in top 5   nDCG@5   ungraded top-5 slots
+  today, English stopwords removed                                        48.2% of 114     0.327    6.6%
+  today, words in over half the pages dropped                             43.9% of 114     0.299    8.9%
+  today across the 200 tie orders: answer in top 5 from 36.0 to 41.2
+  proposed − today (mean tie order), answer in top 5: +0.278 [0.194, 0.362]; proposed better on 35, worse on 2, same on 77
+  proposed − today (mean tie order), nDCG@5: +0.257 [0.219, 0.297]; proposed better on 135, worse on 22, same on 12
+  median body of the top 3 (corpus median 5732 chars): today (LibSQLStore as shipped) 36868 · today, mean of 200 tie orders 33887 · proposed order 18505 · workspace BM25 15769 · LibSQL FTS5 bm25 13054 · LibSQL FTS5 bm25 (prefix terms) 13054
+
+real · agent query (169 queries)                                                       answer in top 5   nDCG@5   ungraded top-5 slots
+  today (LibSQLStore as shipped)                                          66.7% of 114     0.479    0.0%
+  today, mean of 200 tie orders                                           70.8% of 114     0.483    7.8%
+  proposed order                                                          83.3% of 114     0.664    0.0%
+  workspace BM25                                                          82.5% of 114     0.642    0.0%
+  LibSQL FTS5 bm25                                                        78.9% of 114     0.603    0.0%
+  LibSQL FTS5 bm25 (prefix terms)                                         75.4% of 114     0.578    0.0%
+
+real · agent query (169 queries), ablation: each part of the proposal                  answer in top 5   nDCG@5   ungraded top-5 slots
+  today + punctuation trim                                                67.5% of 114     0.481    0.1%
+  rarity × field weight                                                   81.6% of 114     0.617    0.0%
+  + occurrences, length norm on every field                               79.8% of 114     0.675    0.0%
+  + coverage, length norm on every field                                  83.3% of 114     0.665    0.0%
+  + length norm only for body hits (proposed)                             83.3% of 114     0.664    0.0%
+  proposed without the punctuation trim                                   83.3% of 114     0.665    0.0%
+
+real · agent query (169 queries), simpler alternatives                                 answer in top 5   nDCG@5   ungraded top-5 slots
+  today, English stopwords removed                                        71.1% of 114     0.485    0.1%
+  today, words in over half the pages dropped                             66.7% of 114     0.458    3.2%
+  today across the 200 tie orders: answer in top 5 from 67.5 to 73.7
+  proposed − today (mean tie order), answer in top 5: +0.126 [0.048, 0.206]; proposed better on 27, worse on 10, same on 77
+  proposed − today (mean tie order), nDCG@5: +0.181 [0.143, 0.220]; proposed better on 130, worse on 29, same on 10
+  median body of the top 3 (corpus median 5732 chars): today (LibSQLStore as shipped) 21921 · today, mean of 200 tie orders 22883 · proposed order 13054 · workspace BM25 11564 · LibSQL FTS5 bm25 11317 · LibSQL FTS5 bm25 (prefix terms) 11564

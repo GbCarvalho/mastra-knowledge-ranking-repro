@@ -1,0 +1,1964 @@
+[
+ {
+  "id": "s0-keyword",
+  "query": "code mode remote E2B sandbox transport",
+  "style": "synthetic \u00b7 keyword",
+  "page": "docs-agents-code-mode"
+ },
+ {
+  "id": "s0-question",
+  "query": "My agent's generated code needs to run in an E2B micro-VM instead of locally, but the host file paths don't exist there. What do I configure?",
+  "style": "synthetic \u00b7 question",
+  "page": "docs-agents-code-mode"
+ },
+ {
+  "id": "s0-paraphrase",
+  "query": "I want model-written orchestration scripts to execute inside a cloud virtual machine rather than on my own server, but the script file can't be found there. How do I fix this?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "docs-agents-code-mode"
+ },
+ {
+  "id": "s1-keyword",
+  "query": "experiment tool mocks unmocked policy deny",
+  "style": "synthetic \u00b7 keyword",
+  "page": "docs-evals-experiments"
+ },
+ {
+  "id": "s1-question",
+  "query": "How can I stop an agent from making real side-effecting tool calls during a dataset evaluation run and make results deterministic?",
+  "style": "synthetic \u00b7 question",
+  "page": "docs-evals-experiments"
+ },
+ {
+  "id": "s1-paraphrase",
+  "query": "I'm testing an assistant against saved test cases and want its external actions replaced with canned responses so nothing real happens and outputs stay repeatable.",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "docs-evals-experiments"
+ },
+ {
+  "id": "s2-keyword",
+  "query": "working memory schema merge null delete",
+  "style": "synthetic \u00b7 keyword",
+  "page": "docs-memory-working-memory"
+ },
+ {
+  "id": "s2-question",
+  "query": "When working memory is defined with a schema, how do I remove one stored field and what happens to array values on update?",
+  "style": "synthetic \u00b7 question",
+  "page": "docs-memory-working-memory"
+ },
+ {
+  "id": "s2-paraphrase",
+  "query": "My assistant keeps a structured JSON profile about each person. How do partial updates combine with existing data, and how can I erase a single property?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "docs-memory-working-memory"
+ },
+ {
+  "id": "s3-keyword",
+  "query": "Studio subpath base path nginx",
+  "style": "synthetic \u00b7 keyword",
+  "page": "docs-studio-deployment"
+ },
+ {
+  "id": "s3-question",
+  "query": "I'm serving the standalone Studio UI behind a reverse proxy under a path prefix and the assets break. Which environment variable fixes it?",
+  "style": "synthetic \u00b7 question",
+  "page": "docs-studio-deployment"
+ },
+ {
+  "id": "s3-paraphrase",
+  "query": "My admin web UI sits behind a proxy at a folder-style URL instead of the root and its scripts and styles fail to load. What setting do I need?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "docs-studio-deployment"
+ },
+ {
+  "id": "s4-keyword",
+  "query": "Teams bot credentials encryption key rotate",
+  "style": "synthetic \u00b7 keyword",
+  "page": "integrations-channels-teams"
+ },
+ {
+  "id": "s4-question",
+  "query": "After rotating my platform access token, my Teams bot credentials can't be read anymore. Why does that happen and how do I recover?",
+  "style": "synthetic \u00b7 question",
+  "page": "integrations-channels-teams"
+ },
+ {
+  "id": "s4-paraphrase",
+  "query": "My chat bot for the workplace messaging app stopped working after I changed an access token, and its saved secrets are unreadable. What caused this and what is the fix?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "integrations-channels-teams"
+ },
+ {
+  "id": "s5-keyword",
+  "query": "LangSmith threads session id grouping",
+  "style": "synthetic \u00b7 keyword",
+  "page": "integrations-observability-langsmith"
+ },
+ {
+  "id": "s5-question",
+  "query": "How do I get multiple conversation turns to show up as one conversation thread in LangSmith traces?",
+  "style": "synthetic \u00b7 question",
+  "page": "integrations-observability-langsmith"
+ },
+ {
+  "id": "s5-paraphrase",
+  "query": "I send traces to a monitoring tool and want each back-and-forth chat to be grouped together as a single conversation. What identifier controls that grouping?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "integrations-observability-langsmith"
+ },
+ {
+  "id": "s6-keyword",
+  "query": "Google RBAC getUserKey other auth provider",
+  "style": "synthetic \u00b7 keyword",
+  "page": "reference-auth-google"
+ },
+ {
+  "id": "s6-question",
+  "query": "Can I map Google Workspace groups to permissions while logging users in with Auth0, and how do I tell it which user to look up?",
+  "style": "synthetic \u00b7 question",
+  "page": "reference-auth-google"
+ },
+ {
+  "id": "s6-paraphrase",
+  "query": "I log in with a different identity service but want company group membership to decide what people may do. How do I tell the system which person to look up?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "reference-auth-google"
+ },
+ {
+  "id": "s7-keyword",
+  "query": "createExperiment idempotent id conflict",
+  "style": "synthetic \u00b7 keyword",
+  "page": "reference-datasets-createExperiment"
+ },
+ {
+  "id": "s7-question",
+  "query": "If my workflow activity retries creating an experiment with the same id, will it make a duplicate or throw an error?",
+  "style": "synthetic \u00b7 question",
+  "page": "reference-datasets-createExperiment"
+ },
+ {
+  "id": "s7-paraphrase",
+  "query": "My orchestrator may repeat the setup call for an evaluation run after a failure. Will reusing my own identifier create a second run, or when does it complain?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "reference-datasets-createExperiment"
+ },
+ {
+  "id": "s8-keyword",
+  "query": "scorer return not scorable no score",
+  "style": "synthetic \u00b7 keyword",
+  "page": "reference-evals-create-scorer"
+ },
+ {
+  "id": "s8-question",
+  "query": "In a custom scorer, how can I skip scoring for an input that doesn't apply instead of returning a number?",
+  "style": "synthetic \u00b7 question",
+  "page": "reference-evals-create-scorer"
+ },
+ {
+  "id": "s8-paraphrase",
+  "query": "My custom grading function sometimes receives cases it can't judge. How do I finish without giving any grade rather than returning a fake value?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "reference-evals-create-scorer"
+ },
+ {
+  "id": "s9-keyword",
+  "query": "listThreads metadata filter AND logic",
+  "style": "synthetic \u00b7 keyword",
+  "page": "reference-memory-listThreads"
+ },
+ {
+  "id": "s9-question",
+  "query": "When I filter threads by two metadata keys, does a thread need to match both or just one of them?",
+  "style": "synthetic \u00b7 question",
+  "page": "reference-memory-listThreads"
+ },
+ {
+  "id": "s9-paraphrase",
+  "query": "I'm searching saved conversations by several tags at once. Do results have to satisfy every tag, or any of them?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "reference-memory-listThreads"
+ },
+ {
+  "id": "s10-keyword",
+  "query": "file upload processor sandbox path sha256",
+  "style": "synthetic \u00b7 keyword",
+  "page": "reference-processors-file-upload-processor"
+ },
+ {
+  "id": "s10-question",
+  "query": "Where in the sandbox does an uploaded user file end up, and does it keep its original filename?",
+  "style": "synthetic \u00b7 question",
+  "page": "reference-processors-file-upload-processor"
+ },
+ {
+  "id": "s10-paraphrase",
+  "query": "When a user attaches a document and it is copied into the agent's working environment, what location and name does it get, and is the original name preserved?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "reference-processors-file-upload-processor"
+ },
+ {
+  "id": "s11-keyword",
+  "query": "unix socket pubsub broker election failover",
+  "style": "synthetic \u00b7 keyword",
+  "page": "reference-pubsub-unix-socket-pubsub"
+ },
+ {
+  "id": "s11-question",
+  "query": "What happens to the other processes sharing a local event stream when the process acting as the broker shuts down?",
+  "style": "synthetic \u00b7 question",
+  "page": "reference-pubsub-unix-socket-pubsub"
+ },
+ {
+  "id": "s11-paraphrase",
+  "query": "Several programs on one machine share messages through a single coordinator program. If that coordinator quits, how does another one take over?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "reference-pubsub-unix-socket-pubsub"
+ },
+ {
+  "id": "s12-keyword",
+  "query": "resumeStream forEachIndex suspended iteration",
+  "style": "synthetic \u00b7 keyword",
+  "page": "reference-streaming-workflows-resumeStream"
+ },
+ {
+  "id": "s12-question",
+  "query": "How do I resume only one suspended item of a foreach loop in a workflow instead of all of them?",
+  "style": "synthetic \u00b7 question",
+  "page": "reference-streaming-workflows-resumeStream"
+ },
+ {
+  "id": "s12-paraphrase",
+  "query": "A paused batch step has several paused items, and I want to continue just a single one with its own input while the others stay paused. How?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "reference-streaming-workflows-resumeStream"
+ },
+ {
+  "id": "s13-keyword",
+  "query": "getWorkflowRunById in-memory state no storage",
+  "style": "synthetic \u00b7 keyword",
+  "page": "reference-workflows-run-methods-startAsync"
+ },
+ {
+  "id": "s13-question",
+  "query": "After starting a background workflow run, why does checking its state show no result and empty steps?",
+  "style": "synthetic \u00b7 question",
+  "page": "reference-workflows-run-methods-startAsync"
+ },
+ {
+  "id": "s13-paraphrase",
+  "query": "I launched a job without waiting and later asked for its status, but the answer has no outcome and no step details. What could be missing in my setup?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "reference-workflows-run-methods-startAsync"
+ },
+ {
+  "id": "s14-keyword",
+  "query": "retrieve agent from Mastra instance shared services",
+  "style": "synthetic \u00b7 keyword",
+  "page": "docs-agents-overview"
+ },
+ {
+  "id": "s14-question",
+  "query": "Why should I fetch my agent from the Mastra instance instead of importing it directly, and what do I lose otherwise?",
+  "style": "synthetic \u00b7 question",
+  "page": "docs-agents-overview"
+ },
+ {
+  "id": "s14-paraphrase",
+  "query": "What is the downside of using the agent object straight from its file rather than getting it through the main app object with shared storage and logging?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "docs-agents-overview"
+ },
+ {
+  "id": "s15-keyword",
+  "query": "runEvals target mastra getAgent scores not persisted",
+  "style": "synthetic \u00b7 keyword",
+  "page": "docs-evals-running-in-ci"
+ },
+ {
+  "id": "s15-question",
+  "query": "Why aren't my eval scores saved and why do registry lookups inside tools fail when I pass an imported agent to the test run?",
+  "style": "synthetic \u00b7 question",
+  "page": "docs-evals-running-in-ci"
+ },
+ {
+  "id": "s15-paraphrase",
+  "query": "My automated quality checks in the build pipeline lose results and lookups of other agents break when I pass the agent I imported by hand. What causes this?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "docs-evals-running-in-ci"
+ },
+ {
+  "id": "s16-keyword",
+  "query": "which storage supports metrics",
+  "style": "synthetic \u00b7 keyword",
+  "page": "docs-observability-metrics-overview"
+ },
+ {
+  "id": "s16-question",
+  "query": "Which storage backends can I use to store and query metrics, and which databases do not support them at all?",
+  "style": "synthetic \u00b7 question",
+  "page": "docs-observability-metrics-overview"
+ },
+ {
+  "id": "s16-paraphrase",
+  "query": "I want charts of latency and spending over time; which databases can hold that data, and which common ones cannot store it?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "docs-observability-metrics-overview"
+ },
+ {
+  "id": "s17-keyword",
+  "query": "studio models panel changes lost restart",
+  "style": "synthetic \u00b7 keyword",
+  "page": "docs-studio-overview"
+ },
+ {
+  "id": "s17-question",
+  "query": "I changed an agent's fallback model order in the Studio panel but it reset after restarting the server. How do I make it persist?",
+  "style": "synthetic \u00b7 question",
+  "page": "docs-studio-overview"
+ },
+ {
+  "id": "s17-paraphrase",
+  "query": "After I reordered the backup models for my agent in the web dev UI, the change vanished when I restarted. What setup keeps those edits?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "docs-studio-overview"
+ },
+ {
+  "id": "s18-keyword",
+  "query": "DuckDB production ephemeral filesystem",
+  "style": "synthetic \u00b7 keyword",
+  "page": "integrations-databases-duckdb"
+ },
+ {
+  "id": "s18-question",
+  "query": "Can I use the embedded analytics database for observability in production on Heroku or serverless containers, and what should I use instead?",
+  "style": "synthetic \u00b7 question",
+  "page": "integrations-databases-duckdb"
+ },
+ {
+  "id": "s18-paraphrase",
+  "query": "Is the file-based in-process database for traces safe to deploy on hosting platforms where disk is wiped, or is there a better production choice?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "integrations-databases-duckdb"
+ },
+ {
+  "id": "s19-keyword",
+  "query": "self-hosted Firecrawl apiUrl",
+  "style": "synthetic \u00b7 keyword",
+  "page": "integrations-tools-firecrawl"
+ },
+ {
+  "id": "s19-question",
+  "query": "How do I point my web scraping tool at a Firecrawl server running locally on my own machine instead of the hosted service?",
+  "style": "synthetic \u00b7 question",
+  "page": "integrations-tools-firecrawl"
+ },
+ {
+  "id": "s19-paraphrase",
+  "query": "I run the page-to-markdown service on my own computer. How do I tell my agent's scraping tool to talk to that address instead of the cloud?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "integrations-tools-firecrawl"
+ },
+ {
+  "id": "s20-keyword",
+  "query": "Supabase auth authorizeUser isAdmin",
+  "style": "synthetic \u00b7 keyword",
+  "page": "reference-auth-supabase"
+ },
+ {
+  "id": "s20-question",
+  "query": "By default who is allowed through when I use Supabase authentication with my server, and how can I change that rule?",
+  "style": "synthetic \u00b7 question",
+  "page": "reference-auth-supabase"
+ },
+ {
+  "id": "s20-paraphrase",
+  "query": "Logged in users get rejected by my login provider integration unless some admin flag is set in a table. How can I replace that access check?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "reference-auth-supabase"
+ },
+ {
+  "id": "s21-keyword",
+  "query": "finalize experiment skippedCount failedCount",
+  "style": "synthetic \u00b7 keyword",
+  "page": "reference-datasets-finalizeExperiment"
+ },
+ {
+  "id": "s21-question",
+  "query": "When I finish an experiment, how are failed and skipped items counted, and what happens if I finalize it a second time?",
+  "style": "synthetic \u00b7 question",
+  "page": "reference-datasets-finalizeExperiment"
+ },
+ {
+  "id": "s21-paraphrase",
+  "query": "After wrapping up a test run, how does the system decide an item was skipped versus failed, and is it safe to call the closing step twice?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "reference-datasets-finalizeExperiment"
+ },
+ {
+  "id": "s22-keyword",
+  "query": "runEvals gates threshold verdict",
+  "style": "synthetic \u00b7 keyword",
+  "page": "reference-evals-run-evals"
+ },
+ {
+  "id": "s22-question",
+  "query": "How do I make a batch evaluation fail hard on certain checks but only warn when a quality score is below a minimum?",
+  "style": "synthetic \u00b7 question",
+  "page": "reference-evals-run-evals"
+ },
+ {
+  "id": "s22-paraphrase",
+  "query": "I want some checks to be strict pass or fail and others to just flag low quality in my test run. How do the result statuses work?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "reference-evals-run-evals"
+ },
+ {
+  "id": "s23-keyword",
+  "query": "wait background memory work before closing store",
+  "style": "synthetic \u00b7 keyword",
+  "page": "reference-memory-settled"
+ },
+ {
+  "id": "s23-question",
+  "query": "My tests crash with database errors after the agent finishes because the connection closes too early. How do I wait for leftover memory work?",
+  "style": "synthetic \u00b7 question",
+  "page": "reference-memory-settled"
+ },
+ {
+  "id": "s23-paraphrase",
+  "query": "Some cleanup keeps running after my assistant reply returns and breaks when I shut down the database. How can I wait until all of it is done?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "reference-memory-settled"
+ },
+ {
+  "id": "s24-keyword",
+  "query": "minProbability abstains no distribution",
+  "style": "synthetic \u00b7 keyword",
+  "page": "reference-processors-model-selection-processor"
+ },
+ {
+  "id": "s24-question",
+  "query": "After I set a confidence threshold on my cost-routing processor it never switches to the cheaper model. Why does it abstain every time?",
+  "style": "synthetic \u00b7 question",
+  "page": "reference-processors-model-selection-processor"
+ },
+ {
+  "id": "s24-paraphrase",
+  "query": "I required a minimum confidence before downgrading to a cheaper model but it now always keeps the expensive one. What could be causing that?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "reference-processors-model-selection-processor"
+ },
+ {
+  "id": "s25-keyword",
+  "query": "embedV4 specification version AI SDK",
+  "style": "synthetic \u00b7 keyword",
+  "page": "reference-rag-embeddings"
+ },
+ {
+  "id": "s25-question",
+  "query": "Which embedding helper do I call for a provider from AI SDK version 7, and how do SDK versions map to specification versions?",
+  "style": "synthetic \u00b7 question",
+  "page": "reference-rag-embeddings"
+ },
+ {
+  "id": "s25-paraphrase",
+  "query": "My vector-generation function complains about the model version. How do the SDK major versions line up with the model interface versions and function names?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "reference-rag-embeddings"
+ },
+ {
+  "id": "s26-keyword",
+  "query": "resume multi-select string array",
+  "style": "synthetic \u00b7 keyword",
+  "page": "reference-tools-ask-user-tool"
+ },
+ {
+  "id": "s26-question",
+  "query": "How do I send back the answers when the agent asked the user a multiple choice question and paused for input?",
+  "style": "synthetic \u00b7 question",
+  "page": "reference-tools-ask-user-tool"
+ },
+ {
+  "id": "s26-paraphrase",
+  "query": "My assistant stopped to ask someone to pick several choices from a list. What do I pass to continue the paused run with their picks?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "reference-tools-ask-user-tool"
+ },
+ {
+  "id": "s27-keyword",
+  "query": "workflow agent step structured output schema",
+  "style": "synthetic \u00b7 keyword",
+  "page": "reference-workflows-workflow-methods-agent"
+ },
+ {
+  "id": "s27-question",
+  "query": "How can an agent step in my workflow return a typed object with a list instead of just a text string for the next step?",
+  "style": "synthetic \u00b7 question",
+  "page": "reference-workflows-workflow-methods-agent"
+ },
+ {
+  "id": "s27-paraphrase",
+  "query": "Instead of plain text coming out of the language-model step in my pipeline, I want a validated shape that following steps can use safely. How?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "reference-workflows-workflow-methods-agent"
+ },
+ {
+  "id": "s28-keyword",
+  "query": "tool output validation warn retry",
+  "style": "synthetic \u00b7 keyword",
+  "page": "docs-agents-tools"
+ },
+ {
+  "id": "s28-question",
+  "query": "My tool already placed an order but the result failed schema validation and the agent retried it. How do I stop the retry?",
+  "style": "synthetic \u00b7 question",
+  "page": "docs-agents-tools"
+ },
+ {
+  "id": "s28-paraphrase",
+  "query": "A function the agent calls already did its real-world action, but the returned data did not match the expected shape and the model tries again. How can I make it only log a warning?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "docs-agents-tools"
+ },
+ {
+  "id": "s29-keyword",
+  "query": "temporary context not saved memory",
+  "style": "synthetic \u00b7 keyword",
+  "page": "docs-guides-context-engineering"
+ },
+ {
+  "id": "s29-question",
+  "query": "How can I give the agent background information for a single response without it being saved into the conversation history or memory?",
+  "style": "synthetic \u00b7 question",
+  "page": "docs-guides-context-engineering"
+ },
+ {
+  "id": "s29-paraphrase",
+  "query": "I want the model to see some extra facts for just one reply, but not have them stored in the chat record for later turns. What is the way to do that?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "docs-guides-context-engineering"
+ },
+ {
+  "id": "s30-keyword",
+  "query": "workspace write approval bypass execute_command",
+  "style": "synthetic \u00b7 keyword",
+  "page": "docs-sandbox-filesystem"
+ },
+ {
+  "id": "s30-question",
+  "query": "If I require approval for the agent's file write tool, can it still modify the same mounted files by running shell commands?",
+  "style": "synthetic \u00b7 question",
+  "page": "docs-sandbox-filesystem"
+ },
+ {
+  "id": "s30-paraphrase",
+  "query": "I put a confirmation step on the agent saving files, but worry it can still change those same files through its terminal commands. Does the approval cover both?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "docs-sandbox-filesystem"
+ },
+ {
+  "id": "s31-keyword",
+  "query": "dynamic workflow lost after restart",
+  "style": "synthetic \u00b7 keyword",
+  "page": "docs-workflows-dynamic-workflows"
+ },
+ {
+  "id": "s31-question",
+  "query": "I add a workflow definition at runtime with addDynamicWorkflow, but it disappears after the server restarts. What storage do I need so it persists?",
+  "style": "synthetic \u00b7 question",
+  "page": "docs-workflows-dynamic-workflows"
+ },
+ {
+  "id": "s31-paraphrase",
+  "query": "A workflow I registered from JSON while the app was running vanishes after a reboot of the process. What do I need configured so it is kept?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "docs-workflows-dynamic-workflows"
+ },
+ {
+  "id": "s32-keyword",
+  "query": "MongoDB disable automatic init",
+  "style": "synthetic \u00b7 keyword",
+  "page": "integrations-databases-mongodb"
+ },
+ {
+  "id": "s32-question",
+  "query": "How do I stop Mastra from creating MongoDB collections automatically on startup and run the initialization myself in my deployment pipeline?",
+  "style": "synthetic \u00b7 question",
+  "page": "integrations-databases-mongodb"
+ },
+ {
+  "id": "s32-paraphrase",
+  "query": "I want my database setup to happen explicitly during deployment rather than at app start. How do I turn off the automatic table or collection creation and trigger it by hand?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "integrations-databases-mongodb"
+ },
+ {
+  "id": "s33-keyword",
+  "query": "keep coding agent process alive between prompts",
+  "style": "synthetic \u00b7 keyword",
+  "page": "reference-acp-acp-agent"
+ },
+ {
+  "id": "s33-question",
+  "query": "How can I make the external coding agent process shut down after every prompt instead of staying running between requests?",
+  "style": "synthetic \u00b7 question",
+  "page": "reference-acp-acp-agent"
+ },
+ {
+  "id": "s33-paraphrase",
+  "query": "A subagent that wraps a command-line coding tool keeps its process open after answering. How do I make it exit once each request is finished?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "reference-acp-acp-agent"
+ },
+ {
+  "id": "s34-keyword",
+  "query": "classifier questions constructor or per call",
+  "style": "synthetic \u00b7 keyword",
+  "page": "reference-classifier-classifier"
+ },
+ {
+  "id": "s34-question",
+  "query": "Can I define the classification questions both when creating the classifier and again when calling decide, or must I choose one?",
+  "style": "synthetic \u00b7 question",
+  "page": "reference-classifier-classifier"
+ },
+ {
+  "id": "s34-paraphrase",
+  "query": "I set my list of questions up front on the object that makes decisions, and now want to pass different ones on a single call. Is mixing the two allowed?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "reference-classifier-classifier"
+ },
+ {
+  "id": "s35-keyword",
+  "query": "filter experiments by agent version",
+  "style": "synthetic \u00b7 keyword",
+  "page": "reference-datasets-listExperiments"
+ },
+ {
+  "id": "s35-question",
+  "query": "How do I list only the dataset experiments that were run against a particular version of my agent so I can compare baseline and variant?",
+  "style": "synthetic \u00b7 question",
+  "page": "reference-datasets-listExperiments"
+ },
+ {
+  "id": "s35-paraphrase",
+  "query": "I want to see past test runs on a collection of examples limited to one release of my assistant, to compare an old setup with a new one. How do I filter?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "reference-datasets-listExperiments"
+ },
+ {
+  "id": "s36-keyword",
+  "query": "observability.ts precedence over code registration",
+  "style": "synthetic \u00b7 keyword",
+  "page": "reference-file-based-agents-observability"
+ },
+ {
+  "id": "s36-question",
+  "query": "If I configure tracing both in an observability.ts file and in my Mastra instance code, which configuration wins?",
+  "style": "synthetic \u00b7 question",
+  "page": "reference-file-based-agents-observability"
+ },
+ {
+  "id": "s36-paraphrase",
+  "query": "My project has a tracing setup file and also a setup written directly in the main application code. When both exist, which one is actually used?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "reference-file-based-agents-observability"
+ },
+ {
+  "id": "s37-keyword",
+  "query": "delete feedback records limit",
+  "style": "synthetic \u00b7 keyword",
+  "page": "reference-observability-feedback"
+ },
+ {
+  "id": "s37-question",
+  "query": "How many feedback records can I remove in one call, and what happens if some of the ids I pass do not exist?",
+  "style": "synthetic \u00b7 question",
+  "page": "reference-observability-feedback"
+ },
+ {
+  "id": "s37-paraphrase",
+  "query": "I want to erase user ratings and comments in bulk by their identifiers. Is there a cap per request, and does it fail on unknown identifiers?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "reference-observability-feedback"
+ },
+ {
+  "id": "s38-keyword",
+  "query": "processor receive custom data chunks",
+  "style": "synthetic \u00b7 keyword",
+  "page": "reference-processors-processor-interface"
+ },
+ {
+  "id": "s38-question",
+  "query": "My tool emits custom data chunks with writer.custom, but my output stream processor never sees them. How do I make it receive those chunks?",
+  "style": "synthetic \u00b7 question",
+  "page": "reference-processors-processor-interface"
+ },
+ {
+  "id": "s38-paraphrase",
+  "query": "Custom progress messages sent from a tool while it runs are not reaching my code that inspects streamed output. What switch lets that code see them?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "reference-processors-processor-interface"
+ },
+ {
+  "id": "s39-keyword",
+  "query": "MongoDB hybrid search vector full text",
+  "style": "synthetic \u00b7 keyword",
+  "page": "reference-rag-vector-databases"
+ },
+ {
+  "id": "s39-question",
+  "query": "How do I combine semantic vector search with keyword full-text search in a single MongoDB query, and which database version is required?",
+  "style": "synthetic \u00b7 question",
+  "page": "reference-rag-vector-databases"
+ },
+ {
+  "id": "s39-paraphrase",
+  "query": "I want one query that mixes meaning-based similarity and exact word matching on my stored embeddings in a document database. What setup and minimum server version does that need?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "reference-rag-vector-databases"
+ },
+ {
+  "id": "s40-keyword",
+  "query": "graph rag metadata text field",
+  "style": "synthetic \u00b7 keyword",
+  "page": "reference-tools-graph-rag-tool"
+ },
+ {
+  "id": "s40-question",
+  "query": "My graph retrieval tool returns empty context. Under which metadata field do I need to store the chunk text when upserting vectors?",
+  "style": "synthetic \u00b7 question",
+  "page": "reference-tools-graph-rag-tool"
+ },
+ {
+  "id": "s40-paraphrase",
+  "query": "When I save document pieces with their embeddings, the relationship-based search tool gives back no passages. Which property must hold the original passage text?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "reference-tools-graph-rag-tool"
+ },
+ {
+  "id": "s41-keyword",
+  "query": "resume single foreach iteration",
+  "style": "synthetic \u00b7 keyword",
+  "page": "reference-workflows-workflow-methods-foreach"
+ },
+ {
+  "id": "s41-question",
+  "query": "One item in my loop step suspended waiting for approval. How can I resume just that item with its own data instead of all of them?",
+  "style": "synthetic \u00b7 question",
+  "page": "reference-workflows-workflow-methods-foreach"
+ },
+ {
+  "id": "s41-paraphrase",
+  "query": "When a repeated step over a list pauses for human input, how do I continue only one particular entry by its position and give it its own answer?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "reference-workflows-workflow-methods-foreach"
+ },
+ {
+  "id": "s42-keyword",
+  "query": "studio authorization header bearer token",
+  "style": "synthetic \u00b7 keyword",
+  "page": "docs-auth-jwt"
+ },
+ {
+  "id": "s42-question",
+  "query": "My Mastra server requires a signed token on every request, so how do I make the Studio UI send it when I test agents?",
+  "style": "synthetic \u00b7 question",
+  "page": "docs-auth-jwt"
+ },
+ {
+  "id": "s42-paraphrase",
+  "query": "How do I get the local web playground to attach my login credential to every call so a locked-down server accepts it?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "docs-auth-jwt"
+ },
+ {
+  "id": "s43-keyword",
+  "query": "slow client sse stream closed reconnect",
+  "style": "synthetic \u00b7 keyword",
+  "page": "docs-harness-agent-controller"
+ },
+ {
+  "id": "s43-question",
+  "query": "Why does my browser UI stream get cut off when it reads events slowly, and how do I make it reconnect automatically?",
+  "style": "synthetic \u00b7 question",
+  "page": "docs-harness-agent-controller"
+ },
+ {
+  "id": "s43-paraphrase",
+  "query": "My front end falls behind on a live event feed and the server hangs up on it; what are the limits and how can it recover?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "docs-harness-agent-controller"
+ },
+ {
+  "id": "s44-keyword",
+  "query": "skill name rules lowercase hyphens",
+  "style": "synthetic \u00b7 keyword",
+  "page": "docs-sandbox-skills"
+ },
+ {
+  "id": "s44-question",
+  "query": "What naming rules must a skill follow so that its SKILL.md frontmatter is accepted and matches its folder?",
+  "style": "synthetic \u00b7 question",
+  "page": "docs-sandbox-skills"
+ },
+ {
+  "id": "s44-paraphrase",
+  "query": "What are the allowed characters and length for the identifier in a reusable instruction folder's header, and must it equal the folder name?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "docs-sandbox-skills"
+ },
+ {
+  "id": "s45-keyword",
+  "query": "resume paused schedule backlog runs",
+  "style": "synthetic \u00b7 keyword",
+  "page": "docs-workflows-scheduled-workflows"
+ },
+ {
+  "id": "s45-question",
+  "query": "If I pause a scheduled workflow for a week and then resume it, will it run all the missed executions at once?",
+  "style": "synthetic \u00b7 question",
+  "page": "docs-workflows-scheduled-workflows"
+ },
+ {
+  "id": "s45-paraphrase",
+  "query": "After switching off a timed job for several days and turning it back on, does it catch up on everything it skipped?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "docs-workflows-scheduled-workflows"
+ },
+ {
+  "id": "s46-keyword",
+  "query": "upstash observability traces not supported",
+  "style": "synthetic \u00b7 keyword",
+  "page": "integrations-databases-upstash"
+ },
+ {
+  "id": "s46-question",
+  "query": "Studio shows no traces when I use Upstash as my only storage; is that expected and how can I fix it?",
+  "style": "synthetic \u00b7 question",
+  "page": "integrations-databases-upstash"
+ },
+ {
+  "id": "s46-paraphrase",
+  "query": "My Redis-based serverless storage leaves the debugging dashboard empty of request traces; what causes this and what workaround exists?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "integrations-databases-upstash"
+ },
+ {
+  "id": "s47-keyword",
+  "query": "queue message next turn thread",
+  "style": "synthetic \u00b7 keyword",
+  "page": "reference-agents-agent"
+ },
+ {
+  "id": "s47-question",
+  "query": "How can I send a follow-up message to a thread that is busy so it runs only after the current run finishes?",
+  "style": "synthetic \u00b7 question",
+  "page": "reference-agents-agent"
+ },
+ {
+  "id": "s47-paraphrase",
+  "query": "I want my extra user note to be handled after the assistant finishes what it is doing now, instead of interrupting it; how?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "reference-agents-agent"
+ },
+ {
+  "id": "s48-keyword",
+  "query": "replace existing dynamic workflow id",
+  "style": "synthetic \u00b7 keyword",
+  "page": "reference-core-addDynamicWorkflow"
+ },
+ {
+  "id": "s48-question",
+  "query": "What happens to workflow runs already in progress if I register a new definition using an ID that already exists?",
+  "style": "synthetic \u00b7 question",
+  "page": "reference-core-addDynamicWorkflow"
+ },
+ {
+  "id": "s48-paraphrase",
+  "query": "If I overwrite a runtime-defined pipeline with the same name while jobs are running, do those running jobs switch to the new version?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "reference-core-addDynamicWorkflow"
+ },
+ {
+  "id": "s49-keyword",
+  "query": "experiment has no target error",
+  "style": "synthetic \u00b7 keyword",
+  "page": "reference-datasets-runExperimentItem"
+ },
+ {
+  "id": "s49-question",
+  "query": "I get an error saying the experiment has no target when running a single item; how do I record results for it?",
+  "style": "synthetic \u00b7 question",
+  "page": "reference-datasets-runExperimentItem"
+ },
+ {
+  "id": "s49-paraphrase",
+  "query": "Running one test case from my evaluation fails because nothing was set to execute; what should I use to store outcomes I computed myself?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "reference-datasets-runExperimentItem"
+ },
+ {
+  "id": "s50-keyword",
+  "query": "server.ts precedence code config",
+  "style": "synthetic \u00b7 keyword",
+  "page": "reference-file-based-agents-server"
+ },
+ {
+  "id": "s50-question",
+  "query": "If I set server options both in a server.ts file and in code, which one takes effect?",
+  "style": "synthetic \u00b7 question",
+  "page": "reference-file-based-agents-server"
+ },
+ {
+  "id": "s50-paraphrase",
+  "query": "When my HTTP settings are defined in two places, a file under the project folder and in the main setup code, which one is used?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "reference-file-based-agents-server"
+ },
+ {
+  "id": "s51-keyword",
+  "query": "datadog flush grace delay serverless",
+  "style": "synthetic \u00b7 keyword",
+  "page": "reference-observability-tracing-bridges-datadog"
+ },
+ {
+  "id": "s51-question",
+  "query": "Why does awaiting flush on every serverless request add about two seconds, and how can I avoid that delay?",
+  "style": "synthetic \u00b7 question",
+  "page": "reference-observability-tracing-bridges-datadog"
+ },
+ {
+  "id": "s51-paraphrase",
+  "query": "My function handler is slower by a couple of seconds each call when I force monitoring data to be sent before exit; how do I cut that?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "reference-observability-tracing-bridges-datadog"
+ },
+ {
+  "id": "s52-keyword",
+  "query": "response cache default ttl seconds",
+  "style": "synthetic \u00b7 keyword",
+  "page": "reference-processors-response-cache"
+ },
+ {
+  "id": "s52-question",
+  "query": "How long do cached LLM responses live by default, and can I change how long they are kept?",
+  "style": "synthetic \u00b7 question",
+  "page": "reference-processors-response-cache"
+ },
+ {
+  "id": "s52-paraphrase",
+  "query": "For storing and replaying model answers to repeat requests, what is the standard expiry period and where do I adjust it?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "reference-processors-response-cache"
+ },
+ {
+  "id": "s53-keyword",
+  "query": "path parameter validation 400 dot",
+  "style": "synthetic \u00b7 keyword",
+  "page": "reference-server-dispatch-route"
+ },
+ {
+  "id": "s53-question",
+  "query": "Which path parameter values cause an in-process route call to be rejected with a 400 status?",
+  "style": "synthetic \u00b7 question",
+  "page": "reference-server-dispatch-route"
+ },
+ {
+  "id": "s53-paraphrase",
+  "query": "When I call a built-in server endpoint from code and give it a bad identifier in the URL part, what values get refused as invalid?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "reference-server-dispatch-route"
+ },
+ {
+  "id": "s54-keyword",
+  "query": "realtime provider speak listen fallback",
+  "style": "synthetic \u00b7 keyword",
+  "page": "reference-voice-composite-voice"
+ },
+ {
+  "id": "s54-question",
+  "query": "When I configure a realtime voice provider alongside separate input and output providers, which one handles a speak call?",
+  "style": "synthetic \u00b7 question",
+  "page": "reference-voice-composite-voice"
+ },
+ {
+  "id": "s54-paraphrase",
+  "query": "If I set up both a live speech-to-speech service and separate text-to-audio and audio-to-text services, which one answers when I ask it to talk?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "reference-voice-composite-voice"
+ },
+ {
+  "id": "s55-keyword",
+  "query": "sandbox env resume keeps credential",
+  "style": "synthetic \u00b7 keyword",
+  "page": "reference-workspace-factory-sandbox"
+ },
+ {
+  "id": "s55-question",
+  "query": "I removed a secret from the sandbox env option but running sandboxes still have it; do I need to recreate them?",
+  "style": "synthetic \u00b7 question",
+  "page": "reference-workspace-factory-sandbox"
+ },
+ {
+  "id": "s55-paraphrase",
+  "query": "After taking an access key out of my configuration, machines that were already started still hold it; how do I make them forget it?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "reference-workspace-factory-sandbox"
+ },
+ {
+  "id": "s56-keyword",
+  "query": "channel thread history maxMessages",
+  "style": "synthetic \u00b7 keyword",
+  "page": "docs-channels"
+ },
+ {
+  "id": "s56-question",
+  "query": "How do I stop my Slack agent from loading earlier thread messages into memory when someone mentions it mid-conversation?",
+  "style": "synthetic \u00b7 question",
+  "page": "docs-channels"
+ },
+ {
+  "id": "s56-paraphrase",
+  "query": "I want my chat bot to ignore what was said earlier in a thread before it got tagged. How do I turn off that backfill of old messages?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "docs-channels"
+ },
+ {
+  "id": "s57-keyword",
+  "query": "run slow tools without blocking",
+  "style": "synthetic \u00b7 keyword",
+  "page": "docs-harness-overview"
+ },
+ {
+  "id": "s57-question",
+  "query": "Which Mastra capability should I use if my agent has slow tools or subagents and I do not want the run to wait for them?",
+  "style": "synthetic \u00b7 question",
+  "page": "docs-harness-overview"
+ },
+ {
+  "id": "s57-paraphrase",
+  "query": "My agent calls some long-running jobs and I do not want it stuck waiting. Which feature lets the work finish later and hand the result back?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "docs-harness-overview"
+ },
+ {
+  "id": "s58-keyword",
+  "query": "MCP endpoint 404 production auth",
+  "style": "synthetic \u00b7 keyword",
+  "page": "docs-server-mcp"
+ },
+ {
+  "id": "s58-question",
+  "query": "Why does the Mastra MCP endpoint return 404 in my production build, and how can I make it available?",
+  "style": "synthetic \u00b7 question",
+  "page": "docs-server-mcp"
+ },
+ {
+  "id": "s58-paraphrase",
+  "query": "After deploying, the HTTP endpoint that lets coding assistants call my agents says not found, though it worked locally. What setting changes that?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "docs-server-mcp"
+ },
+ {
+  "id": "s59-keyword",
+  "query": "partial workflow state update",
+  "style": "synthetic \u00b7 keyword",
+  "page": "docs-workflows-workflow-state"
+ },
+ {
+  "id": "s59-question",
+  "query": "How can a workflow step change just one field of the shared state without passing every other field again?",
+  "style": "synthetic \u00b7 question",
+  "page": "docs-workflows-workflow-state"
+ },
+ {
+  "id": "s59-paraphrase",
+  "query": "I only want to modify a single value that all steps share, without rewriting the whole shared object each time. What is the way to do that?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "docs-workflows-workflow-state"
+ },
+ {
+  "id": "s60-keyword",
+  "query": "electron CSP connect-src localhost",
+  "style": "synthetic \u00b7 keyword",
+  "page": "integrations-frameworks-electron"
+ },
+ {
+  "id": "s60-question",
+  "query": "My Electron app cannot reach the Mastra dev server because requests get blocked. What configuration do I need to change?",
+  "style": "synthetic \u00b7 question",
+  "page": "integrations-frameworks-electron"
+ },
+ {
+  "id": "s60-paraphrase",
+  "query": "My desktop app window refuses to send requests to my local agent server on port 4111. What security header and cross-origin settings need adjusting?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "integrations-frameworks-electron"
+ },
+ {
+  "id": "s61-keyword",
+  "query": "generate timeout totalMs stepMs",
+  "style": "synthetic \u00b7 keyword",
+  "page": "reference-agents-generate"
+ },
+ {
+  "id": "s61-question",
+  "query": "How do I put a maximum time limit on an agent run and on each individual model call?",
+  "style": "synthetic \u00b7 question",
+  "page": "reference-agents-generate"
+ },
+ {
+  "id": "s61-paraphrase",
+  "query": "I need the agent to give up if the whole run or a single model request takes too long. What option sets those time budgets?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "reference-agents-generate"
+ },
+ {
+  "id": "s62-keyword",
+  "query": "gateway not found error",
+  "style": "synthetic \u00b7 keyword",
+  "page": "reference-core-getGatewayById"
+ },
+ {
+  "id": "s62-question",
+  "query": "What error is thrown when I look up a model gateway by id that was never registered, and how should I handle it?",
+  "style": "synthetic \u00b7 question",
+  "page": "reference-core-getGatewayById"
+ },
+ {
+  "id": "s62-paraphrase",
+  "query": "I asked the framework for a provider connector using its own identifier and it blew up. What is the error and how do I guard against it?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "reference-core-getGatewayById"
+ },
+ {
+  "id": "s63-keyword",
+  "query": "update dataset input schema zod",
+  "style": "synthetic \u00b7 keyword",
+  "page": "reference-datasets-update"
+ },
+ {
+  "id": "s63-question",
+  "query": "How do I change the input validation schema of an existing evaluation dataset using Zod after it was created?",
+  "style": "synthetic \u00b7 question",
+  "page": "reference-datasets-update"
+ },
+ {
+  "id": "s63-paraphrase",
+  "query": "I already made a collection of test cases and now want to change what shape the question field must have. How do I edit that rule?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "reference-datasets-update"
+ },
+ {
+  "id": "s64-keyword",
+  "query": "subagents nesting depth limit",
+  "style": "synthetic \u00b7 keyword",
+  "page": "reference-file-based-agents-subagents"
+ },
+ {
+  "id": "s64-question",
+  "query": "How many levels deep can I nest subagent directories inside a file-based supervisor agent before they get ignored?",
+  "style": "synthetic \u00b7 question",
+  "page": "reference-file-based-agents-subagents"
+ },
+ {
+  "id": "s64-paraphrase",
+  "query": "If I put helper agents inside other helper agents using folders, at what depth does the framework stop picking them up?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "reference-file-based-agents-subagents"
+ },
+ {
+  "id": "s65-keyword",
+  "query": "console exporter log level",
+  "style": "synthetic \u00b7 keyword",
+  "page": "reference-observability-tracing-exporters-console-exporter"
+ },
+ {
+  "id": "s65-question",
+  "query": "How can I print trace spans to the terminal during development and change how verbose that output is?",
+  "style": "synthetic \u00b7 question",
+  "page": "reference-observability-tracing-exporters-console-exporter"
+ },
+ {
+  "id": "s65-paraphrase",
+  "query": "I want to see each tracing event printed in my terminal while building, and make it more or less chatty. What do I configure?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "reference-observability-tracing-exporters-console-exporter"
+ },
+ {
+  "id": "s66-keyword",
+  "query": "Retry-After maxRetryAfterMs",
+  "style": "synthetic \u00b7 keyword",
+  "page": "reference-processors-stream-error-retry-processor"
+ },
+ {
+  "id": "s66-question",
+  "query": "When a provider sends a Retry-After header after a rate limit, how long will Mastra wait before retrying and can I cap it?",
+  "style": "synthetic \u00b7 question",
+  "page": "reference-processors-stream-error-retry-processor"
+ },
+ {
+  "id": "s66-paraphrase",
+  "query": "If the model service tells me to wait some seconds before trying again, does the agent respect that and is there an upper limit?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "reference-processors-stream-error-retry-processor"
+ },
+ {
+  "id": "s67-keyword",
+  "query": "queue message after active run",
+  "style": "synthetic \u00b7 keyword",
+  "page": "reference-server-routes"
+ },
+ {
+  "id": "s67-question",
+  "query": "Which endpoint lets me send a follow-up user message that only starts once the agent's current run has finished?",
+  "style": "synthetic \u00b7 question",
+  "page": "reference-server-routes"
+ },
+ {
+  "id": "s67-paraphrase",
+  "query": "I want to add another request for the agent while it is busy, but have it handled after the current work ends. Which HTTP call does that?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "reference-server-routes"
+ },
+ {
+  "id": "s68-keyword",
+  "query": "transcribe audio file listen",
+  "style": "synthetic \u00b7 keyword",
+  "page": "reference-voice-speech-to-text"
+ },
+ {
+  "id": "s68-question",
+  "query": "How do I transcribe an existing m4a audio file to text using an agent's voice provider?",
+  "style": "synthetic \u00b7 question",
+  "page": "reference-voice-speech-to-text"
+ },
+ {
+  "id": "s68-paraphrase",
+  "query": "I have a recorded audio file on disk and want the written words from it. How do I turn it into text with my agent's speech feature?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "reference-voice-speech-to-text"
+ },
+ {
+  "id": "s69-keyword",
+  "query": "get process release false",
+  "style": "synthetic \u00b7 keyword",
+  "page": "reference-workspace-process-manager"
+ },
+ {
+  "id": "s69-question",
+  "query": "How can I read the output of a finished sandbox process without removing it from the process list for other readers?",
+  "style": "synthetic \u00b7 question",
+  "page": "reference-workspace-process-manager"
+ },
+ {
+  "id": "s69-paraphrase",
+  "query": "After a background command ends, looking at it makes it vanish for everyone else. How do I peek at its results and keep it around?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "reference-workspace-process-manager"
+ },
+ {
+  "id": "s70-keyword",
+  "query": "run coding agent subprocess as subagent",
+  "style": "synthetic \u00b7 keyword",
+  "page": "docs-connections-overview"
+ },
+ {
+  "id": "s70-question",
+  "query": "How can I run an external coding agent like Claude Code or OpenCode as a subagent inside my Mastra project?",
+  "style": "synthetic \u00b7 question",
+  "page": "docs-connections-overview"
+ },
+ {
+  "id": "s70-paraphrase",
+  "query": "I want to launch an existing command-line coding assistant from my app and let my own agents delegate work to it as if it were a helper.",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "docs-connections-overview"
+ },
+ {
+  "id": "s71-keyword",
+  "query": "knowledge roles viewer contributor editor owner",
+  "style": "synthetic \u00b7 keyword",
+  "page": "docs-knowledge-overview"
+ },
+ {
+  "id": "s71-question",
+  "query": "What permission levels exist for agents working with shared pages, and which one is allowed to delete pages or move them elsewhere?",
+  "style": "synthetic \u00b7 question",
+  "page": "docs-knowledge-overview"
+ },
+ {
+  "id": "s71-paraphrase",
+  "query": "Which access levels decide whether an agent can only read stored pages, add notes, edit content, or remove and relocate pages between separate areas?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "docs-knowledge-overview"
+ },
+ {
+  "id": "s72-keyword",
+  "query": "request context presets dropdown Studio",
+  "style": "synthetic \u00b7 keyword",
+  "page": "docs-server-request-context"
+ },
+ {
+  "id": "s72-question",
+  "query": "How do I save a few named sets of runtime values locally so I can switch between them in the dev UI without retyping JSON?",
+  "style": "synthetic \u00b7 question",
+  "page": "docs-server-request-context"
+ },
+ {
+  "id": "s72-paraphrase",
+  "query": "I keep editing the same JSON of per-request values by hand in the local playground; is there a way to define named configurations and pick one from a menu?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "docs-server-request-context"
+ },
+ {
+  "id": "s73-keyword",
+  "query": "regenerate system prompt component library",
+  "style": "synthetic \u00b7 keyword",
+  "page": "integrations-agentic-ui-openui"
+ },
+ {
+  "id": "s73-question",
+  "query": "After I change which components my generative UI chat can render, how do I update the prompt that tells the agent what it may output?",
+  "style": "synthetic \u00b7 question",
+  "page": "integrations-agentic-ui-openui"
+ },
+ {
+  "id": "s73-paraphrase",
+  "query": "I trimmed the set of widgets the model is allowed to draw in my chat screen, but the model still uses old ones; how do I refresh its instructions?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "integrations-agentic-ui-openui"
+ },
+ {
+  "id": "s74-keyword",
+  "query": "share database Studio and Next.js",
+  "style": "synthetic \u00b7 keyword",
+  "page": "integrations-frameworks-next-js"
+ },
+ {
+  "id": "s74-question",
+  "query": "My Next.js app and the Mastra dev UI seem to use different local database files; how do I make them point at the same one?",
+  "style": "synthetic \u00b7 question",
+  "page": "integrations-frameworks-next-js"
+ },
+ {
+  "id": "s74-paraphrase",
+  "query": "Chat history saved by my web app doesn't show up in the local playground, even though both use a file-based database with the same configured location.",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "integrations-frameworks-next-js"
+ },
+ {
+  "id": "s75-keyword",
+  "query": "override model per request without mutating agent",
+  "style": "synthetic \u00b7 keyword",
+  "page": "reference-agents-getLLM"
+ },
+ {
+  "id": "s75-question",
+  "query": "Can I get the language model instance for an agent using a different model for just one call, without permanently changing the agent's setup?",
+  "style": "synthetic \u00b7 question",
+  "page": "reference-agents-getLLM"
+ },
+ {
+  "id": "s75-paraphrase",
+  "query": "I need to temporarily swap which AI model is used for a single request and keep the original default untouched for later calls.",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "reference-agents-getLLM"
+ },
+ {
+  "id": "s76-keyword",
+  "query": "scorer not found error id",
+  "style": "synthetic \u00b7 keyword",
+  "page": "reference-core-getScorer"
+ },
+ {
+  "id": "s76-question",
+  "query": "What error do I get and how can I detect it when I ask for an evaluation scorer by a key that was never registered?",
+  "style": "synthetic \u00b7 question",
+  "page": "reference-core-getScorer"
+ },
+ {
+  "id": "s76-paraphrase",
+  "query": "If I look up a quality-check component by a name that doesn't exist, what exception is raised and which code lets me catch that case specifically?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "reference-core-getScorer"
+ },
+ {
+  "id": "s77-keyword",
+  "query": "editor default blob store fallback",
+  "style": "synthetic \u00b7 keyword",
+  "page": "reference-editor-blob-store-provider"
+ },
+ {
+  "id": "s77-question",
+  "query": "If I don't register any external object storage for large editor artifacts, where do those files end up being stored by default?",
+  "style": "synthetic \u00b7 question",
+  "page": "reference-editor-blob-store-provider"
+ },
+ {
+  "id": "s77-paraphrase",
+  "query": "Where does the visual editor keep big content-addressed files when I haven't plugged in something like S3 and haven't named which store to use?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "reference-editor-blob-store-provider"
+ },
+ {
+  "id": "s78-keyword",
+  "query": "re-embed existing pages after switching embedder",
+  "style": "synthetic \u00b7 keyword",
+  "page": "reference-knowledge-knowledge-class"
+ },
+ {
+  "id": "s78-question",
+  "query": "I added semantic search after already loading lots of content; how do I generate embeddings for the pages that were stored earlier?",
+  "style": "synthetic \u00b7 question",
+  "page": "reference-knowledge-knowledge-class"
+ },
+ {
+  "id": "s78-paraphrase",
+  "query": "My stored documents were saved before I set up vector search, and I later changed the embedding model; how do I rebuild vectors in batches and resume if interrupted?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "reference-knowledge-knowledge-class"
+ },
+ {
+  "id": "s79-keyword",
+  "query": "exporter 402 quota paused telemetry",
+  "style": "synthetic \u00b7 keyword",
+  "page": "reference-observability-tracing-exporters-mastra-platform-exporter"
+ },
+ {
+  "id": "s79-question",
+  "query": "What happens to my traces when my organization runs out of observability quota and the server starts rejecting uploads with payment required?",
+  "style": "synthetic \u00b7 question",
+  "page": "reference-observability-tracing-exporters-mastra-platform-exporter"
+ },
+ {
+  "id": "s79-paraphrase",
+  "query": "If my monitoring service stops accepting data because my plan limit is used up, does the sender keep retrying, and how does it know when to start again?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "reference-observability-tracing-exporters-mastra-platform-exporter"
+ },
+ {
+  "id": "s80-keyword",
+  "query": "filter old tool calls during agent loop",
+  "style": "synthetic \u00b7 keyword",
+  "page": "reference-processors-tool-call-filter"
+ },
+ {
+  "id": "s80-question",
+  "query": "How can I drop earlier tool calls and results from the prompt while the agent is still looping, keeping only the last couple of steps?",
+  "style": "synthetic \u00b7 question",
+  "page": "reference-processors-tool-call-filter"
+ },
+ {
+  "id": "s80-paraphrase",
+  "query": "My agent's context grows with every tool round trip in one run; how do I trim older tool interactions from what the model sees but keep recent ones?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "reference-processors-tool-call-filter"
+ },
+ {
+  "id": "s81-keyword",
+  "query": "task list requires memory thread",
+  "style": "synthetic \u00b7 keyword",
+  "page": "reference-signals-task-signal-provider"
+ },
+ {
+  "id": "s81-question",
+  "query": "Why do the built-in task tools return a message about needing memory, and what do I have to configure so a task list works?",
+  "style": "synthetic \u00b7 question",
+  "page": "reference-signals-task-signal-provider"
+ },
+ {
+  "id": "s81-paraphrase",
+  "query": "My agent's to-do tracking does nothing and just says it can't track tasks; what setup does it need before it can keep a durable checklist?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "reference-signals-task-signal-provider"
+ },
+ {
+  "id": "s82-keyword",
+  "query": "realtime voice connection handshake timeout",
+  "style": "synthetic \u00b7 keyword",
+  "page": "reference-voice-voice.connect"
+ },
+ {
+  "id": "s82-question",
+  "query": "How do I give the live speech connection more time to start up, and can I try again on the same object if it fails?",
+  "style": "synthetic \u00b7 question",
+  "page": "reference-voice-voice.connect"
+ },
+ {
+  "id": "s82-paraphrase",
+  "query": "My real-time voice session sometimes fails to open within the default wait; where do I raise the deadline and is it safe to reconnect after a failure?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "reference-voice-voice.connect"
+ },
+ {
+  "id": "s83-keyword",
+  "query": "skip dependency install mastra build",
+  "style": "synthetic \u00b7 keyword",
+  "page": "docs-deployment-monorepo"
+ },
+ {
+  "id": "s83-question",
+  "query": "How can I stop the Mastra build from installing dependencies into the output folder, for example in a hermetic CI environment?",
+  "style": "synthetic \u00b7 question",
+  "page": "docs-deployment-monorepo"
+ },
+ {
+  "id": "s83-paraphrase",
+  "query": "Is there an environment switch that makes the production bundling step skip its package install and lockfile update, because I will provide the modules myself?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "docs-deployment-monorepo"
+ },
+ {
+  "id": "s84-keyword",
+  "query": "embedding failure retry keyword-only page",
+  "style": "synthetic \u00b7 keyword",
+  "page": "docs-knowledge-search"
+ },
+ {
+  "id": "s84-question",
+  "query": "What happens to a knowledge page write when the embedder or vector store fails, and does the write itself still succeed?",
+  "style": "synthetic \u00b7 question",
+  "page": "docs-knowledge-search"
+ },
+ {
+  "id": "s84-paraphrase",
+  "query": "When the service that turns text into vectors errors out while I save a document, is the save rejected, retried, or does it just fall back to plain word matching?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "docs-knowledge-search"
+ },
+ {
+  "id": "s85-keyword",
+  "query": "lease TTL renewal interval default",
+  "style": "synthetic \u00b7 keyword",
+  "page": "docs-signals-running-across-processes"
+ },
+ {
+  "id": "s85-question",
+  "query": "How long does a thread ownership lease last by default, and how often does the owning process renew it?",
+  "style": "synthetic \u00b7 question",
+  "page": "docs-signals-running-across-processes"
+ },
+ {
+  "id": "s85-paraphrase",
+  "query": "When several servers share one conversation, how many seconds does the claim on it last before expiring, and how frequently is it refreshed by the current holder?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "docs-signals-running-across-processes"
+ },
+ {
+  "id": "s86-keyword",
+  "query": "Neon Auth JWT expiry 15 minutes",
+  "style": "synthetic \u00b7 keyword",
+  "page": "integrations-auth-neon"
+ },
+ {
+  "id": "s86-question",
+  "query": "How long are the tokens from Neon Auth valid, and should my frontend cache them when calling my Mastra server?",
+  "style": "synthetic \u00b7 question",
+  "page": "integrations-auth-neon"
+ },
+ {
+  "id": "s86-paraphrase",
+  "query": "My login tokens from the managed auth service keep getting rejected after a while; how short-lived are they and when should the browser fetch a new one?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "integrations-auth-neon"
+ },
+ {
+  "id": "s87-keyword",
+  "query": "ai-elements Radix UI Base UI errors",
+  "style": "synthetic \u00b7 keyword",
+  "page": "integrations-frameworks-vite-react"
+ },
+ {
+  "id": "s87-question",
+  "query": "Why do I get TypeScript errors after installing AI Elements components, and which component library should I choose when prompted?",
+  "style": "synthetic \u00b7 question",
+  "page": "integrations-frameworks-vite-react"
+ },
+ {
+  "id": "s87-paraphrase",
+  "query": "After adding the prebuilt chat interface components to my frontend project I see type errors; which UI primitives library does the installer support and what should I pick?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "integrations-frameworks-vite-react"
+ },
+ {
+  "id": "s88-keyword",
+  "query": "skill name conflict agent workspace precedence",
+  "style": "synthetic \u00b7 keyword",
+  "page": "reference-agents-listSkills"
+ },
+ {
+  "id": "s88-question",
+  "query": "If an agent and its workspace both define a skill with the same name, which version is returned when I list the available skills?",
+  "style": "synthetic \u00b7 question",
+  "page": "reference-agents-listSkills"
+ },
+ {
+  "id": "s88-paraphrase",
+  "query": "Two sets of reusable capabilities, one attached directly to the assistant and one from its working folder, use the same name. Which one wins in the combined list?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "reference-agents-listSkills"
+ },
+ {
+  "id": "s89-keyword",
+  "query": "registered MCP servers registry key",
+  "style": "synthetic \u00b7 keyword",
+  "page": "reference-core-listMCPServers"
+ },
+ {
+  "id": "s89-question",
+  "query": "When I get all registered MCP servers from the Mastra instance, are the keys the server ids or the names from my config, and what if none exist?",
+  "style": "synthetic \u00b7 question",
+  "page": "reference-core-listMCPServers"
+ },
+ {
+  "id": "s89-paraphrase",
+  "query": "How do I enumerate every tool server I registered on my main instance, and what labels identify each entry in the result when nothing has been added?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "reference-core-listMCPServers"
+ },
+ {
+  "id": "s90-keyword",
+  "query": "processor provider available phases",
+  "style": "synthetic \u00b7 keyword",
+  "page": "reference-editor-processor-provider"
+ },
+ {
+  "id": "s90-question",
+  "query": "How do I tell the editor which stages of the message pipeline my custom configurable processor supports so the UI can show it?",
+  "style": "synthetic \u00b7 question",
+  "page": "reference-editor-processor-provider"
+ },
+ {
+  "id": "s90-paraphrase",
+  "query": "I am packaging a reusable message filter for the visual builder; where do I declare at which points in the request and response flow it can run?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "reference-editor-processor-provider"
+ },
+ {
+  "id": "s91-keyword",
+  "query": "overlapping scope patterns fail startup",
+  "style": "synthetic \u00b7 keyword",
+  "page": "reference-knowledge-scope-declarations"
+ },
+ {
+  "id": "s91-question",
+  "query": "Why does my app fail at startup saying scope patterns overlap, and how can I declare several patterns for one scope type?",
+  "style": "synthetic \u00b7 question",
+  "page": "reference-knowledge-scope-declarations"
+ },
+ {
+  "id": "s91-paraphrase",
+  "query": "I defined two address templates with the same number of segments, one with a wildcard and one fixed, and boot crashes. What rule must multiple templates follow?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "reference-knowledge-scope-declarations"
+ },
+ {
+  "id": "s92-keyword",
+  "query": "batchDeleteTraces scoped deletion adapters",
+  "style": "synthetic \u00b7 keyword",
+  "page": "reference-observability-tracing-interfaces"
+ },
+ {
+  "id": "s92-question",
+  "query": "Which storage adapters let me delete traces for just one resource or organization, and what happens with the others?",
+  "style": "synthetic \u00b7 question",
+  "page": "reference-observability-tracing-interfaces"
+ },
+ {
+  "id": "s92-paraphrase",
+  "query": "I want to erase recorded runs for a single customer only. Which databases allow removing data limited to one tenant, and do the rest fail or ignore the filter?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "reference-observability-tracing-interfaces"
+ },
+ {
+  "id": "s93-keyword",
+  "query": "working memory readOnly option",
+  "style": "synthetic \u00b7 keyword",
+  "page": "reference-processors-working-memory-processor"
+ },
+ {
+  "id": "s93-question",
+  "query": "How can I let an agent see saved user information without letting it change that memory during the conversation?",
+  "style": "synthetic \u00b7 question",
+  "page": "reference-processors-working-memory-processor"
+ },
+ {
+  "id": "s93-paraphrase",
+  "query": "I want the assistant to read the stored profile notes about a person but never be offered a way to edit them. Which setting does that?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "reference-processors-working-memory-processor"
+ },
+ {
+  "id": "s94-keyword",
+  "query": "blobs domain SHA-256 skill versioning",
+  "style": "synthetic \u00b7 keyword",
+  "page": "reference-storage-overview"
+ },
+ {
+  "id": "s94-question",
+  "query": "Which storage domain keeps file contents keyed by hash, and what is it used for in Mastra?",
+  "style": "synthetic \u00b7 question",
+  "page": "reference-storage-overview"
+ },
+ {
+  "id": "s94-paraphrase",
+  "query": "Where does the persistence layer put deduplicated file data identified by a cryptographic digest, and which feature depends on it?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "reference-storage-overview"
+ },
+ {
+  "id": "s95-keyword",
+  "query": "realtime voice speak event audio",
+  "style": "synthetic \u00b7 keyword",
+  "page": "reference-voice-voice.speak"
+ },
+ {
+  "id": "s95-question",
+  "query": "Why does speak return nothing with the realtime voice provider, and how do I receive the generated audio chunks?",
+  "style": "synthetic \u00b7 question",
+  "page": "reference-voice-voice.speak"
+ },
+ {
+  "id": "s95-paraphrase",
+  "query": "My text-to-speech call gives back no stream when I use the live conversation provider. How do I get the sound data out instead?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "reference-voice-voice.speak"
+ },
+ {
+  "id": "s96-keyword",
+  "query": "file-based agents not discovered",
+  "style": "synthetic \u00b7 keyword",
+  "page": "docs-develop"
+ },
+ {
+  "id": "s96-question",
+  "query": "Why aren't my agents defined as folders under src/mastra/agents picked up when I import mastra inside my web framework?",
+  "style": "synthetic \u00b7 question",
+  "page": "docs-develop"
+ },
+ {
+  "id": "s96-paraphrase",
+  "query": "My agents defined by folder and file conventions are missing when my own web server loads the framework directly instead of using the dev or build command. Why?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "docs-develop"
+ },
+ {
+  "id": "s97-keyword",
+  "query": "multi-user thread attributes impersonation",
+  "style": "synthetic \u00b7 keyword",
+  "page": "docs-memory-multi-user-threads"
+ },
+ {
+  "id": "s97-question",
+  "query": "In a shared chat thread with several people, where should I take each speaker's name and role from so nobody can impersonate someone else?",
+  "style": "synthetic \u00b7 question",
+  "page": "docs-memory-multi-user-threads"
+ },
+ {
+  "id": "s97-paraphrase",
+  "query": "When many people talk to one assistant in the same conversation, how do I stop a user from faking who they are in the labels attached to their messages?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "docs-memory-multi-user-threads"
+ },
+ {
+  "id": "s98-keyword",
+  "query": "thread subscription reconnect retry",
+  "style": "synthetic \u00b7 keyword",
+  "page": "docs-signals-thread-streams"
+ },
+ {
+  "id": "s98-question",
+  "query": "How does a long-lived thread subscription recover after the connection drops, and which HTTP errors make it stop retrying automatically?",
+  "style": "synthetic \u00b7 question",
+  "page": "docs-signals-thread-streams"
+ },
+ {
+  "id": "s98-paraphrase",
+  "query": "My live conversation feed disconnects now and then; how does the client try again by itself, how long does it wait, and which server errors make it give up?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "docs-signals-thread-streams"
+ },
+ {
+  "id": "s99-keyword",
+  "query": "review mode CI checks notification",
+  "style": "synthetic \u00b7 keyword",
+  "page": "integrations-channels-github"
+ },
+ {
+  "id": "s99-question",
+  "query": "If I subscribe a thread to a pull request in review mode, will the agent get notified when CI checks fail?",
+  "style": "synthetic \u00b7 question",
+  "page": "integrations-channels-github"
+ },
+ {
+  "id": "s99-paraphrase",
+  "query": "I attached a conversation to a code change request and chose the lighter mode; does the agent get pinged when automated build checks break or recover?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "integrations-channels-github"
+ },
+ {
+  "id": "s100-keyword",
+  "query": "Confident AI EU region endpoint",
+  "style": "synthetic \u00b7 keyword",
+  "page": "integrations-observability-confident-ai"
+ },
+ {
+  "id": "s100-question",
+  "query": "How do I send my traces to the European servers instead of the default US ones when exporting to Confident AI?",
+  "style": "synthetic \u00b7 question",
+  "page": "integrations-observability-confident-ai"
+ },
+ {
+  "id": "s100-paraphrase",
+  "query": "My company needs trace data stored in Europe rather than America for our evaluation platform; which setting changes where the telemetry is sent?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "integrations-observability-confident-ai"
+ },
+ {
+  "id": "s101-keyword",
+  "query": "Auth0 custom authorization roles",
+  "style": "synthetic \u00b7 keyword",
+  "page": "reference-auth-auth0"
+ },
+ {
+  "id": "s101-question",
+  "query": "How can I restrict API access to only certain users or roles after their Auth0 token has been verified?",
+  "style": "synthetic \u00b7 question",
+  "page": "reference-auth-auth0"
+ },
+ {
+  "id": "s101-paraphrase",
+  "query": "Everyone with a valid login token currently gets in; how do I add my own check so only people with particular roles can use the server?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "reference-auth-auth0"
+ },
+ {
+  "id": "s102-keyword",
+  "query": "dataset item override scorers",
+  "style": "synthetic \u00b7 keyword",
+  "page": "reference-datasets-addItem"
+ },
+ {
+  "id": "s102-question",
+  "query": "How can I make one dataset item skip all evaluation scorers even though the dataset has scorers attached?",
+  "style": "synthetic \u00b7 question",
+  "page": "reference-datasets-addItem"
+ },
+ {
+  "id": "s102-paraphrase",
+  "query": "My test collection has default graders, but for a single entry I want none to run; what value do I give that entry, and what happens if I leave it out?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "reference-datasets-addItem"
+ },
+ {
+  "id": "s103-keyword",
+  "query": "inline workspace deterministic id",
+  "style": "synthetic \u00b7 keyword",
+  "page": "reference-editor-storage-workspace-ref"
+ },
+ {
+  "id": "s103-question",
+  "query": "When I embed a workspace config directly in the builder settings, how is its id generated and do identical configs collide?",
+  "style": "synthetic \u00b7 question",
+  "page": "reference-editor-storage-workspace-ref"
+ },
+ {
+  "id": "s103-paraphrase",
+  "query": "If I paste the same environment settings into two places instead of pointing at a registered one, does the system give them the same identifier, and how is it computed?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "reference-editor-storage-workspace-ref"
+ },
+ {
+  "id": "s104-keyword",
+  "query": "list threads cloned from source",
+  "style": "synthetic \u00b7 keyword",
+  "page": "reference-memory-clone-utilities"
+ },
+ {
+  "id": "s104-question",
+  "query": "How do I find every conversation that was duplicated from a particular original thread in memory?",
+  "style": "synthetic \u00b7 question",
+  "page": "reference-memory-clone-utilities"
+ },
+ {
+  "id": "s104-paraphrase",
+  "query": "I copied a conversation several times and now want to see all the copies made from the first one; which call gives me that list?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "reference-memory-clone-utilities"
+ },
+ {
+  "id": "s105-keyword",
+  "query": "instruction injector base path root",
+  "style": "synthetic \u00b7 keyword",
+  "page": "reference-processors-agents-md-injector"
+ },
+ {
+  "id": "s105-question",
+  "query": "How do I make the processor that loads project instruction files resolve paths against a specific project root instead of the working directory?",
+  "style": "synthetic \u00b7 question",
+  "page": "reference-processors-agents-md-injector"
+ },
+ {
+  "id": "s105-paraphrase",
+  "query": "My server handles several projects at once; how do I tell the instruction-file loader which folder is the root per request so files outside it are ignored?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "reference-processors-agents-md-injector"
+ },
+ {
+  "id": "s106-keyword",
+  "query": "pubsub batch maxSize maxWaitMs",
+  "style": "synthetic \u00b7 keyword",
+  "page": "reference-pubsub-event-emitter"
+ },
+ {
+  "id": "s106-question",
+  "query": "How can I receive events in batches, flushing after a number of events or a timeout, and does that buffer survive a restart?",
+  "style": "synthetic \u00b7 question",
+  "page": "reference-pubsub-event-emitter"
+ },
+ {
+  "id": "s106-paraphrase",
+  "query": "I want my in-memory event subscriber to handle messages in groups, either once enough pile up or after a short wait; what settings do that and is it durable?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "reference-pubsub-event-emitter"
+ },
+ {
+  "id": "s107-keyword",
+  "query": "streamUntilIdle maxIdleMs timeout",
+  "style": "synthetic \u00b7 keyword",
+  "page": "reference-streaming-agents-streamUntilIdle"
+ },
+ {
+  "id": "s107-question",
+  "query": "How do I limit how long a stream stays open waiting for background tasks to finish after the agent's first response?",
+  "style": "synthetic \u00b7 question",
+  "page": "reference-streaming-agents-streamUntilIdle"
+ },
+ {
+  "id": "s107-paraphrase",
+  "query": "My agent kicks off long-running jobs and the response stream stays open afterward; how do I make it close sooner if nothing happens for a minute?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "reference-streaming-agents-streamUntilIdle"
+ },
+ {
+  "id": "s108-keyword",
+  "query": "workflow cancel abortSignal step",
+  "style": "synthetic \u00b7 keyword",
+  "page": "reference-workflows-run-methods-cancel"
+ },
+ {
+  "id": "s108-question",
+  "query": "When I cancel a workflow run, will a step that is already running stop immediately or do I need to handle something in the step?",
+  "style": "synthetic \u00b7 question",
+  "page": "reference-workflows-run-methods-cancel"
+ },
+ {
+  "id": "s108-paraphrase",
+  "query": "I stopped a running automation but the current long task kept going until it finished; what must that task do to react to being stopped halfway?",
+  "style": "synthetic \u00b7 paraphrase",
+  "page": "reference-workflows-run-methods-cancel"
+ }
+]

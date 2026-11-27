@@ -1,0 +1,62 @@
+
+as shipped: 20 assertions pass, 0 fail
+
+rarity × field weight: 17 assertions pass, 3 fail
+    ✗ matches any query word, ranking phrase-in-name, then words matched, then weight name > description > body, then notes
+        "refund approval": phrase, words, points, notes
+        expected ["page:Refund approval rules","page:Approval of a refund","page:Refunds","page:Billing","page:Refund window","note:Every refund needs approval.","note:Approval is logged."]
+        got      ["page:Refund approval rules","page:Approval of a refund","page:Refunds","page:Refund window","page:Billing","note:Every refund needs approval.","note:Approval is logged."]
+    ✗ ranks by words matched, then field weight, then recency, and never returns pages that match no word
+        "zebra giraffe lion": 2 body words beat 1 name word
+        expected ["Safari","Zebra care","Stripes","Savanna"]
+        got      ["Zebra care","Safari","Stripes","Savanna"]
+    ✗ ranks the page that has every query word above newer pages that match one word in their name
+        "Peter Steinberger OpenClaw"
+        expected ["Opus 5.5 launches: is Anthropic back?","OpenClaw roadmap","Steinberger interview","Peter profile"]
+        got      ["OpenClaw roadmap","Steinberger interview","Peter profile","Opus 5.5 launches: is Anthropic back?"]
+
++ occurrences, length norm on every field: 17 assertions pass, 3 fail
+    ✗ matches any query word, ranking phrase-in-name, then words matched, then weight name > description > body, then notes
+        "refund approval": phrase, words, points, notes
+        expected ["page:Refund approval rules","page:Approval of a refund","page:Refunds","page:Billing","page:Refund window","note:Every refund needs approval.","note:Approval is logged."]
+        got      ["page:Refund approval rules","page:Approval of a refund","page:Refunds","page:Refund window","page:Billing","note:Every refund needs approval.","note:Approval is logged."]
+    ✗ ranks by words matched, then field weight, then recency, and never returns pages that match no word
+        "zebra giraffe lion": 2 body words beat 1 name word
+        expected ["Safari","Zebra care","Stripes","Savanna"]
+        got      ["Zebra care","Stripes","Safari","Savanna"]
+    ✗ ranks the page that has every query word above newer pages that match one word in their name
+        "Peter Steinberger OpenClaw"
+        expected ["Opus 5.5 launches: is Anthropic back?","OpenClaw roadmap","Steinberger interview","Peter profile"]
+        got      ["Peter profile","OpenClaw roadmap","Steinberger interview","Opus 5.5 launches: is Anthropic back?"]
+
++ coverage, length norm on every field: 17 assertions pass, 3 fail
+    ✗ matches any query word, ranking phrase-in-name, then words matched, then weight name > description > body, then notes
+        "refund approval": phrase, words, points, notes
+        expected ["page:Refund approval rules","page:Approval of a refund","page:Refunds","page:Billing","page:Refund window","note:Every refund needs approval.","note:Approval is logged."]
+        got      ["page:Refund approval rules","page:Approval of a refund","page:Refunds","page:Refund window","page:Billing","note:Every refund needs approval.","note:Approval is logged."]
+    ✗ ranks by words matched, then field weight, then recency, and never returns pages that match no word
+        "zebra giraffe lion": 2 body words beat 1 name word
+        expected ["Safari","Zebra care","Stripes","Savanna"]
+        got      ["Zebra care","Safari","Stripes","Savanna"]
+    ✗ ranks the page that has every query word above newer pages that match one word in their name
+        "Peter Steinberger OpenClaw"
+        expected ["Opus 5.5 launches: is Anthropic back?","OpenClaw roadmap","Steinberger interview","Peter profile"]
+        got      ["Opus 5.5 launches: is Anthropic back?","Peter profile","OpenClaw roadmap","Steinberger interview"]
+
+proposed order: 19 assertions pass, 1 fail
+    ✗ ranks by words matched, then field weight, then recency, and never returns pages that match no word
+        "zebra giraffe lion": 2 body words beat 1 name word
+        expected ["Safari","Zebra care","Stripes","Savanna"]
+        got      ["Safari","Zebra care","Savanna","Stripes"]
+
+proposed without the punctuation trim: 19 assertions pass, 1 fail
+    ✗ ranks by words matched, then field weight, then recency, and never returns pages that match no word
+        "zebra giraffe lion": 2 body words beat 1 name word
+        expected ["Safari","Zebra care","Stripes","Savanna"]
+        got      ["Safari","Zebra care","Savanna","Stripes"]
+
+punctuation trim (pages: Configure memory, Environment variables, Load .env files, FAQ)
+  "configure?"                   as shipped: []   proposed order: ["Configure memory"]
+  "how do I configure memory?"   as shipped: ["Configure memory","Load .env files","Environment variables"]   proposed order: ["Configure memory","Environment variables","Load .env files"]
+  ".env"                         as shipped: ["Load .env files"]   proposed order: ["Load .env files"]
+  "?"                            as shipped: ["FAQ"]   proposed order: ["FAQ"]
