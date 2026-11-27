@@ -12,11 +12,12 @@ The weak point is that a common word counts as much as a rare one. Agent queries
 
 | | Today | Proposed | Workspace BM25 (reference) |
 |---|---|---|---|
-| Agent query, Mastra docs: answer in the top 5 | 70.8% | 83.3% | 82.5% |
-| Whole question as the query, Mastra docs: answer in the top 5 | 38.9% | 66.7% | 72.8% |
+| Agent query, Mastra docs: answer in the top 5 | ≈ 81 of 114 (70.8%) | 95 of 114 (83.3%) | 94 of 114 (82.5%) |
+| Whole question as the query, Mastra docs: answer in the top 5 | ≈ 44 of 114 (38.9%) | 76 of 114 (66.7%) | 83 of 114 (72.8%) |
 | Real documents (not public), 4,373 sections, queries a real agent sent: MRR@10 | 0.597 | 0.651 | 0.650 |
 
-- **Today is averaged over 200 random tie orders.** Pages written in the same millisecond tie and are ordered by id, so today's result depends on write order. On agent queries it ranges from 67.5% to 73.7%; the proposal is above every one of those orders.
+- **114 questions:** of the 169 questions restated from issues, 114 have a page in the docs that fully answers them. "Answer in the top 5" counts how many of those 114 have such a page among the first 5 results. The set is small, so the 95% intervals below are wide: on agent queries the gain is about 14 questions, somewhere between 5 and 23.
+- **Today is averaged over 200 random tie orders,** so its counts are averages (≈). Pages written in the same millisecond tie and are ordered by id, so today's result depends on write order. On agent queries it ranges from 77 to 84 of the 114 questions (67.5% to 73.7%); the proposal, at 95, is above every one of those orders.
 - **Real documents came first.** The problem was found, and a first version of the fix tested, on 4,373 sections of guides and standards searched by an agent through `knowledge_search` (third row). Not all of them are in the public domain, so that corpus is not in this repository. The Mastra docs runs repeat the measurement on documents anyone can check.
 - **The Mastra docs queries are written by an LLM** from GitHub issues, so treat them as stand-ins. The third row's queries are the ones an agent actually sent to `knowledge_search` while answering exam questions. There the gain is smaller, but the corpus is half Portuguese and the proposal needs no word list for either language.
 - **The strongest case:** on agent-style queries the proposal is level with Workspace BM25. It needs no index, no tokenizer and no stopword list per language, and it keeps substring matching for code identifiers.
@@ -56,15 +57,15 @@ order: phrase in canonical name first (as today), then score, then updatedAt, th
 
 From `bench.mjs` (ablation rows) and `contract-search.mjs`:
 
-| | Agent query: answer in top 5 | Whole question: answer in top 5 | Question (synthetic): MRR@10 | Contract assertions |
+| | Agent query: answer in top 5, of 114 | Whole question: answer in top 5, of 114 | Question (synthetic): MRR@10 | Contract assertions |
 |---|---|---|---|---|
-| Today (fixed tie order) | 66.7% | 38.6% | 0.204 | 20 / 20 |
-| Today + punctuation trim | 67.5% | 39.5% | 0.221 | — |
-| Rarity × field weight (with the trim) | 81.6% | 63.2% | 0.483 | 17 / 20 |
-| + saturated occurrences, length norm on every field | 79.8% | 70.2% | 0.625 | 17 / 20 |
-| + coverage | 83.3% | 66.7% | 0.566 | 17 / 20 |
-| + length norm only for body hits (proposed) | 83.3% | 66.7% | 0.558 | 19 / 20 |
-| Proposed without the trim | 83.3% | 62.3% | 0.520 | 19 / 20 |
+| Today (fixed tie order) | 76 (66.7%) | 44 (38.6%) | 0.204 | 20 / 20 |
+| Today + punctuation trim | 77 (67.5%) | 45 (39.5%) | 0.221 | — |
+| Rarity × field weight (with the trim) | 93 (81.6%) | 72 (63.2%) | 0.483 | 17 / 20 |
+| + saturated occurrences, length norm on every field | 91 (79.8%) | 80 (70.2%) | 0.625 | 17 / 20 |
+| + coverage | 95 (83.3%) | 76 (66.7%) | 0.566 | 17 / 20 |
+| + length norm only for body hits (proposed) | 95 (83.3%) | 76 (66.7%) | 0.558 | 19 / 20 |
+| Proposed without the trim | 95 (83.3%) | 71 (62.3%) | 0.520 | 19 / 20 |
 
 Ungraded top-5 slots count as 0; they are 6.4% for "today + punctuation trim" and 2.6% for "proposed without the trim" on whole questions, and under 0.2% elsewhere.
 
@@ -77,11 +78,11 @@ Ungraded top-5 slots count as 0; they are 6.4% for "today + punctuation trim" an
 
 On today's order, with the trim, same queries (from `bench.mjs`):
 
-| | Agent query: answer in top 5 | Whole question: answer in top 5 | Question (synthetic): MRR@10 |
+| | Agent query: answer in top 5, of 114 | Whole question: answer in top 5, of 114 | Question (synthetic): MRR@10 |
 |---|---|---|---|
-| Today, English stopwords removed | 71.1% | 48.2% | 0.383 |
-| Today, words found in over half the pages dropped | 66.7% | 43.9% | 0.263 |
-| Proposed | 83.3% | 66.7% | 0.558 |
+| Today, English stopwords removed | 81 (71.1%) | 55 (48.2%) | 0.383 |
+| Today, words found in over half the pages dropped | 76 (66.7%) | 50 (43.9%) | 0.263 |
+| Proposed | 95 (83.3%) | 76 (66.7%) | 0.558 |
 
 Ungraded top-5 slots count as 0: on whole questions they are 6.6% (stopwords) and 8.9% (common words dropped), so those two rows are slightly low there.
 
@@ -125,6 +126,7 @@ The query sets have two kinds of answer key, so there are two kinds of metric.
 **Is a difference real?**
 - **Per question:** both orders run on the same questions, and we count where each one is better. An average cannot hide a few large losses this way.
 - **Paired bootstrap 95% CI:** the questions are resampled with replacement 4,000 times and the difference is recomputed each time; the bracket is the middle 95%. When it excludes zero, the gain does not depend on which questions happened to be in the set.
+- **Small sets, wide intervals:** each "answer in the top 5" figure is out of 114 questions, so one question is 0.9 points, and each top-3 figure is out of 109. The intervals show that a gain is not zero; with sets this size they cannot pin down its exact size.
 - **Ungraded pages** count as 0. Under random tie orders, today's top 5 holds some pages no engine put in its fixed top 5 (7.8% of slots on agent queries); in the earlier re-grade, under 1% of such pages answered the question.
 
 **Not relevance:**
@@ -135,26 +137,26 @@ The query sets have two kinds of answer key, so there are two kinds of metric.
 
 `node bench.mjs queries-synthetic.json` and `node bench.mjs queries-real-graded.json` (output in `run-bench.txt`).
 
-**Real questions, graded (answer in the top 5 / nDCG@5; 169 questions, 114 with an answer page):**
+**Real questions, graded (answer in the top 5, out of the 114 questions with an answer page / nDCG@5; 169 questions in all):**
 
 | Input | Today, 200 tie orders | Proposed | Workspace BM25 | FTS5 bm25 |
 |---|---|---|---|---|
-| Agent query, median 8 words | 70.8% / 0.483 | 83.3% / 0.664 | 82.5% / 0.642 | 78.9% / 0.603 |
-| Whole question, median 21 words | 38.9% / 0.251 | 66.7% / 0.508 | 72.8% / 0.548 | 69.3% / 0.495 |
+| Agent query, median 8 words | ≈ 81 (70.8%) / 0.483 | 95 (83.3%) / 0.664 | 94 (82.5%) / 0.642 | 90 (78.9%) / 0.603 |
+| Whole question, median 21 words | ≈ 44 (38.9%) / 0.251 | 76 (66.7%) / 0.508 | 83 (72.8%) / 0.548 | 79 (69.3%) / 0.495 |
 
-**Synthetic queries, scored against the source page (top 3 / MRR@10, 109 each):**
+**Synthetic queries, scored against the source page (top 3, out of 109 / MRR@10):**
 
 | Queries | Today, 200 tie orders | Proposed | Workspace BM25 | FTS5 bm25 |
 |---|---|---|---|---|
-| Keyword, median 5 words | 87% / 0.766 | 94% / 0.861 | 94% / 0.845 | 94% / 0.848 |
-| Question, 21 words | 22% / 0.201 | 67% / 0.558 | 72% / 0.637 | 73% / 0.657 |
-| Paraphrase, 26 words | 9% / 0.074 | 19% / 0.175 | 33% / 0.293 | 32% / 0.298 |
+| Keyword, median 5 words | ≈ 95 (87%) / 0.766 | 102 (94%) / 0.861 | 103 (94%) / 0.845 | 102 (94%) / 0.848 |
+| Question, 21 words | ≈ 24 (22%) / 0.201 | 73 (67%) / 0.558 | 78 (72%) / 0.637 | 80 (73%) / 0.657 |
+| Paraphrase, 26 words | ≈ 10 (9%) / 0.074 | 21 (19%) / 0.175 | 36 (33%) / 0.293 | 35 (32%) / 0.298 |
 
 - **Paired differences, proposed − today (averaged over tie orders), 95% CI:**
-  - Agent queries: answer in the top 5 +12.6 points [4.8, 20.6]; nDCG@5 +0.181 [0.143, 0.220], better on 130 questions, worse on 29, equal on 10.
-  - Whole questions: answer in the top 5 +27.8 points [19.4, 36.2]; nDCG@5 +0.257 [0.219, 0.297], better on 135, worse on 22, equal on 12.
+  - Agent queries: answer in the top 5 +12.6 points [4.8, 20.6], about 14 more questions of 114 (between 5 and 23); nDCG@5 +0.181 [0.143, 0.220], better on 130 questions, worse on 29, equal on 10.
+  - Whole questions: answer in the top 5 +27.8 points [19.4, 36.2], about 32 more (between 22 and 41); nDCG@5 +0.257 [0.219, 0.297], better on 135, worse on 22, equal on 12.
   - Synthetic, MRR@10: keyword +0.096 [0.052, 0.143] (better on 39, worse on 8); question +0.357 [0.288, 0.427] (73 / 7); paraphrase +0.101 [0.060, 0.146] (31 / 4).
-- **Real documents:** MRR@10 0.597 → 0.651, +0.055 [0.026, 0.087]; better on 46 queries, worse on 20. English and Portuguese gain about the same (+0.054, +0.057).
+- **Real documents:** MRR@10 0.597 → 0.651, +0.055 [0.026, 0.087]; better on 46 of the 255 queries, worse on 20, the same on 189. English and Portuguese gain about the same (+0.054, +0.057).
 - **Where BM25 is still ahead:** long natural-language input. A tokenized BM25 drops stopwords and matches whole words, while substring matching still lets "a" and "do" reach every page. The proposal closes most of the gap on questions and less of it on paraphrases. On agent queries it is level with BM25.
 - **The synthetic keyword queries are the tuning set**, so their gain is not evidence on its own.
 
