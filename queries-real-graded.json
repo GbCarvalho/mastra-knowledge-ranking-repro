@@ -34,7 +34,16 @@
    "docs-skills": 0,
    "docs-studio-auth": 0,
    "docs-studio-overview": 1
-  }
+  },
+  "secondRound": [
+   "docs-studio-deployment",
+   "reference-datasets-listExperiments",
+   "docs-workflows-overview",
+   "reference-server-create-route",
+   "docs-skills",
+   "docs-studio-auth",
+   "docs-studio-overview"
+  ]
  },
  {
   "id": "i19011-agent",
@@ -71,7 +80,16 @@
    "docs-skills": 0,
    "docs-studio-auth": 0,
    "docs-studio-overview": 1
-  }
+  },
+  "secondRound": [
+   "docs-studio-deployment",
+   "reference-datasets-listExperiments",
+   "docs-workflows-overview",
+   "reference-server-create-route",
+   "docs-skills",
+   "docs-studio-auth",
+   "docs-studio-overview"
+  ]
  },
  {
   "id": "i15334-raw",
@@ -108,7 +126,14 @@
    "reference-memory-cloneThread": 0,
    "reference-pubsub-valkey-streams": 0,
    "docs-memory-multi-user-threads": 0
-  }
+  },
+  "secondRound": [
+   "docs-channels",
+   "integrations-channels-slack",
+   "reference-memory-cloneThread",
+   "reference-pubsub-valkey-streams",
+   "docs-memory-multi-user-threads"
+  ]
  },
  {
   "id": "i15334-agent",
@@ -145,7 +170,14 @@
    "reference-memory-cloneThread": 0,
    "reference-pubsub-valkey-streams": 0,
    "docs-memory-multi-user-threads": 0
-  }
+  },
+  "secondRound": [
+   "docs-channels",
+   "integrations-channels-slack",
+   "reference-memory-cloneThread",
+   "reference-pubsub-valkey-streams",
+   "docs-memory-multi-user-threads"
+  ]
  },
  {
   "id": "i14820-raw",
@@ -168,7 +200,10 @@
    "docs-harness-background-tasks": 1,
    "docs-agents-tools": 0,
    "reference-signals-task-signal-provider": 0
-  }
+  },
+  "secondRound": [
+   "reference-signals-task-signal-provider"
+  ]
  },
  {
   "id": "i14820-agent",
@@ -191,7 +226,10 @@
    "docs-harness-background-tasks": 1,
    "docs-agents-tools": 0,
    "reference-signals-task-signal-provider": 0
-  }
+  },
+  "secondRound": [
+   "reference-signals-task-signal-provider"
+  ]
  },
  {
   "id": "i14071-raw",
@@ -221,7 +259,13 @@
    "docs-server-mastra-client": 1,
    "reference-signals-thread-events": 1,
    "integrations-agentic-ui-assistant-ui": 1
-  }
+  },
+  "secondRound": [
+   "docs-agents-tools",
+   "docs-server-mastra-client",
+   "reference-signals-thread-events",
+   "integrations-agentic-ui-assistant-ui"
+  ]
  },
  {
   "id": "i14071-agent",
@@ -251,7 +295,13 @@
    "docs-server-mastra-client": 1,
    "reference-signals-thread-events": 1,
    "integrations-agentic-ui-assistant-ui": 1
-  }
+  },
+  "secondRound": [
+   "docs-agents-tools",
+   "docs-server-mastra-client",
+   "reference-signals-thread-events",
+   "integrations-agentic-ui-assistant-ui"
+  ]
  },
  {
   "id": "i13380-raw",
@@ -274,7 +324,10 @@
    "docs-workflows-snapshots": 0,
    "docs-agents-tools": 1,
    "reference-workflows-run-methods-resume": 1
-  }
+  },
+  "secondRound": [
+   "reference-workflows-run-methods-resume"
+  ]
  },
  {
   "id": "i13380-agent",
@@ -297,7 +350,10 @@
    "docs-workflows-snapshots": 0,
    "docs-agents-tools": 1,
    "reference-workflows-run-methods-resume": 1
-  }
+  },
+  "secondRound": [
+   "reference-workflows-run-methods-resume"
+  ]
  },
  {
   "id": "i11856-raw",
@@ -398,7 +454,10 @@
    "reference-observability-tracing-exporters-langfuse": 0,
    "reference-configuration": 0,
    "docs-server-server-adapters": 1
-  }
+  },
+  "secondRound": [
+   "docs-server-server-adapters"
+  ]
  },
  {
   "id": "i11291-agent",
@@ -427,7 +486,10 @@
    "reference-observability-tracing-exporters-langfuse": 0,
    "reference-configuration": 0,
    "docs-server-server-adapters": 1
-  }
+  },
+  "secondRound": [
+   "docs-server-server-adapters"
+  ]
  },
  {
   "id": "i10962-raw",
@@ -454,7 +516,11 @@
    "integrations-auth-firebase": 0,
    "docs-connections-acp": 0,
    "integrations-frameworks-next-js": 0
-  }
+  },
+  "secondRound": [
+   "docs-connections-acp",
+   "integrations-frameworks-next-js"
+  ]
  },
  {
   "id": "i10962-agent",
@@ -481,7 +547,11 @@
    "integrations-auth-firebase": 0,
    "docs-connections-acp": 0,
    "integrations-frameworks-next-js": 0
-  }
+  },
+  "secondRound": [
+   "docs-connections-acp",
+   "integrations-frameworks-next-js"
+  ]
  },
  {
   "id": "i10524-raw",
@@ -506,7 +576,10 @@
    "integrations-auth-supabase": 0,
    "reference-rag-vector-databases": 1,
    "integrations-vectors-duckdb": 0
-  }
+  },
+  "secondRound": [
+   "integrations-vectors-duckdb"
+  ]
  },
  {
   "id": "i10524-agent",
@@ -531,7 +604,10 @@
    "integrations-auth-supabase": 0,
    "reference-rag-vector-databases": 1,
    "integrations-vectors-duckdb": 0
-  }
+  },
+  "secondRound": [
+   "integrations-vectors-duckdb"
+  ]
  },
  {
   "id": "i10348-raw",
@@ -613,7 +689,11 @@
    "reference-agents-generateLegacy": 0,
    "docs-guides-agent-lifecycle": 1,
    "reference-streaming-smoothStream": 0
-  }
+  },
+  "secondRound": [
+   "docs-guides-agent-lifecycle",
+   "reference-streaming-smoothStream"
+  ]
  },
  {
   "id": "i10099-agent",
@@ -645,7 +725,11 @@
    "reference-agents-generateLegacy": 0,
    "docs-guides-agent-lifecycle": 1,
    "reference-streaming-smoothStream": 0
-  }
+  },
+  "secondRound": [
+   "docs-guides-agent-lifecycle",
+   "reference-streaming-smoothStream"
+  ]
  },
  {
   "id": "i8528-raw",
@@ -671,7 +755,12 @@
    "reference-processors-batch-parts-processor": 0,
    "reference-streaming-agents-MastraModelOutput": 1,
    "reference-ai-sdk-overview": 1
-  }
+  },
+  "secondRound": [
+   "reference-processors-batch-parts-processor",
+   "reference-streaming-agents-MastraModelOutput",
+   "reference-ai-sdk-overview"
+  ]
  },
  {
   "id": "i8528-agent",
@@ -697,7 +786,12 @@
    "reference-processors-batch-parts-processor": 0,
    "reference-streaming-agents-MastraModelOutput": 1,
    "reference-ai-sdk-overview": 1
-  }
+  },
+  "secondRound": [
+   "reference-processors-batch-parts-processor",
+   "reference-streaming-agents-MastraModelOutput",
+   "reference-ai-sdk-overview"
+  ]
  },
  {
   "id": "i8043-raw",
@@ -729,7 +823,13 @@
    "docs-workflows-scheduled-workflows": 0,
    "reference-agents-durable-agent": 0,
    "docs-workflows-agents-and-tools": 0
-  }
+  },
+  "secondRound": [
+   "reference-workflows-step",
+   "docs-workflows-scheduled-workflows",
+   "reference-agents-durable-agent",
+   "docs-workflows-agents-and-tools"
+  ]
  },
  {
   "id": "i8043-agent",
@@ -761,7 +861,13 @@
    "docs-workflows-scheduled-workflows": 0,
    "reference-agents-durable-agent": 0,
    "docs-workflows-agents-and-tools": 0
-  }
+  },
+  "secondRound": [
+   "reference-workflows-step",
+   "docs-workflows-scheduled-workflows",
+   "reference-agents-durable-agent",
+   "docs-workflows-agents-and-tools"
+  ]
  },
  {
   "id": "i7175-raw",
@@ -791,7 +897,13 @@
    "reference-observability-tracing-exporters-console-exporter": 0,
    "reference-tools-task-tools": 0,
    "integrations-observability-langsmith": 1
-  }
+  },
+  "secondRound": [
+   "reference-server-builtin-mcp-tools",
+   "reference-observability-tracing-exporters-console-exporter",
+   "reference-tools-task-tools",
+   "integrations-observability-langsmith"
+  ]
  },
  {
   "id": "i7175-agent",
@@ -821,7 +933,13 @@
    "reference-observability-tracing-exporters-console-exporter": 0,
    "reference-tools-task-tools": 0,
    "integrations-observability-langsmith": 1
-  }
+  },
+  "secondRound": [
+   "reference-server-builtin-mcp-tools",
+   "reference-observability-tracing-exporters-console-exporter",
+   "reference-tools-task-tools",
+   "integrations-observability-langsmith"
+  ]
  },
  {
   "id": "i6531-raw",
@@ -855,7 +973,14 @@
    "reference-file-based-agents-instructions": 1,
    "docs-guides-context-engineering": 0,
    "reference-agents-getInstructions": 2
-  }
+  },
+  "secondRound": [
+   "docs-agents-overview",
+   "docs-auth-custom-auth-provider",
+   "reference-file-based-agents-instructions",
+   "docs-guides-context-engineering",
+   "reference-agents-getInstructions"
+  ]
  },
  {
   "id": "i6531-agent",
@@ -889,7 +1014,14 @@
    "reference-file-based-agents-instructions": 1,
    "docs-guides-context-engineering": 0,
    "reference-agents-getInstructions": 2
-  }
+  },
+  "secondRound": [
+   "docs-agents-overview",
+   "docs-auth-custom-auth-provider",
+   "reference-file-based-agents-instructions",
+   "docs-guides-context-engineering",
+   "reference-agents-getInstructions"
+  ]
  },
  {
   "id": "i21635-raw",
@@ -912,7 +1044,11 @@
    "integrations-frameworks-electron": 1,
    "reference-ai-sdk-overview": 1,
    "reference-datasets-listVersions": 0
-  }
+  },
+  "secondRound": [
+   "reference-ai-sdk-overview",
+   "reference-datasets-listVersions"
+  ]
  },
  {
   "id": "i21635-agent",
@@ -935,7 +1071,11 @@
    "integrations-frameworks-electron": 1,
    "reference-ai-sdk-overview": 1,
    "reference-datasets-listVersions": 0
-  }
+  },
+  "secondRound": [
+   "reference-ai-sdk-overview",
+   "reference-datasets-listVersions"
+  ]
  },
  {
   "id": "i20796-raw",
@@ -968,7 +1108,11 @@
    "docs-harness-durable-agents": 0,
    "reference-rag-database-config": 0,
    "reference-observability-tracing-instances": 0
-  }
+  },
+  "secondRound": [
+   "reference-rag-database-config",
+   "reference-observability-tracing-instances"
+  ]
  },
  {
   "id": "i20796-agent",
@@ -1001,7 +1145,11 @@
    "docs-harness-durable-agents": 0,
    "reference-rag-database-config": 0,
    "reference-observability-tracing-instances": 0
-  }
+  },
+  "secondRound": [
+   "reference-rag-database-config",
+   "reference-observability-tracing-instances"
+  ]
  },
  {
   "id": "i18193-raw",
@@ -1028,7 +1176,10 @@
    "integrations-auth-neon": 1,
    "reference-auth-clerk": 1,
    "docs-auth-custom-auth-provider": 1
-  }
+  },
+  "secondRound": [
+   "docs-auth-custom-auth-provider"
+  ]
  },
  {
   "id": "i18193-agent",
@@ -1055,7 +1206,10 @@
    "integrations-auth-neon": 1,
    "reference-auth-clerk": 1,
    "docs-auth-custom-auth-provider": 1
-  }
+  },
+  "secondRound": [
+   "docs-auth-custom-auth-provider"
+  ]
  },
  {
   "id": "i17749-raw",
@@ -1090,7 +1244,12 @@
    "reference-memory-copyThread": 0,
    "reference-datasets-getItemHistory": 0,
    "reference-processors-provider-history-compat": 0
-  }
+  },
+  "secondRound": [
+   "reference-memory-copyThread",
+   "reference-datasets-getItemHistory",
+   "reference-processors-provider-history-compat"
+  ]
  },
  {
   "id": "i17749-agent",
@@ -1125,7 +1284,12 @@
    "reference-memory-copyThread": 0,
    "reference-datasets-getItemHistory": 0,
    "reference-processors-provider-history-compat": 0
-  }
+  },
+  "secondRound": [
+   "reference-memory-copyThread",
+   "reference-datasets-getItemHistory",
+   "reference-processors-provider-history-compat"
+  ]
  },
  {
   "id": "i16131-raw",
@@ -1272,7 +1436,12 @@
    "integrations": 0,
    "docs-connections-sdk-agents": 0,
    "docs-workflows-control-flow": 0
-  }
+  },
+  "secondRound": [
+   "integrations",
+   "docs-connections-sdk-agents",
+   "docs-workflows-control-flow"
+  ]
  },
  {
   "id": "i15110-agent",
@@ -1299,7 +1468,12 @@
    "integrations": 0,
    "docs-connections-sdk-agents": 0,
    "docs-workflows-control-flow": 0
-  }
+  },
+  "secondRound": [
+   "integrations",
+   "docs-connections-sdk-agents",
+   "docs-workflows-control-flow"
+  ]
  },
  {
   "id": "i14647-raw",
@@ -1327,7 +1501,10 @@
    "docs-server-pubsub": 0,
    "reference-observability-tracing-advanced-queries": 0,
    "docs-auth-workers": 0
-  }
+  },
+  "secondRound": [
+   "docs-auth-workers"
+  ]
  },
  {
   "id": "i14647-agent",
@@ -1355,7 +1532,10 @@
    "docs-server-pubsub": 0,
    "reference-observability-tracing-advanced-queries": 0,
    "docs-auth-workers": 0
-  }
+  },
+  "secondRound": [
+   "docs-auth-workers"
+  ]
  },
  {
   "id": "i13188-raw",
@@ -1376,7 +1556,10 @@
    "integrations-vectors-duckdb": 1,
    "reference-rag-vector-databases": 1,
    "reference-rag-chunking-and-embedding": 0
-  }
+  },
+  "secondRound": [
+   "reference-rag-chunking-and-embedding"
+  ]
  },
  {
   "id": "i13188-agent",
@@ -1397,7 +1580,10 @@
    "integrations-vectors-duckdb": 1,
    "reference-rag-vector-databases": 1,
    "reference-rag-chunking-and-embedding": 0
-  }
+  },
+  "secondRound": [
+   "reference-rag-chunking-and-embedding"
+  ]
  },
  {
   "id": "i11704-raw",
@@ -1433,7 +1619,16 @@
    "docs-skills": 0,
    "reference-acp-create-acp-tool": 0,
    "reference-core-addDynamicWorkflow": 0
-  }
+  },
+  "secondRound": [
+   "reference-core-addDynamicWorkflows",
+   "reference-core-getMCPServer",
+   "docs-workflows-dynamic-workflows",
+   "docs-harness-durable-agents",
+   "docs-skills",
+   "reference-acp-create-acp-tool",
+   "reference-core-addDynamicWorkflow"
+  ]
  },
  {
   "id": "i11704-agent",
@@ -1469,7 +1664,16 @@
    "docs-skills": 0,
    "reference-acp-create-acp-tool": 0,
    "reference-core-addDynamicWorkflow": 0
-  }
+  },
+  "secondRound": [
+   "reference-core-addDynamicWorkflows",
+   "reference-core-getMCPServer",
+   "docs-workflows-dynamic-workflows",
+   "docs-harness-durable-agents",
+   "docs-skills",
+   "reference-acp-create-acp-tool",
+   "reference-core-addDynamicWorkflow"
+  ]
  },
  {
   "id": "i11205-raw",
@@ -1500,7 +1704,12 @@
    "reference-streaming-workflows-resumeStream": 1,
    "reference-workflows-run-methods-resume": 1,
    "reference-processors-prefill-error-handler": 0
-  }
+  },
+  "secondRound": [
+   "reference-streaming-workflows-resumeStream",
+   "reference-workflows-run-methods-resume",
+   "reference-processors-prefill-error-handler"
+  ]
  },
  {
   "id": "i11205-agent",
@@ -1531,7 +1740,12 @@
    "reference-streaming-workflows-resumeStream": 1,
    "reference-workflows-run-methods-resume": 1,
    "reference-processors-prefill-error-handler": 0
-  }
+  },
+  "secondRound": [
+   "reference-streaming-workflows-resumeStream",
+   "reference-workflows-run-methods-resume",
+   "reference-processors-prefill-error-handler"
+  ]
  },
  {
   "id": "i10936-raw",
@@ -1565,7 +1779,12 @@
    "reference-storage-composite": 0,
    "reference-storage-overview": 1,
    "reference-configuration": 0
-  }
+  },
+  "secondRound": [
+   "reference-storage-composite",
+   "reference-storage-overview",
+   "reference-configuration"
+  ]
  },
  {
   "id": "i10936-agent",
@@ -1599,7 +1818,12 @@
    "reference-storage-composite": 0,
    "reference-storage-overview": 1,
    "reference-configuration": 0
-  }
+  },
+  "secondRound": [
+   "reference-storage-composite",
+   "reference-storage-overview",
+   "reference-configuration"
+  ]
  },
  {
   "id": "i10347-raw",
@@ -1739,7 +1963,11 @@
    "integrations-frameworks-electron": 1,
    "reference-memory-summarizeThread": 0,
    "docs-memory-message-history": 2
-  }
+  },
+  "secondRound": [
+   "reference-memory-summarizeThread",
+   "docs-memory-message-history"
+  ]
  },
  {
   "id": "i9639-agent",
@@ -1767,7 +1995,11 @@
    "integrations-frameworks-electron": 1,
    "reference-memory-summarizeThread": 0,
    "docs-memory-message-history": 2
-  }
+  },
+  "secondRound": [
+   "reference-memory-summarizeThread",
+   "docs-memory-message-history"
+  ]
  },
  {
   "id": "i8970-raw",
@@ -1796,7 +2028,13 @@
    "reference-server-routes": 0,
    "reference-processors-memory-input-filter": 0,
    "integrations-vectors-libsql": 0
-  }
+  },
+  "secondRound": [
+   "integrations-vectors-duckdb",
+   "reference-server-routes",
+   "reference-processors-memory-input-filter",
+   "integrations-vectors-libsql"
+  ]
  },
  {
   "id": "i8970-agent",
@@ -1825,7 +2063,13 @@
    "reference-server-routes": 0,
    "reference-processors-memory-input-filter": 0,
    "integrations-vectors-libsql": 0
-  }
+  },
+  "secondRound": [
+   "integrations-vectors-duckdb",
+   "reference-server-routes",
+   "reference-processors-memory-input-filter",
+   "integrations-vectors-libsql"
+  ]
  },
  {
   "id": "i7995-raw",
@@ -1987,7 +2231,12 @@
    "reference-memory-cloneThread": 0,
    "docs-memory-multi-user-threads": 1,
    "reference-memory-createThread": 1
-  }
+  },
+  "secondRound": [
+   "reference-memory-cloneThread",
+   "docs-memory-multi-user-threads",
+   "reference-memory-createThread"
+  ]
  },
  {
   "id": "i7172-agent",
@@ -2029,7 +2278,12 @@
    "reference-memory-cloneThread": 0,
    "docs-memory-multi-user-threads": 1,
    "reference-memory-createThread": 1
-  }
+  },
+  "secondRound": [
+   "reference-memory-cloneThread",
+   "docs-memory-multi-user-threads",
+   "reference-memory-createThread"
+  ]
  },
  {
   "id": "i6524-raw",
@@ -2052,7 +2306,12 @@
    "reference-processors-response-cache": 1,
    "reference-pubsub-caching-pubsub": 0,
    "reference-processors-prompt-injection-detector": 0
-  }
+  },
+  "secondRound": [
+   "reference-processors-response-cache",
+   "reference-pubsub-caching-pubsub",
+   "reference-processors-prompt-injection-detector"
+  ]
  },
  {
   "id": "i6524-agent",
@@ -2075,7 +2334,12 @@
    "reference-processors-response-cache": 1,
    "reference-pubsub-caching-pubsub": 0,
    "reference-processors-prompt-injection-detector": 0
-  }
+  },
+  "secondRound": [
+   "reference-processors-response-cache",
+   "reference-pubsub-caching-pubsub",
+   "reference-processors-prompt-injection-detector"
+  ]
  },
  {
   "id": "i5992-raw",
@@ -2101,7 +2365,11 @@
    "reference-configuration": 0,
    "docs-workflows-overview": 0,
    "reference-observability-tracing-exporters-mastra-platform-exporter": 0
-  }
+  },
+  "secondRound": [
+   "docs-workflows-overview",
+   "reference-observability-tracing-exporters-mastra-platform-exporter"
+  ]
  },
  {
   "id": "i5992-agent",
@@ -2127,7 +2395,11 @@
    "reference-configuration": 0,
    "docs-workflows-overview": 0,
    "reference-observability-tracing-exporters-mastra-platform-exporter": 0
-  }
+  },
+  "secondRound": [
+   "docs-workflows-overview",
+   "reference-observability-tracing-exporters-mastra-platform-exporter"
+  ]
  },
  {
   "id": "i5390-raw",
@@ -2155,7 +2427,13 @@
    "reference-core-mastra-model-gateway": 1,
    "docs-server-overview": 0,
    "docs-agents-overview": 0
-  }
+  },
+  "secondRound": [
+   "docs-server-mastra-client",
+   "reference-core-mastra-model-gateway",
+   "docs-server-overview",
+   "docs-agents-overview"
+  ]
  },
  {
   "id": "i5390-agent",
@@ -2183,7 +2461,13 @@
    "reference-core-mastra-model-gateway": 1,
    "docs-server-overview": 0,
    "docs-agents-overview": 0
-  }
+  },
+  "secondRound": [
+   "docs-server-mastra-client",
+   "reference-core-mastra-model-gateway",
+   "docs-server-overview",
+   "docs-agents-overview"
+  ]
  },
  {
   "id": "i4949-raw",
@@ -2213,7 +2497,12 @@
    "docs-knowledge-patterns": 0,
    "docs-memory-multi-user-threads": 1,
    "reference-memory-copyThread": 0
-  }
+  },
+  "secondRound": [
+   "docs-knowledge-patterns",
+   "docs-memory-multi-user-threads",
+   "reference-memory-copyThread"
+  ]
  },
  {
   "id": "i4949-agent",
@@ -2243,7 +2532,12 @@
    "docs-knowledge-patterns": 0,
    "docs-memory-multi-user-threads": 1,
    "reference-memory-copyThread": 0
-  }
+  },
+  "secondRound": [
+   "docs-knowledge-patterns",
+   "docs-memory-multi-user-threads",
+   "reference-memory-copyThread"
+  ]
  },
  {
   "id": "i2772-raw",
@@ -2274,7 +2568,13 @@
    "docs-connections-overview": 0,
    "reference-processors-provider-history-compat": 0,
    "docs-studio-deployment": 0
-  }
+  },
+  "secondRound": [
+   "docs-agents-processors",
+   "docs-connections-overview",
+   "reference-processors-provider-history-compat",
+   "docs-studio-deployment"
+  ]
  },
  {
   "id": "i2772-agent",
@@ -2305,7 +2605,13 @@
    "docs-connections-overview": 0,
    "reference-processors-provider-history-compat": 0,
    "docs-studio-deployment": 0
-  }
+  },
+  "secondRound": [
+   "docs-agents-processors",
+   "docs-connections-overview",
+   "reference-processors-provider-history-compat",
+   "docs-studio-deployment"
+  ]
  },
  {
   "id": "i26700-raw",
@@ -2336,7 +2642,12 @@
    "docs-connections-overview": 0,
    "integrations": 1,
    "integrations-databases-valkey": 0
-  }
+  },
+  "secondRound": [
+   "docs-connections-overview",
+   "integrations",
+   "integrations-databases-valkey"
+  ]
  },
  {
   "id": "i26700-agent",
@@ -2367,7 +2678,12 @@
    "docs-connections-overview": 0,
    "integrations": 1,
    "integrations-databases-valkey": 0
-  }
+  },
+  "secondRound": [
+   "docs-connections-overview",
+   "integrations",
+   "integrations-databases-valkey"
+  ]
  },
  {
   "id": "i21443-raw",
@@ -2390,7 +2706,10 @@
    "docs-deployment-workers": 2,
    "reference-storage-retention": 0,
    "reference-file-based-agents-schedules": 1
-  }
+  },
+  "secondRound": [
+   "reference-file-based-agents-schedules"
+  ]
  },
  {
   "id": "i21443-agent",
@@ -2413,7 +2732,10 @@
    "docs-deployment-workers": 2,
    "reference-storage-retention": 0,
    "reference-file-based-agents-schedules": 1
-  }
+  },
+  "secondRound": [
+   "reference-file-based-agents-schedules"
+  ]
  },
  {
   "id": "i20692-raw",
@@ -2447,7 +2769,11 @@
    "docs-agents-resumable-streams": 1,
    "reference-workspace-workspace-class": 0,
    "reference-tools-submit-plan-tool": 1
-  }
+  },
+  "secondRound": [
+   "reference-workspace-workspace-class",
+   "reference-tools-submit-plan-tool"
+  ]
  },
  {
   "id": "i20692-agent",
@@ -2481,7 +2807,11 @@
    "docs-agents-resumable-streams": 1,
    "reference-workspace-workspace-class": 0,
    "reference-tools-submit-plan-tool": 1
-  }
+  },
+  "secondRound": [
+   "reference-workspace-workspace-class",
+   "reference-tools-submit-plan-tool"
+  ]
  },
  {
   "id": "i16997-raw",
@@ -2518,7 +2848,14 @@
    "docs-knowledge-agents-and-tools": 0,
    "reference-acp-acp-agent": 0,
    "reference-streaming-workflows-resumeStream": 1
-  }
+  },
+  "secondRound": [
+   "reference-agents-generate",
+   "docs-memory-multi-user-threads",
+   "docs-knowledge-agents-and-tools",
+   "reference-acp-acp-agent",
+   "reference-streaming-workflows-resumeStream"
+  ]
  },
  {
   "id": "i16997-agent",
@@ -2555,7 +2892,14 @@
    "docs-knowledge-agents-and-tools": 0,
    "reference-acp-acp-agent": 0,
    "reference-streaming-workflows-resumeStream": 1
-  }
+  },
+  "secondRound": [
+   "reference-agents-generate",
+   "docs-memory-multi-user-threads",
+   "docs-knowledge-agents-and-tools",
+   "reference-acp-acp-agent",
+   "reference-streaming-workflows-resumeStream"
+  ]
  },
  {
   "id": "i16030-raw",
@@ -2584,7 +2928,10 @@
    "docs-agents-resumable-streams": 0,
    "integrations-channels-teams": 0,
    "reference-agent-controller-agent-controller-class": 0
-  }
+  },
+  "secondRound": [
+   "reference-agent-controller-agent-controller-class"
+  ]
  },
  {
   "id": "i16030-agent",
@@ -2613,7 +2960,10 @@
    "docs-agents-resumable-streams": 0,
    "integrations-channels-teams": 0,
    "reference-agent-controller-agent-controller-class": 0
-  }
+  },
+  "secondRound": [
+   "reference-agent-controller-agent-controller-class"
+  ]
  },
  {
   "id": "i15624-raw",
@@ -2638,7 +2988,11 @@
    "docs-agents-guardrails": 0,
    "reference-workflows-workflow": 1,
    "reference-processors-unsupported-file-handler": 0
-  }
+  },
+  "secondRound": [
+   "reference-workflows-workflow",
+   "reference-processors-unsupported-file-handler"
+  ]
  },
  {
   "id": "i15624-agent",
@@ -2663,7 +3017,11 @@
    "docs-agents-guardrails": 0,
    "reference-workflows-workflow": 1,
    "reference-processors-unsupported-file-handler": 0
-  }
+  },
+  "secondRound": [
+   "reference-workflows-workflow",
+   "reference-processors-unsupported-file-handler"
+  ]
  },
  {
   "id": "i15044-raw",
@@ -2693,7 +3051,10 @@
    "reference-observability-tracing-interfaces": 0,
    "docs-server-custom-adapters": 0,
    "reference-observability-tracing-advanced-queries": 0
-  }
+  },
+  "secondRound": [
+   "reference-observability-tracing-advanced-queries"
+  ]
  },
  {
   "id": "i15044-agent",
@@ -2723,7 +3084,10 @@
    "reference-observability-tracing-interfaces": 0,
    "docs-server-custom-adapters": 0,
    "reference-observability-tracing-advanced-queries": 0
-  }
+  },
+  "secondRound": [
+   "reference-observability-tracing-advanced-queries"
+  ]
  },
  {
   "id": "i14589-raw",
@@ -2756,7 +3120,13 @@
    "docs-workflows-agents-and-tools": 0,
    "docs-workflows-time-travel": 0,
    "reference-pubsub-caching-pubsub": 0
-  }
+  },
+  "secondRound": [
+   "docs-signals-sending-signals",
+   "docs-workflows-agents-and-tools",
+   "docs-workflows-time-travel",
+   "reference-pubsub-caching-pubsub"
+  ]
  },
  {
   "id": "i14589-agent",
@@ -2789,7 +3159,13 @@
    "docs-workflows-agents-and-tools": 0,
    "docs-workflows-time-travel": 0,
    "reference-pubsub-caching-pubsub": 0
-  }
+  },
+  "secondRound": [
+   "docs-signals-sending-signals",
+   "docs-workflows-agents-and-tools",
+   "docs-workflows-time-travel",
+   "reference-pubsub-caching-pubsub"
+  ]
  },
  {
   "id": "i13983-raw",
@@ -2817,7 +3193,10 @@
    "docs-guides-agent-lifecycle": 0,
    "reference-processors-skills-processor": 1,
    "docs-sandbox-skills": 1
-  }
+  },
+  "secondRound": [
+   "docs-sandbox-skills"
+  ]
  },
  {
   "id": "i13983-agent",
@@ -2845,7 +3224,10 @@
    "docs-guides-agent-lifecycle": 0,
    "reference-processors-skills-processor": 1,
    "docs-sandbox-skills": 1
-  }
+  },
+  "secondRound": [
+   "docs-sandbox-skills"
+  ]
  },
  {
   "id": "i13029-raw",
@@ -2877,7 +3259,11 @@
    "reference-memory-observational-memory": 0,
    "docs-evals-running-in-ci": 0,
    "docs-evals-multi-turn": 0
-  }
+  },
+  "secondRound": [
+   "docs-evals-running-in-ci",
+   "docs-evals-multi-turn"
+  ]
  },
  {
   "id": "i13029-agent",
@@ -2909,7 +3295,11 @@
    "reference-memory-observational-memory": 0,
    "docs-evals-running-in-ci": 0,
    "docs-evals-multi-turn": 0
-  }
+  },
+  "secondRound": [
+   "docs-evals-running-in-ci",
+   "docs-evals-multi-turn"
+  ]
  },
  {
   "id": "i11556-raw",
@@ -2943,7 +3333,10 @@
    "docs-knowledge-overview": 0,
    "reference-observability-tracing-advanced-queries": 0,
    "docs-guides-mcp-authentication-authorization": 0
-  }
+  },
+  "secondRound": [
+   "docs-guides-mcp-authentication-authorization"
+  ]
  },
  {
   "id": "i11556-agent",
@@ -2977,7 +3370,10 @@
    "docs-knowledge-overview": 0,
    "reference-observability-tracing-advanced-queries": 0,
    "docs-guides-mcp-authentication-authorization": 0
-  }
+  },
+  "secondRound": [
+   "docs-guides-mcp-authentication-authorization"
+  ]
  },
  {
   "id": "i11161-raw",
@@ -3006,7 +3402,15 @@
    "docs-server-custom-api-routes": 0,
    "docs-server-custom-adapters": 0,
    "docs-auth-custom-auth-provider": 0
-  }
+  },
+  "secondRound": [
+   "docs-studio-auth",
+   "reference-server-register-api-route",
+   "docs-skills",
+   "docs-server-custom-api-routes",
+   "docs-server-custom-adapters",
+   "docs-auth-custom-auth-provider"
+  ]
  },
  {
   "id": "i11161-agent",
@@ -3035,7 +3439,15 @@
    "docs-server-custom-api-routes": 0,
    "docs-server-custom-adapters": 0,
    "docs-auth-custom-auth-provider": 0
-  }
+  },
+  "secondRound": [
+   "docs-studio-auth",
+   "reference-server-register-api-route",
+   "docs-skills",
+   "docs-server-custom-api-routes",
+   "docs-server-custom-adapters",
+   "docs-auth-custom-auth-provider"
+  ]
  },
  {
   "id": "i10476-raw",
@@ -3056,7 +3468,10 @@
    "integrations-agentic-ui-copilotkit": 0,
    "integrations-frameworks-next-js": 0,
    "docs-server-overview": 1
-  }
+  },
+  "secondRound": [
+   "docs-server-overview"
+  ]
  },
  {
   "id": "i10476-agent",
@@ -3077,7 +3492,10 @@
    "integrations-agentic-ui-copilotkit": 0,
    "integrations-frameworks-next-js": 0,
    "docs-server-overview": 1
-  }
+  },
+  "secondRound": [
+   "docs-server-overview"
+  ]
  },
  {
   "id": "i10346-raw",
@@ -3164,7 +3582,12 @@
    "docs-agents-resumable-streams": 0,
    "reference-streaming-smoothStream": 1,
    "docs-server-custom-api-routes": 0
-  }
+  },
+  "secondRound": [
+   "docs-agents-resumable-streams",
+   "reference-streaming-smoothStream",
+   "docs-server-custom-api-routes"
+  ]
  },
  {
   "id": "i9971-agent",
@@ -3197,7 +3620,12 @@
    "docs-agents-resumable-streams": 0,
    "reference-streaming-smoothStream": 1,
    "docs-server-custom-api-routes": 0
-  }
+  },
+  "secondRound": [
+   "docs-agents-resumable-streams",
+   "reference-streaming-smoothStream",
+   "docs-server-custom-api-routes"
+  ]
  },
  {
   "id": "i9503-raw",
@@ -3288,7 +3716,10 @@
    "docs-agents-human-in-the-loop": 0,
    "reference-streaming-smoothStream": 1,
    "docs-server-mastra-client": 1
-  }
+  },
+  "secondRound": [
+   "docs-server-mastra-client"
+  ]
  },
  {
   "id": "i8966-agent",
@@ -3325,7 +3756,10 @@
    "docs-agents-human-in-the-loop": 0,
    "reference-streaming-smoothStream": 1,
    "docs-server-mastra-client": 1
-  }
+  },
+  "secondRound": [
+   "docs-server-mastra-client"
+  ]
  },
  {
   "id": "i8259-raw",
@@ -3408,7 +3842,10 @@
    "reference-observability-tracing-advanced-queries": 0,
    "docs-evals-experiments": 0,
    "docs-harness-agent-controller": 0
-  }
+  },
+  "secondRound": [
+   "docs-harness-agent-controller"
+  ]
  },
  {
   "id": "i7941-agent",
@@ -3437,7 +3874,10 @@
    "reference-observability-tracing-advanced-queries": 0,
    "docs-evals-experiments": 0,
    "docs-harness-agent-controller": 0
-  }
+  },
+  "secondRound": [
+   "docs-harness-agent-controller"
+  ]
  },
  {
   "id": "i7471-raw",
@@ -3467,7 +3907,13 @@
    "docs-connections-sdk-agents": 0,
    "reference-ai-sdk-overview": 1,
    "docs-server-mastra-client": 1
-  }
+  },
+  "secondRound": [
+   "docs-knowledge-patterns",
+   "docs-connections-sdk-agents",
+   "reference-ai-sdk-overview",
+   "docs-server-mastra-client"
+  ]
  },
  {
   "id": "i7471-agent",
@@ -3497,7 +3943,13 @@
    "docs-connections-sdk-agents": 0,
    "reference-ai-sdk-overview": 1,
    "docs-server-mastra-client": 1
-  }
+  },
+  "secondRound": [
+   "docs-knowledge-patterns",
+   "docs-connections-sdk-agents",
+   "reference-ai-sdk-overview",
+   "docs-server-mastra-client"
+  ]
  },
  {
   "id": "i7166-raw",
@@ -3524,7 +3976,13 @@
    "reference-streaming-workflows-resumeStream": 1,
    "docs-agents-structured-output": 1,
    "reference-workflows-workflow": 0
-  }
+  },
+  "secondRound": [
+   "docs-workflows-control-flow",
+   "reference-streaming-workflows-resumeStream",
+   "docs-agents-structured-output",
+   "reference-workflows-workflow"
+  ]
  },
  {
   "id": "i7166-agent",
@@ -3551,7 +4009,13 @@
    "reference-streaming-workflows-resumeStream": 1,
    "docs-agents-structured-output": 1,
    "reference-workflows-workflow": 0
-  }
+  },
+  "secondRound": [
+   "docs-workflows-control-flow",
+   "reference-streaming-workflows-resumeStream",
+   "docs-agents-structured-output",
+   "reference-workflows-workflow"
+  ]
  },
  {
   "id": "i5991-raw",
@@ -3580,7 +4044,10 @@
    "reference-memory-observational-memory": 0,
    "reference-processors-pii-detector": 0,
    "docs-agents-structured-output": 0
-  }
+  },
+  "secondRound": [
+   "docs-agents-structured-output"
+  ]
  },
  {
   "id": "i5991-agent",
@@ -3609,7 +4076,10 @@
    "reference-memory-observational-memory": 0,
    "reference-processors-pii-detector": 0,
    "docs-agents-structured-output": 0
-  }
+  },
+  "secondRound": [
+   "docs-agents-structured-output"
+  ]
  },
  {
   "id": "i4916-raw",
@@ -3683,7 +4153,10 @@
    "reference-pubsub-valkey-streams": 2,
    "integrations-databases-upstash": 1,
    "integrations-databases-redis": 1
-  }
+  },
+  "secondRound": [
+   "integrations-databases-redis"
+  ]
  },
  {
   "id": "i21336-agent",
@@ -3705,7 +4178,10 @@
    "reference-pubsub-valkey-streams": 2,
    "integrations-databases-upstash": 1,
    "integrations-databases-redis": 1
-  }
+  },
+  "secondRound": [
+   "integrations-databases-redis"
+  ]
  },
  {
   "id": "i19590-raw",
@@ -3729,7 +4205,11 @@
    "docs-server-server-adapters": 1,
    "docs-harness-agent-controller": 1,
    "reference-ai-sdk-overview": 1
-  }
+  },
+  "secondRound": [
+   "docs-harness-agent-controller",
+   "reference-ai-sdk-overview"
+  ]
  },
  {
   "id": "i19590-agent",
@@ -3753,7 +4233,11 @@
    "docs-server-server-adapters": 1,
    "docs-harness-agent-controller": 1,
    "reference-ai-sdk-overview": 1
-  }
+  },
+  "secondRound": [
+   "docs-harness-agent-controller",
+   "reference-ai-sdk-overview"
+  ]
  },
  {
   "id": "i17392-raw",
@@ -3786,7 +4270,13 @@
    "reference-deployer": 0,
    "reference": 0,
    "docs-signals-sending-signals": 0
-  }
+  },
+  "secondRound": [
+   "docs-connections-acp",
+   "reference-deployer",
+   "reference",
+   "docs-signals-sending-signals"
+  ]
  },
  {
   "id": "i17392-agent",
@@ -3819,7 +4309,13 @@
    "reference-deployer": 0,
    "reference": 0,
    "docs-signals-sending-signals": 0
-  }
+  },
+  "secondRound": [
+   "docs-connections-acp",
+   "reference-deployer",
+   "reference",
+   "docs-signals-sending-signals"
+  ]
  },
  {
   "id": "i15951-raw",
@@ -3850,7 +4346,11 @@
    "docs-server-request-context": 2,
    "docs-memory-multi-user-threads": 0,
    "reference-coding-agent-build-base-prompt": 0
-  }
+  },
+  "secondRound": [
+   "docs-memory-multi-user-threads",
+   "reference-coding-agent-build-base-prompt"
+  ]
  },
  {
   "id": "i15951-agent",
@@ -3881,7 +4381,11 @@
    "docs-server-request-context": 2,
    "docs-memory-multi-user-threads": 0,
    "reference-coding-agent-build-base-prompt": 0
-  }
+  },
+  "secondRound": [
+   "docs-memory-multi-user-threads",
+   "reference-coding-agent-build-base-prompt"
+  ]
  },
  {
   "id": "i15621-raw",
@@ -3908,7 +4412,11 @@
    "reference-agents-channels": 0,
    "reference-workspace-sandbox": 0,
    "reference-workspace-factory-sandbox": 0
-  }
+  },
+  "secondRound": [
+   "reference-workspace-sandbox",
+   "reference-workspace-factory-sandbox"
+  ]
  },
  {
   "id": "i15621-agent",
@@ -3935,7 +4443,11 @@
    "reference-agents-channels": 0,
    "reference-workspace-sandbox": 0,
    "reference-workspace-factory-sandbox": 0
-  }
+  },
+  "secondRound": [
+   "reference-workspace-sandbox",
+   "reference-workspace-factory-sandbox"
+  ]
  },
  {
   "id": "i15027-raw",
@@ -3970,7 +4482,11 @@
    "reference-streaming-agents-streamUntilIdle": 0,
    "docs-agents-processors": 0,
    "reference-streaming-smoothStream": 0
-  }
+  },
+  "secondRound": [
+   "docs-agents-processors",
+   "reference-streaming-smoothStream"
+  ]
  },
  {
   "id": "i15027-agent",
@@ -4005,7 +4521,11 @@
    "reference-streaming-agents-streamUntilIdle": 0,
    "docs-agents-processors": 0,
    "reference-streaming-smoothStream": 0
-  }
+  },
+  "secondRound": [
+   "docs-agents-processors",
+   "reference-streaming-smoothStream"
+  ]
  },
  {
   "id": "i14454-raw",
@@ -4030,7 +4550,11 @@
    "docs-agents-human-in-the-loop": 0,
    "reference-ai-sdk-overview": 1,
    "docs-connections-sdk-agents": 0
-  }
+  },
+  "secondRound": [
+   "reference-ai-sdk-overview",
+   "docs-connections-sdk-agents"
+  ]
  },
  {
   "id": "i14454-agent",
@@ -4055,7 +4579,11 @@
    "docs-agents-human-in-the-loop": 0,
    "reference-ai-sdk-overview": 1,
    "docs-connections-sdk-agents": 0
-  }
+  },
+  "secondRound": [
+   "reference-ai-sdk-overview",
+   "docs-connections-sdk-agents"
+  ]
  },
  {
   "id": "i12702-raw",
@@ -4143,7 +4671,15 @@
    "reference-processors-skill-search-processor": 0,
    "reference-processors-working-memory-processor": 0,
    "docs-sandbox-search": 0
-  }
+  },
+  "secondRound": [
+   "reference-signals-webhook-signal-provider",
+   "reference-rag-graph-rag-guide",
+   "docs-memory-working-memory",
+   "reference-processors-skill-search-processor",
+   "reference-processors-working-memory-processor",
+   "docs-sandbox-search"
+  ]
  },
  {
   "id": "i11555-agent",
@@ -4179,7 +4715,15 @@
    "reference-processors-skill-search-processor": 0,
    "reference-processors-working-memory-processor": 0,
    "docs-sandbox-search": 0
-  }
+  },
+  "secondRound": [
+   "reference-signals-webhook-signal-provider",
+   "reference-rag-graph-rag-guide",
+   "docs-memory-working-memory",
+   "reference-processors-skill-search-processor",
+   "reference-processors-working-memory-processor",
+   "docs-sandbox-search"
+  ]
  },
  {
   "id": "i11147-raw",
@@ -4210,7 +4754,13 @@
    "reference-agents-generate": 0,
    "reference-agents-listSuspendedRuns": 1,
    "docs-workflows-dynamic-workflows": 0
-  }
+  },
+  "secondRound": [
+   "reference-workflows-run-methods-restart",
+   "reference-agents-generate",
+   "reference-agents-listSuspendedRuns",
+   "docs-workflows-dynamic-workflows"
+  ]
  },
  {
   "id": "i11147-agent",
@@ -4241,7 +4791,13 @@
    "reference-agents-generate": 0,
    "reference-agents-listSuspendedRuns": 1,
    "docs-workflows-dynamic-workflows": 0
-  }
+  },
+  "secondRound": [
+   "reference-workflows-run-methods-restart",
+   "reference-agents-generate",
+   "reference-agents-listSuspendedRuns",
+   "docs-workflows-dynamic-workflows"
+  ]
  },
  {
   "id": "i10474-raw",
@@ -4371,7 +4927,12 @@
    "reference-processors-regex-filter-processor": 0,
    "reference-processors-file-upload-processor": 0,
    "reference-processors-system-prompt-scrubber": 0
-  }
+  },
+  "secondRound": [
+   "reference-processors-regex-filter-processor",
+   "reference-processors-file-upload-processor",
+   "reference-processors-system-prompt-scrubber"
+  ]
  },
  {
   "id": "i9969-agent",
@@ -4399,7 +4960,12 @@
    "reference-processors-regex-filter-processor": 0,
    "reference-processors-file-upload-processor": 0,
    "reference-processors-system-prompt-scrubber": 0
-  }
+  },
+  "secondRound": [
+   "reference-processors-regex-filter-processor",
+   "reference-processors-file-upload-processor",
+   "reference-processors-system-prompt-scrubber"
+  ]
  },
  {
   "id": "i9501-raw",
@@ -4423,7 +4989,11 @@
    "docs-guides-streaming": 1,
    "reference-agents-listSuspendedRuns": 1,
    "reference-streaming-workflows-timeTravelStream": 0
-  }
+  },
+  "secondRound": [
+   "reference-agents-listSuspendedRuns",
+   "reference-streaming-workflows-timeTravelStream"
+  ]
  },
  {
   "id": "i9501-agent",
@@ -4447,7 +5017,11 @@
    "docs-guides-streaming": 1,
    "reference-agents-listSuspendedRuns": 1,
    "reference-streaming-workflows-timeTravelStream": 0
-  }
+  },
+  "secondRound": [
+   "reference-agents-listSuspendedRuns",
+   "reference-streaming-workflows-timeTravelStream"
+  ]
  },
  {
   "id": "i8952-raw",
@@ -4480,7 +5054,12 @@
    "reference-processors-message-history-processor": 1,
    "reference-memory-deleteMessages": 0,
    "docs-memory-working-memory": 0
-  }
+  },
+  "secondRound": [
+   "reference-processors-message-history-processor",
+   "reference-memory-deleteMessages",
+   "docs-memory-working-memory"
+  ]
  },
  {
   "id": "i8952-agent",
@@ -4513,7 +5092,12 @@
    "reference-processors-message-history-processor": 1,
    "reference-memory-deleteMessages": 0,
    "docs-memory-working-memory": 0
-  }
+  },
+  "secondRound": [
+   "reference-processors-message-history-processor",
+   "reference-memory-deleteMessages",
+   "docs-memory-working-memory"
+  ]
  },
  {
   "id": "i8257-raw",
@@ -4538,7 +5122,10 @@
    "reference-tools-create-tool": 0,
    "docs-harness-durable-agents": 0,
    "docs-agents-overview": 1
-  }
+  },
+  "secondRound": [
+   "docs-agents-overview"
+  ]
  },
  {
   "id": "i8257-agent",
@@ -4563,7 +5150,10 @@
    "reference-tools-create-tool": 0,
    "docs-harness-durable-agents": 0,
    "docs-agents-overview": 1
-  }
+  },
+  "secondRound": [
+   "docs-agents-overview"
+  ]
  },
  {
   "id": "i7939-raw",
@@ -4595,7 +5185,10 @@
    "reference-processors-token-cost-control": 0,
    "reference-agents-durable-agent": 0,
    "reference-agents-getLLM": 1
-  }
+  },
+  "secondRound": [
+   "reference-agents-getLLM"
+  ]
  },
  {
   "id": "i7939-agent",
@@ -4627,7 +5220,10 @@
    "reference-processors-token-cost-control": 0,
    "reference-agents-durable-agent": 0,
    "reference-agents-getLLM": 1
-  }
+  },
+  "secondRound": [
+   "reference-agents-getLLM"
+  ]
  },
  {
   "id": "i7286-raw",
@@ -4657,7 +5253,10 @@
    "reference-streaming-smoothStream": 1,
    "integrations-frameworks-vite-react": 1,
    "reference-processors-batch-parts-processor": 0
-  }
+  },
+  "secondRound": [
+   "reference-processors-batch-parts-processor"
+  ]
  },
  {
   "id": "i7286-agent",
@@ -4687,7 +5286,10 @@
    "reference-streaming-smoothStream": 1,
    "integrations-frameworks-vite-react": 1,
    "reference-processors-batch-parts-processor": 0
-  }
+  },
+  "secondRound": [
+   "reference-processors-batch-parts-processor"
+  ]
  },
  {
   "id": "i7156-raw",
@@ -4719,7 +5321,15 @@
    "reference-memory-updateThreadResourceId": 0,
    "reference-memory-cloneThread": 0,
    "docs-memory-multi-user-threads": 0
-  }
+  },
+  "secondRound": [
+   "reference-memory-deleteMessages",
+   "docs-signals-thread-streams",
+   "reference-server-routes",
+   "reference-memory-updateThreadResourceId",
+   "reference-memory-cloneThread",
+   "docs-memory-multi-user-threads"
+  ]
  },
  {
   "id": "i7156-agent",
@@ -4751,7 +5361,15 @@
    "reference-memory-updateThreadResourceId": 0,
    "reference-memory-cloneThread": 0,
    "docs-memory-multi-user-threads": 0
-  }
+  },
+  "secondRound": [
+   "reference-memory-deleteMessages",
+   "docs-signals-thread-streams",
+   "reference-server-routes",
+   "reference-memory-updateThreadResourceId",
+   "reference-memory-cloneThread",
+   "docs-memory-multi-user-threads"
+  ]
  },
  {
   "id": "i6230-raw",
@@ -4793,7 +5411,14 @@
    "reference-memory-summarizeThread": 0,
    "reference-memory-copyThread": 0,
    "reference-memory-cloneThread": 1
-  }
+  },
+  "secondRound": [
+   "integrations-databases-elasticsearch",
+   "reference-memory-settled",
+   "reference-memory-summarizeThread",
+   "reference-memory-copyThread",
+   "reference-memory-cloneThread"
+  ]
  },
  {
   "id": "i6230-agent",
@@ -4835,7 +5460,14 @@
    "reference-memory-summarizeThread": 0,
    "reference-memory-copyThread": 0,
    "reference-memory-cloneThread": 1
-  }
+  },
+  "secondRound": [
+   "integrations-databases-elasticsearch",
+   "reference-memory-settled",
+   "reference-memory-summarizeThread",
+   "reference-memory-copyThread",
+   "reference-memory-cloneThread"
+  ]
  },
  {
   "id": "i5798-raw",
@@ -4865,7 +5497,11 @@
    "reference-workflows-run-methods-timeTravel": 0,
    "reference-memory-observational-memory": 0,
    "reference-workflows-workflow-methods-foreach": 1
-  }
+  },
+  "secondRound": [
+   "reference-memory-observational-memory",
+   "reference-workflows-workflow-methods-foreach"
+  ]
  },
  {
   "id": "i5798-agent",
@@ -4895,7 +5531,11 @@
    "reference-workflows-run-methods-timeTravel": 0,
    "reference-memory-observational-memory": 0,
    "reference-workflows-workflow-methods-foreach": 1
-  }
+  },
+  "secondRound": [
+   "reference-memory-observational-memory",
+   "reference-workflows-workflow-methods-foreach"
+  ]
  },
  {
   "id": "i5057-raw",
@@ -4924,7 +5564,10 @@
    "docs-memory-observational-memory": 0,
    "reference-voice-text-to-speech": 0,
    "docs-agents-tools": 0
-  }
+  },
+  "secondRound": [
+   "docs-agents-tools"
+  ]
  },
  {
   "id": "i5057-agent",
@@ -4953,7 +5596,10 @@
    "docs-memory-observational-memory": 0,
    "reference-voice-text-to-speech": 0,
    "docs-agents-tools": 0
-  }
+  },
+  "secondRound": [
+   "docs-agents-tools"
+  ]
  },
  {
   "id": "i4576-raw",
@@ -4999,7 +5645,12 @@
    "reference-memory-getThreadById": 1,
    "reference-memory-copyThread": 0,
    "reference-memory-cloneThread": 0
-  }
+  },
+  "secondRound": [
+   "reference-memory-getThreadById",
+   "reference-memory-copyThread",
+   "reference-memory-cloneThread"
+  ]
  },
  {
   "id": "i4576-agent",
@@ -5045,7 +5696,12 @@
    "reference-memory-getThreadById": 1,
    "reference-memory-copyThread": 0,
    "reference-memory-cloneThread": 0
-  }
+  },
+  "secondRound": [
+   "reference-memory-getThreadById",
+   "reference-memory-copyThread",
+   "reference-memory-cloneThread"
+  ]
  },
  {
   "id": "i2660-raw",
@@ -5079,7 +5735,12 @@
    "docs-studio-observability": 1,
    "reference-rag-overview": 0,
    "integrations-observability-langfuse": 0
-  }
+  },
+  "secondRound": [
+   "docs-studio-observability",
+   "reference-rag-overview",
+   "integrations-observability-langfuse"
+  ]
  },
  {
   "id": "i2660-agent",
@@ -5113,7 +5774,12 @@
    "docs-studio-observability": 1,
    "reference-rag-overview": 0,
    "integrations-observability-langfuse": 0
-  }
+  },
+  "secondRound": [
+   "docs-studio-observability",
+   "reference-rag-overview",
+   "integrations-observability-langfuse"
+  ]
  },
  {
   "id": "i24550-raw",
@@ -5134,7 +5800,11 @@
    "docs-server-overview": 0,
    "docs-guides-mcp-authentication-authorization": 0,
    "docs-studio-deployment": 0
-  }
+  },
+  "secondRound": [
+   "docs-guides-mcp-authentication-authorization",
+   "docs-studio-deployment"
+  ]
  },
  {
   "id": "i24550-agent",
@@ -5155,7 +5825,11 @@
    "docs-server-overview": 0,
    "docs-guides-mcp-authentication-authorization": 0,
    "docs-studio-deployment": 0
-  }
+  },
+  "secondRound": [
+   "docs-guides-mcp-authentication-authorization",
+   "docs-studio-deployment"
+  ]
  },
  {
   "id": "i17996-raw",
@@ -5233,7 +5907,11 @@
    "docs-harness-background-tasks": 0,
    "docs-sandbox-overview": 0,
    "integrations-frameworks-nuxt": 0
-  }
+  },
+  "secondRound": [
+   "docs-sandbox-overview",
+   "integrations-frameworks-nuxt"
+  ]
  },
  {
   "id": "i16751-agent",
@@ -5265,7 +5943,11 @@
    "docs-harness-background-tasks": 0,
    "docs-sandbox-overview": 0,
    "integrations-frameworks-nuxt": 0
-  }
+  },
+  "secondRound": [
+   "docs-sandbox-overview",
+   "integrations-frameworks-nuxt"
+  ]
  },
  {
   "id": "i16355-raw",
@@ -5301,7 +5983,10 @@
    "docs-server-request-context": 1,
    "reference-streaming-workflows-stream": 0,
    "docs-auth-jwt": 0
-  }
+  },
+  "secondRound": [
+   "docs-auth-jwt"
+  ]
  },
  {
   "id": "i16355-agent",
@@ -5337,7 +6022,10 @@
    "docs-server-request-context": 1,
    "reference-streaming-workflows-stream": 0,
    "docs-auth-jwt": 0
-  }
+  },
+  "secondRound": [
+   "docs-auth-jwt"
+  ]
  },
  {
   "id": "i15910-raw",
@@ -5365,7 +6053,11 @@
    "reference-configuration": 0,
    "docs-studio-overview": 1,
    "reference-file-based-agents-studio": 1
-  }
+  },
+  "secondRound": [
+   "docs-studio-overview",
+   "reference-file-based-agents-studio"
+  ]
  },
  {
   "id": "i15910-agent",
@@ -5393,7 +6085,11 @@
    "reference-configuration": 0,
    "docs-studio-overview": 1,
    "reference-file-based-agents-studio": 1
-  }
+  },
+  "secondRound": [
+   "docs-studio-overview",
+   "reference-file-based-agents-studio"
+  ]
  },
  {
   "id": "i15590-raw",
@@ -5417,7 +6113,10 @@
    "docs-guides-context-engineering": 0,
    "reference-processors-skills-processor": 1,
    "reference-editor-filesystem-provider": 0
-  }
+  },
+  "secondRound": [
+   "reference-editor-filesystem-provider"
+  ]
  },
  {
   "id": "i15590-agent",
@@ -5441,7 +6140,10 @@
    "docs-guides-context-engineering": 0,
    "reference-processors-skills-processor": 1,
    "reference-editor-filesystem-provider": 0
-  }
+  },
+  "secondRound": [
+   "reference-editor-filesystem-provider"
+  ]
  },
  {
   "id": "i15221-raw",
@@ -5473,7 +6175,10 @@
    "docs-agents-processors": 0,
    "integrations-channels-imessage": 0,
    "reference-processors-prefill-error-handler": 0
-  }
+  },
+  "secondRound": [
+   "reference-processors-prefill-error-handler"
+  ]
  },
  {
   "id": "i15221-agent",
@@ -5505,7 +6210,10 @@
    "docs-agents-processors": 0,
    "integrations-channels-imessage": 0,
    "reference-processors-prefill-error-handler": 0
-  }
+  },
+  "secondRound": [
+   "reference-processors-prefill-error-handler"
+  ]
  },
  {
   "id": "i14991-raw",
@@ -5595,7 +6303,10 @@
    "docs-observability-tracing-overview": 1,
    "docs-workflows-scheduled-workflows": 0,
    "docs-studio-auth": 0
-  }
+  },
+  "secondRound": [
+   "docs-studio-auth"
+  ]
  },
  {
   "id": "i14352-agent",
@@ -5619,7 +6330,10 @@
    "docs-observability-tracing-overview": 1,
    "docs-workflows-scheduled-workflows": 0,
    "docs-studio-auth": 0
-  }
+  },
+  "secondRound": [
+   "docs-studio-auth"
+  ]
  },
  {
   "id": "i13849-raw",
@@ -5640,7 +6354,11 @@
    "reference-processors-response-cache": 1,
    "reference-pubsub-caching-pubsub": 0,
    "docs-memory-message-history": 1
-  }
+  },
+  "secondRound": [
+   "reference-pubsub-caching-pubsub",
+   "docs-memory-message-history"
+  ]
  },
  {
   "id": "i13849-agent",
@@ -5661,7 +6379,11 @@
    "reference-processors-response-cache": 1,
    "reference-pubsub-caching-pubsub": 0,
    "docs-memory-message-history": 1
-  }
+  },
+  "secondRound": [
+   "reference-pubsub-caching-pubsub",
+   "docs-memory-message-history"
+  ]
  },
  {
   "id": "i12499-raw",
@@ -5701,7 +6423,12 @@
    "docs-memory-overview": 1,
    "reference-file-based-agents-memory": 0,
    "docs-agents-human-in-the-loop": 0
-  }
+  },
+  "secondRound": [
+   "docs-memory-overview",
+   "reference-file-based-agents-memory",
+   "docs-agents-human-in-the-loop"
+  ]
  },
  {
   "id": "i12499-agent",
@@ -5741,7 +6468,12 @@
    "docs-memory-overview": 1,
    "reference-file-based-agents-memory": 0,
    "docs-agents-human-in-the-loop": 0
-  }
+  },
+  "secondRound": [
+   "docs-memory-overview",
+   "reference-file-based-agents-memory",
+   "docs-agents-human-in-the-loop"
+  ]
  },
  {
   "id": "i10861-raw",
@@ -5771,7 +6503,10 @@
    "reference-agents-generate": 0,
    "reference-workspace-workspace-class": 0,
    "reference-processors-response-cache": 0
-  }
+  },
+  "secondRound": [
+   "reference-processors-response-cache"
+  ]
  },
  {
   "id": "i10861-agent",
@@ -5801,7 +6536,10 @@
    "reference-agents-generate": 0,
    "reference-workspace-workspace-class": 0,
    "reference-processors-response-cache": 0
-  }
+  },
+  "secondRound": [
+   "reference-processors-response-cache"
+  ]
  },
  {
   "id": "i10472-raw",
@@ -5940,7 +6678,11 @@
    "reference-tools-create-tool": 0,
    "integrations-frameworks-next-js": 0,
    "reference-streaming-agents-MastraModelOutput": 1
-  }
+  },
+  "secondRound": [
+   "integrations-frameworks-next-js",
+   "reference-streaming-agents-MastraModelOutput"
+  ]
  },
  {
   "id": "i9964-agent",
@@ -5977,7 +6719,11 @@
    "reference-tools-create-tool": 0,
    "integrations-frameworks-next-js": 0,
    "reference-streaming-agents-MastraModelOutput": 1
-  }
+  },
+  "secondRound": [
+   "integrations-frameworks-next-js",
+   "reference-streaming-agents-MastraModelOutput"
+  ]
  },
  {
   "id": "i9382-raw",
@@ -6011,7 +6757,12 @@
    "docs-guides-mcp-authentication-authorization": 0,
    "reference-memory-listThreads": 1,
    "reference-memory-deleteMessages": 1
-  }
+  },
+  "secondRound": [
+   "docs-guides-mcp-authentication-authorization",
+   "reference-memory-listThreads",
+   "reference-memory-deleteMessages"
+  ]
  },
  {
   "id": "i9382-agent",
@@ -6045,7 +6796,12 @@
    "docs-guides-mcp-authentication-authorization": 0,
    "reference-memory-listThreads": 1,
    "reference-memory-deleteMessages": 1
-  }
+  },
+  "secondRound": [
+   "docs-guides-mcp-authentication-authorization",
+   "reference-memory-listThreads",
+   "reference-memory-deleteMessages"
+  ]
  },
  {
   "id": "i8910-raw",
@@ -6085,7 +6841,14 @@
    "docs-connections-sdk-agents": 0,
    "reference-streaming-agents-streamLegacy": 0,
    "reference-observability-tracing-span-filtering": 0
-  }
+  },
+  "secondRound": [
+   "integrations-observability-confident-ai",
+   "reference-agents-generateLegacy",
+   "docs-connections-sdk-agents",
+   "reference-streaming-agents-streamLegacy",
+   "reference-observability-tracing-span-filtering"
+  ]
  },
  {
   "id": "i8910-agent",
@@ -6125,7 +6888,14 @@
    "docs-connections-sdk-agents": 0,
    "reference-streaming-agents-streamLegacy": 0,
    "reference-observability-tracing-span-filtering": 0
-  }
+  },
+  "secondRound": [
+   "integrations-observability-confident-ai",
+   "reference-agents-generateLegacy",
+   "docs-connections-sdk-agents",
+   "reference-streaming-agents-streamLegacy",
+   "reference-observability-tracing-span-filtering"
+  ]
  },
  {
   "id": "i8214-raw",
@@ -6158,7 +6928,10 @@
    "reference-observability-tracing-exporters-mastra-platform-exporter": 0,
    "reference-observability-feedback": 1,
    "reference-observability-tracing-span-filtering": 0
-  }
+  },
+  "secondRound": [
+   "reference-observability-tracing-span-filtering"
+  ]
  },
  {
   "id": "i8214-agent",
@@ -6191,7 +6964,10 @@
    "reference-observability-tracing-exporters-mastra-platform-exporter": 0,
    "reference-observability-feedback": 1,
    "reference-observability-tracing-span-filtering": 0
-  }
+  },
+  "secondRound": [
+   "reference-observability-tracing-span-filtering"
+  ]
  },
  {
   "id": "i7844-raw",
@@ -6235,7 +7011,11 @@
    "reference-pubsub-valkey-streams": 0,
    "reference-signals-thread-events": 0,
    "docs-signals-sending-signals": 0
-  }
+  },
+  "secondRound": [
+   "reference-signals-thread-events",
+   "docs-signals-sending-signals"
+  ]
  },
  {
   "id": "i7844-agent",
@@ -6279,7 +7059,11 @@
    "reference-pubsub-valkey-streams": 0,
    "reference-signals-thread-events": 0,
    "docs-signals-sending-signals": 0
-  }
+  },
+  "secondRound": [
+   "reference-signals-thread-events",
+   "docs-signals-sending-signals"
+  ]
  },
  {
   "id": "i6229-raw",
@@ -6312,7 +7096,11 @@
    "docs-guides-context-engineering": 0,
    "reference-memory-updateThreadResourceId": 0,
    "docs-guides-streaming": 1
-  }
+  },
+  "secondRound": [
+   "reference-memory-updateThreadResourceId",
+   "docs-guides-streaming"
+  ]
  },
  {
   "id": "i6229-agent",
@@ -6345,7 +7133,11 @@
    "docs-guides-context-engineering": 0,
    "reference-memory-updateThreadResourceId": 0,
    "docs-guides-streaming": 1
-  }
+  },
+  "secondRound": [
+   "reference-memory-updateThreadResourceId",
+   "docs-guides-streaming"
+  ]
  },
  {
   "id": "i5734-raw",
@@ -6373,7 +7165,11 @@
    "reference-agents-channels": 0,
    "reference-workspace-local-filesystem": 0,
    "docs-sandbox-filesystem": 0
-  }
+  },
+  "secondRound": [
+   "reference-workspace-local-filesystem",
+   "docs-sandbox-filesystem"
+  ]
  },
  {
   "id": "i5734-agent",
@@ -6401,7 +7197,11 @@
    "reference-agents-channels": 0,
    "reference-workspace-local-filesystem": 0,
    "docs-sandbox-filesystem": 0
-  }
+  },
+  "secondRound": [
+   "reference-workspace-local-filesystem",
+   "docs-sandbox-filesystem"
+  ]
  },
  {
   "id": "i5050-raw",
@@ -6431,7 +7231,11 @@
    "docs-workflows-control-flow": 1,
    "reference-workflows-workflow": 1,
    "reference-file-based-agents-workflows": 0
-  }
+  },
+  "secondRound": [
+   "reference-workflows-workflow",
+   "reference-file-based-agents-workflows"
+  ]
  },
  {
   "id": "i5050-agent",
@@ -6461,7 +7265,11 @@
    "docs-workflows-control-flow": 1,
    "reference-workflows-workflow": 1,
    "reference-file-based-agents-workflows": 0
-  }
+  },
+  "secondRound": [
+   "reference-workflows-workflow",
+   "reference-file-based-agents-workflows"
+  ]
  },
  {
   "id": "i2930-raw",
@@ -6488,7 +7296,10 @@
    "reference-knowledge-knowledge-class": 0,
    "docs-agents-human-in-the-loop": 0,
    "reference-agents-agent": 1
-  }
+  },
+  "secondRound": [
+   "reference-agents-agent"
+  ]
  },
  {
   "id": "i2930-agent",
@@ -6515,7 +7326,10 @@
    "reference-knowledge-knowledge-class": 0,
    "docs-agents-human-in-the-loop": 0,
    "reference-agents-agent": 1
-  }
+  },
+  "secondRound": [
+   "reference-agents-agent"
+  ]
  },
  {
   "id": "i2038-raw",
@@ -6546,7 +7360,10 @@
    "reference-workspace-workspace-class": 0,
    "reference-evals-mastra-scorer": 0,
    "docs-server-request-context": 1
-  }
+  },
+  "secondRound": [
+   "docs-server-request-context"
+  ]
  },
  {
   "id": "i2038-agent",
@@ -6577,7 +7394,10 @@
    "reference-workspace-workspace-class": 0,
    "reference-evals-mastra-scorer": 0,
    "docs-server-request-context": 1
-  }
+  },
+  "secondRound": [
+   "docs-server-request-context"
+  ]
  },
  {
   "id": "i19519-raw",
@@ -6616,7 +7436,11 @@
    "docs-evals-overview": 0,
    "reference-rag-vector-databases": 0,
    "reference-file-based-agents-memory": 0
-  }
+  },
+  "secondRound": [
+   "reference-rag-vector-databases",
+   "reference-file-based-agents-memory"
+  ]
  },
  {
   "id": "i19519-agent",
@@ -6655,7 +7479,11 @@
    "docs-evals-overview": 0,
    "reference-rag-vector-databases": 0,
    "reference-file-based-agents-memory": 0
-  }
+  },
+  "secondRound": [
+   "reference-rag-vector-databases",
+   "reference-file-based-agents-memory"
+  ]
  },
  {
   "id": "i18484-raw",
@@ -6685,7 +7513,12 @@
    "docs-harness-overview": 1,
    "integrations-frameworks-sveltekit": 1,
    "reference-signals-webhook-signal-provider": 0
-  }
+  },
+  "secondRound": [
+   "docs-harness-overview",
+   "integrations-frameworks-sveltekit",
+   "reference-signals-webhook-signal-provider"
+  ]
  },
  {
   "id": "i18484-agent",
@@ -6715,7 +7548,12 @@
    "docs-harness-overview": 1,
    "integrations-frameworks-sveltekit": 1,
    "reference-signals-webhook-signal-provider": 0
-  }
+  },
+  "secondRound": [
+   "docs-harness-overview",
+   "integrations-frameworks-sveltekit",
+   "reference-signals-webhook-signal-provider"
+  ]
  },
  {
   "id": "i16674-raw",
@@ -6745,7 +7583,11 @@
    "docs-harness-background-tasks": 1,
    "docs-signals-state-signals": 0,
    "docs-harness-overview": 1
-  }
+  },
+  "secondRound": [
+   "docs-signals-state-signals",
+   "docs-harness-overview"
+  ]
  },
  {
   "id": "i16674-agent",
@@ -6775,7 +7617,11 @@
    "docs-harness-background-tasks": 1,
    "docs-signals-state-signals": 0,
    "docs-harness-overview": 1
-  }
+  },
+  "secondRound": [
+   "docs-signals-state-signals",
+   "docs-harness-overview"
+  ]
  },
  {
   "id": "i16349-raw",
@@ -6817,7 +7663,13 @@
    "docs-studio-editor": 1,
    "docs-workflows-scheduled-workflows": 0,
    "docs-workflows-overview": 1
-  }
+  },
+  "secondRound": [
+   "docs-evals-datasets",
+   "docs-studio-editor",
+   "docs-workflows-scheduled-workflows",
+   "docs-workflows-overview"
+  ]
  },
  {
   "id": "i16349-agent",
@@ -6859,7 +7711,13 @@
    "docs-studio-editor": 1,
    "docs-workflows-scheduled-workflows": 0,
    "docs-workflows-overview": 1
-  }
+  },
+  "secondRound": [
+   "docs-evals-datasets",
+   "docs-studio-editor",
+   "docs-workflows-scheduled-workflows",
+   "docs-workflows-overview"
+  ]
  },
  {
   "id": "i15870-raw",
@@ -6893,7 +7751,13 @@
    "integrations-agentic-ui-copilotkit": 0,
    "docs-connections-acp": 0,
    "docs-harness-background-tasks": 0
-  }
+  },
+  "secondRound": [
+   "docs-studio-editor",
+   "integrations-agentic-ui-copilotkit",
+   "docs-connections-acp",
+   "docs-harness-background-tasks"
+  ]
  },
  {
   "id": "i15870-agent",
@@ -6927,7 +7791,13 @@
    "integrations-agentic-ui-copilotkit": 0,
    "docs-connections-acp": 0,
    "docs-harness-background-tasks": 0
-  }
+  },
+  "secondRound": [
+   "docs-studio-editor",
+   "integrations-agentic-ui-copilotkit",
+   "docs-connections-acp",
+   "docs-harness-background-tasks"
+  ]
  },
  {
   "id": "i15587-raw",
@@ -7007,7 +7877,13 @@
    "docs-studio-deployment": 0,
    "reference-observability-tracing-exporters-cloud-exporter": 0,
    "docs-deployment-cloud-providers": 1
-  }
+  },
+  "secondRound": [
+   "reference-pubsub-google-cloud-pubsub",
+   "docs-studio-deployment",
+   "reference-observability-tracing-exporters-cloud-exporter",
+   "docs-deployment-cloud-providers"
+  ]
  },
  {
   "id": "i14976-agent",
@@ -7039,7 +7915,13 @@
    "docs-studio-deployment": 0,
    "reference-observability-tracing-exporters-cloud-exporter": 0,
    "docs-deployment-cloud-providers": 1
-  }
+  },
+  "secondRound": [
+   "reference-pubsub-google-cloud-pubsub",
+   "docs-studio-deployment",
+   "reference-observability-tracing-exporters-cloud-exporter",
+   "docs-deployment-cloud-providers"
+  ]
  },
  {
   "id": "i14350-raw",
@@ -7063,7 +7945,11 @@
    "docs-server-mcp": 0,
    "docs-studio-overview": 1,
    "docs-guides-mcp-authentication-authorization": 0
-  }
+  },
+  "secondRound": [
+   "docs-studio-overview",
+   "docs-guides-mcp-authentication-authorization"
+  ]
  },
  {
   "id": "i14350-agent",
@@ -7087,7 +7973,11 @@
    "docs-server-mcp": 0,
    "docs-studio-overview": 1,
    "docs-guides-mcp-authentication-authorization": 0
-  }
+  },
+  "secondRound": [
+   "docs-studio-overview",
+   "docs-guides-mcp-authentication-authorization"
+  ]
  },
  {
   "id": "i13794-raw",
@@ -7115,7 +8005,10 @@
    "reference-server-routes": 0,
    "reference-auth-okta": 0,
    "docs-guides-authentication-identity": 1
-  }
+  },
+  "secondRound": [
+   "docs-guides-authentication-identity"
+  ]
  },
  {
   "id": "i13794-agent",
@@ -7143,7 +8036,10 @@
    "reference-server-routes": 0,
    "reference-auth-okta": 0,
    "docs-guides-authentication-identity": 1
-  }
+  },
+  "secondRound": [
+   "docs-guides-authentication-identity"
+  ]
  },
  {
   "id": "i12343-raw",
@@ -7178,7 +8074,11 @@
    "reference-voice-voice.speak": 0,
    "docs-memory-overview": 1,
    "reference-file-based-agents-memory": 0
-  }
+  },
+  "secondRound": [
+   "docs-memory-overview",
+   "reference-file-based-agents-memory"
+  ]
  },
  {
   "id": "i12343-agent",
@@ -7213,7 +8113,11 @@
    "reference-voice-voice.speak": 0,
    "docs-memory-overview": 1,
    "reference-file-based-agents-memory": 0
-  }
+  },
+  "secondRound": [
+   "docs-memory-overview",
+   "reference-file-based-agents-memory"
+  ]
  },
  {
   "id": "i11490-raw",
@@ -7242,7 +8146,13 @@
    "reference-processors-token-limiter-processor": 0,
    "reference-observability-tracing-span-filtering": 1,
    "docs-observability-metrics-overview": 0
-  }
+  },
+  "secondRound": [
+   "reference-knowledge-limits",
+   "reference-processors-token-limiter-processor",
+   "reference-observability-tracing-span-filtering",
+   "docs-observability-metrics-overview"
+  ]
  },
  {
   "id": "i11490-agent",
@@ -7271,7 +8181,13 @@
    "reference-processors-token-limiter-processor": 0,
    "reference-observability-tracing-span-filtering": 1,
    "docs-observability-metrics-overview": 0
-  }
+  },
+  "secondRound": [
+   "reference-knowledge-limits",
+   "reference-processors-token-limiter-processor",
+   "reference-observability-tracing-span-filtering",
+   "docs-observability-metrics-overview"
+  ]
  },
  {
   "id": "i11089-raw",
@@ -7300,7 +8216,11 @@
    "integrations-databases-aurora-dsql": 0,
    "docs-memory-multi-user-threads": 0,
    "reference-memory-listThreads": 1
-  }
+  },
+  "secondRound": [
+   "docs-memory-multi-user-threads",
+   "reference-memory-listThreads"
+  ]
  },
  {
   "id": "i11089-agent",
@@ -7329,7 +8249,11 @@
    "integrations-databases-aurora-dsql": 0,
    "docs-memory-multi-user-threads": 0,
    "reference-memory-listThreads": 1
-  }
+  },
+  "secondRound": [
+   "docs-memory-multi-user-threads",
+   "reference-memory-listThreads"
+  ]
  },
  {
   "id": "i10668-raw",
@@ -7360,7 +8284,12 @@
    "reference-storage-composite": 0,
    "reference-processors-cyber-refusal-handler": 0,
    "reference-core-listMCPServers": 0
-  }
+  },
+  "secondRound": [
+   "reference-storage-composite",
+   "reference-processors-cyber-refusal-handler",
+   "reference-core-listMCPServers"
+  ]
  },
  {
   "id": "i10668-agent",
@@ -7391,7 +8320,12 @@
    "reference-storage-composite": 0,
    "reference-processors-cyber-refusal-handler": 0,
    "reference-core-listMCPServers": 0
-  }
+  },
+  "secondRound": [
+   "reference-storage-composite",
+   "reference-processors-cyber-refusal-handler",
+   "reference-core-listMCPServers"
+  ]
  },
  {
   "id": "i10385-raw",
@@ -7425,7 +8359,12 @@
    "reference-streaming-agents-streamUntilIdle": 0,
    "docs-harness-background-tasks": 0,
    "docs-agents-human-in-the-loop": 0
-  }
+  },
+  "secondRound": [
+   "reference-streaming-agents-streamUntilIdle",
+   "docs-harness-background-tasks",
+   "docs-agents-human-in-the-loop"
+  ]
  },
  {
   "id": "i10385-agent",
@@ -7459,7 +8398,12 @@
    "reference-streaming-agents-streamUntilIdle": 0,
    "docs-harness-background-tasks": 0,
    "docs-agents-human-in-the-loop": 0
-  }
+  },
+  "secondRound": [
+   "reference-streaming-agents-streamUntilIdle",
+   "docs-harness-background-tasks",
+   "docs-agents-human-in-the-loop"
+  ]
  },
  {
   "id": "i10238-raw",
@@ -7493,7 +8437,11 @@
    "docs-deployment-workers": 0,
    "reference-streaming-agents-streamLegacy": 0,
    "docs-connections-sdk-agents": 0
-  }
+  },
+  "secondRound": [
+   "reference-streaming-agents-streamLegacy",
+   "docs-connections-sdk-agents"
+  ]
  },
  {
   "id": "i10238-agent",
@@ -7527,7 +8475,11 @@
    "docs-deployment-workers": 0,
    "reference-streaming-agents-streamLegacy": 0,
    "docs-connections-sdk-agents": 0
-  }
+  },
+  "secondRound": [
+   "reference-streaming-agents-streamLegacy",
+   "docs-connections-sdk-agents"
+  ]
  },
  {
   "id": "i9874-raw",
@@ -7563,7 +8515,15 @@
    "reference-streaming-workflows-observeStream": 1,
    "reference-streaming-workflows-resumeStream": 0,
    "reference-observability-tracing-exporters-sentry": 0
-  }
+  },
+  "secondRound": [
+   "docs-observability-tracing-overview",
+   "integrations-observability-sentry",
+   "reference-streaming-workflows-stream",
+   "reference-streaming-workflows-observeStream",
+   "reference-streaming-workflows-resumeStream",
+   "reference-observability-tracing-exporters-sentry"
+  ]
  },
  {
   "id": "i9874-agent",
@@ -7599,7 +8559,15 @@
    "reference-streaming-workflows-observeStream": 1,
    "reference-streaming-workflows-resumeStream": 0,
    "reference-observability-tracing-exporters-sentry": 0
-  }
+  },
+  "secondRound": [
+   "docs-observability-tracing-overview",
+   "integrations-observability-sentry",
+   "reference-streaming-workflows-stream",
+   "reference-streaming-workflows-observeStream",
+   "reference-streaming-workflows-resumeStream",
+   "reference-observability-tracing-exporters-sentry"
+  ]
  },
  {
   "id": "i9230-raw",
@@ -7684,7 +8652,12 @@
    "docs-connections-sdk-agents": 0,
    "docs-connections-overview": 0,
    "reference-ai-sdk-overview": 1
-  }
+  },
+  "secondRound": [
+   "docs-connections-sdk-agents",
+   "docs-connections-overview",
+   "reference-ai-sdk-overview"
+  ]
  },
  {
   "id": "i8164-agent",
@@ -7721,7 +8694,12 @@
    "docs-connections-sdk-agents": 0,
    "docs-connections-overview": 0,
    "reference-ai-sdk-overview": 1
-  }
+  },
+  "secondRound": [
+   "docs-connections-sdk-agents",
+   "docs-connections-overview",
+   "reference-ai-sdk-overview"
+  ]
  },
  {
   "id": "i7675-raw",
@@ -7749,7 +8727,12 @@
    "reference-core-getMCPServerById": 0,
    "reference-core-getMCPServer": 0,
    "reference-core-listMCPServers": 0
-  }
+  },
+  "secondRound": [
+   "reference-core-getMCPServerById",
+   "reference-core-getMCPServer",
+   "reference-core-listMCPServers"
+  ]
  },
  {
   "id": "i7675-agent",
@@ -7777,7 +8760,12 @@
    "reference-core-getMCPServerById": 0,
    "reference-core-getMCPServer": 0,
    "reference-core-listMCPServers": 0
-  }
+  },
+  "secondRound": [
+   "reference-core-getMCPServerById",
+   "reference-core-getMCPServer",
+   "reference-core-listMCPServers"
+  ]
  },
  {
   "id": "i6715-raw",
@@ -7807,7 +8795,10 @@
    "docs-memory-observational-memory": 0,
    "reference-agents-agent": 0,
    "docs-harness-agent-controller": 0
-  }
+  },
+  "secondRound": [
+   "docs-harness-agent-controller"
+  ]
  },
  {
   "id": "i6715-agent",
@@ -7837,7 +8828,10 @@
    "docs-memory-observational-memory": 0,
    "reference-agents-agent": 0,
    "docs-harness-agent-controller": 0
-  }
+  },
+  "secondRound": [
+   "docs-harness-agent-controller"
+  ]
  },
  {
   "id": "i6226-raw",
@@ -7862,7 +8856,10 @@
    "reference-agents-durable-agent": 0,
    "docs-agents-resumable-streams": 1,
    "reference-memory-deleteMessages": 0
-  }
+  },
+  "secondRound": [
+   "reference-memory-deleteMessages"
+  ]
  },
  {
   "id": "i6226-agent",
@@ -7887,7 +8884,10 @@
    "reference-agents-durable-agent": 0,
    "docs-agents-resumable-streams": 1,
    "reference-memory-deleteMessages": 0
-  }
+  },
+  "secondRound": [
+   "reference-memory-deleteMessages"
+  ]
  },
  {
   "id": "i5693-raw",
@@ -7911,7 +8911,11 @@
    "docs-workflows-human-in-the-loop": 1,
    "docs-workflows-overview": 1,
    "docs-agents-tools": 2
-  }
+  },
+  "secondRound": [
+   "docs-workflows-overview",
+   "docs-agents-tools"
+  ]
  },
  {
   "id": "i5693-agent",
@@ -7935,7 +8939,11 @@
    "docs-workflows-human-in-the-loop": 1,
    "docs-workflows-overview": 1,
    "docs-agents-tools": 2
-  }
+  },
+  "secondRound": [
+   "docs-workflows-overview",
+   "docs-agents-tools"
+  ]
  },
  {
   "id": "i5009-raw",
@@ -7975,7 +8983,14 @@
    "reference-knowledge-knowledge-tools": 0,
    "docs-agents-tools": 1,
    "reference-tools-task-tools": 1
-  }
+  },
+  "secondRound": [
+   "docs-signals-signal-providers",
+   "reference-configuration",
+   "reference-knowledge-knowledge-tools",
+   "docs-agents-tools",
+   "reference-tools-task-tools"
+  ]
  },
  {
   "id": "i5009-agent",
@@ -8015,7 +9030,14 @@
    "reference-knowledge-knowledge-tools": 0,
    "docs-agents-tools": 1,
    "reference-tools-task-tools": 1
-  }
+  },
+  "secondRound": [
+   "docs-signals-signal-providers",
+   "reference-configuration",
+   "reference-knowledge-knowledge-tools",
+   "docs-agents-tools",
+   "reference-tools-task-tools"
+  ]
  },
  {
   "id": "i2838-raw",
@@ -8040,7 +9062,11 @@
    "reference-project-structure": 0,
    "reference-observability-tracing-advanced-queries": 0,
    "integrations-databases-postgresql": 0
-  }
+  },
+  "secondRound": [
+   "reference-observability-tracing-advanced-queries",
+   "integrations-databases-postgresql"
+  ]
  },
  {
   "id": "i2838-agent",
@@ -8065,7 +9091,11 @@
    "reference-project-structure": 0,
    "reference-observability-tracing-advanced-queries": 0,
    "integrations-databases-postgresql": 0
-  }
+  },
+  "secondRound": [
+   "reference-observability-tracing-advanced-queries",
+   "integrations-databases-postgresql"
+  ]
  },
  {
   "id": "i18414-raw",
@@ -8098,7 +9128,13 @@
    "docs-sandbox-overview": 0,
    "docs-sandbox-skills": 0,
    "docs-deployment-mastra-server": 0
-  }
+  },
+  "secondRound": [
+   "reference-workspace-filesystem",
+   "docs-sandbox-overview",
+   "docs-sandbox-skills",
+   "docs-deployment-mastra-server"
+  ]
  },
  {
   "id": "i18414-agent",
@@ -8131,7 +9167,13 @@
    "docs-sandbox-overview": 0,
    "docs-sandbox-skills": 0,
    "docs-deployment-mastra-server": 0
-  }
+  },
+  "secondRound": [
+   "reference-workspace-filesystem",
+   "docs-sandbox-overview",
+   "docs-sandbox-skills",
+   "docs-deployment-mastra-server"
+  ]
  },
  {
   "id": "i17289-raw",
@@ -8161,7 +9203,12 @@
    "reference-processors-pii-detector": 0,
    "reference-processors-moderation-processor": 0,
    "reference-observability-metrics-automatic-metrics": 0
-  }
+  },
+  "secondRound": [
+   "reference-processors-pii-detector",
+   "reference-processors-moderation-processor",
+   "reference-observability-metrics-automatic-metrics"
+  ]
  },
  {
   "id": "i17289-agent",
@@ -8191,7 +9238,12 @@
    "reference-processors-pii-detector": 0,
    "reference-processors-moderation-processor": 0,
    "reference-observability-metrics-automatic-metrics": 0
-  }
+  },
+  "secondRound": [
+   "reference-processors-pii-detector",
+   "reference-processors-moderation-processor",
+   "reference-observability-metrics-automatic-metrics"
+  ]
  },
  {
   "id": "i15402-raw",
@@ -8215,7 +9267,11 @@
    "reference": 0,
    "reference-workspace-local-sandbox": 1,
    "reference-workspace-factory-sandbox": 0
-  }
+  },
+  "secondRound": [
+   "reference-workspace-local-sandbox",
+   "reference-workspace-factory-sandbox"
+  ]
  },
  {
   "id": "i15402-agent",
@@ -8239,7 +9295,11 @@
    "reference": 0,
    "reference-workspace-local-sandbox": 1,
    "reference-workspace-factory-sandbox": 0
-  }
+  },
+  "secondRound": [
+   "reference-workspace-local-sandbox",
+   "reference-workspace-factory-sandbox"
+  ]
  },
  {
   "id": "i14963-raw",
@@ -8309,7 +9369,11 @@
    "reference-agents-agent": 0,
    "docs-memory-semantic-recall": 0,
    "reference-processors-tool-search-processor": 0
-  }
+  },
+  "secondRound": [
+   "docs-memory-semantic-recall",
+   "reference-processors-tool-search-processor"
+  ]
  },
  {
   "id": "i13640-agent",
@@ -8335,7 +9399,11 @@
    "reference-agents-agent": 0,
    "docs-memory-semantic-recall": 0,
    "reference-processors-tool-search-processor": 0
-  }
+  },
+  "secondRound": [
+   "docs-memory-semantic-recall",
+   "reference-processors-tool-search-processor"
+  ]
  },
  {
   "id": "i11451-raw",
@@ -8371,7 +9439,13 @@
    "reference-memory-summarizeThread": 0,
    "reference-processors-semantic-recall-processor": 0,
    "reference-processors-file-upload-processor": 0
-  }
+  },
+  "secondRound": [
+   "reference-processors-provider-history-compat",
+   "reference-memory-summarizeThread",
+   "reference-processors-semantic-recall-processor",
+   "reference-processors-file-upload-processor"
+  ]
  },
  {
   "id": "i11451-agent",
@@ -8407,7 +9481,13 @@
    "reference-memory-summarizeThread": 0,
    "reference-processors-semantic-recall-processor": 0,
    "reference-processors-file-upload-processor": 0
-  }
+  },
+  "secondRound": [
+   "reference-processors-provider-history-compat",
+   "reference-memory-summarizeThread",
+   "reference-processors-semantic-recall-processor",
+   "reference-processors-file-upload-processor"
+  ]
  },
  {
   "id": "i11043-raw",
@@ -8438,7 +9518,10 @@
    "reference-streaming-agents-streamLegacy": 0,
    "reference-streaming-agents-MastraModelOutput": 0,
    "reference-datasets-finalizeExperiment": 0
-  }
+  },
+  "secondRound": [
+   "reference-datasets-finalizeExperiment"
+  ]
  },
  {
   "id": "i11043-agent",
@@ -8469,7 +9552,10 @@
    "reference-streaming-agents-streamLegacy": 0,
    "reference-streaming-agents-MastraModelOutput": 0,
    "reference-datasets-finalizeExperiment": 0
-  }
+  },
+  "secondRound": [
+   "reference-datasets-finalizeExperiment"
+  ]
  },
  {
   "id": "i10584-raw",
@@ -8612,7 +9698,12 @@
    "reference-processors-working-memory-processor": 0,
    "reference-memory-settled": 0,
    "docs-guides-context-engineering": 0
-  }
+  },
+  "secondRound": [
+   "reference-processors-working-memory-processor",
+   "reference-memory-settled",
+   "docs-guides-context-engineering"
+  ]
  },
  {
   "id": "i9686-agent",
@@ -8653,7 +9744,12 @@
    "reference-processors-working-memory-processor": 0,
    "reference-memory-settled": 0,
    "docs-guides-context-engineering": 0
-  }
+  },
+  "secondRound": [
+   "reference-processors-working-memory-processor",
+   "reference-memory-settled",
+   "docs-guides-context-engineering"
+  ]
  },
  {
   "id": "i9119-raw",
@@ -8687,7 +9783,11 @@
    "reference-agents-durable-agent": 0,
    "reference-ai-sdk-overview": 1,
    "reference-voice-voice.listen": 0
-  }
+  },
+  "secondRound": [
+   "reference-ai-sdk-overview",
+   "reference-voice-voice.listen"
+  ]
  },
  {
   "id": "i9119-agent",
@@ -8721,7 +9821,11 @@
    "reference-agents-durable-agent": 0,
    "reference-ai-sdk-overview": 1,
    "reference-voice-voice.listen": 0
-  }
+  },
+  "secondRound": [
+   "reference-ai-sdk-overview",
+   "reference-voice-voice.listen"
+  ]
  },
  {
   "id": "i8659-raw",
@@ -8811,7 +9915,10 @@
    "reference-tools-vector-query-tool": 0,
    "reference-agent-controller-agent-controller-class": 0,
    "reference-core-addDynamicWorkflows": 0
-  }
+  },
+  "secondRound": [
+   "reference-core-addDynamicWorkflows"
+  ]
  },
  {
   "id": "i8080-agent",
@@ -8843,7 +9950,10 @@
    "reference-tools-vector-query-tool": 0,
    "reference-agent-controller-agent-controller-class": 0,
    "reference-core-addDynamicWorkflows": 0
-  }
+  },
+  "secondRound": [
+   "reference-core-addDynamicWorkflows"
+  ]
  },
  {
   "id": "i7180-raw",
@@ -8876,7 +9986,12 @@
    "reference-tools-task-tools": 0,
    "docs-agents-code-mode": 0,
    "reference-tools-create-code-mode": 0
-  }
+  },
+  "secondRound": [
+   "reference-tools-task-tools",
+   "docs-agents-code-mode",
+   "reference-tools-create-code-mode"
+  ]
  },
  {
   "id": "i7180-agent",
@@ -8909,7 +10024,12 @@
    "reference-tools-task-tools": 0,
    "docs-agents-code-mode": 0,
    "reference-tools-create-code-mode": 0
-  }
+  },
+  "secondRound": [
+   "reference-tools-task-tools",
+   "docs-agents-code-mode",
+   "reference-tools-create-code-mode"
+  ]
  },
  {
   "id": "i6635-raw",
@@ -8939,7 +10059,10 @@
    "reference-memory-observational-memory": 0,
    "reference-agents-durable-agent": 0,
    "reference-memory-createThread": 1
-  }
+  },
+  "secondRound": [
+   "reference-memory-createThread"
+  ]
  },
  {
   "id": "i6635-agent",
@@ -8969,7 +10092,10 @@
    "reference-memory-observational-memory": 0,
    "reference-agents-durable-agent": 0,
    "reference-memory-createThread": 1
-  }
+  },
+  "secondRound": [
+   "reference-memory-createThread"
+  ]
  },
  {
   "id": "i6221-raw",
@@ -9165,7 +10291,11 @@
    "reference-streaming-ChunkType": 0,
    "reference-workflows-workflow": 0,
    "reference-core-listLogsByRunId": 0
-  }
+  },
+  "secondRound": [
+   "reference-workflows-workflow",
+   "reference-core-listLogsByRunId"
+  ]
  },
  {
   "id": "i22631-agent",
@@ -9193,7 +10323,11 @@
    "reference-streaming-ChunkType": 0,
    "reference-workflows-workflow": 0,
    "reference-core-listLogsByRunId": 0
-  }
+  },
+  "secondRound": [
+   "reference-workflows-workflow",
+   "reference-core-listLogsByRunId"
+  ]
  },
  {
   "id": "i19891-raw",
@@ -9221,7 +10355,12 @@
    "docs-memory-message-history": 0,
    "reference-rag-overview": 0,
    "docs-observability-overview": 1
-  }
+  },
+  "secondRound": [
+   "docs-memory-message-history",
+   "reference-rag-overview",
+   "docs-observability-overview"
+  ]
  },
  {
   "id": "i19891-agent",
@@ -9249,7 +10388,12 @@
    "docs-memory-message-history": 0,
    "reference-rag-overview": 0,
    "docs-observability-overview": 1
-  }
+  },
+  "secondRound": [
+   "docs-memory-message-history",
+   "reference-rag-overview",
+   "docs-observability-overview"
+  ]
  },
  {
   "id": "i19134-raw",
@@ -9273,7 +10417,10 @@
    "reference-processors-processor-interface": 1,
    "reference-processors-cyber-refusal-handler": 1,
    "reference-editor-processor-provider": 0
-  }
+  },
+  "secondRound": [
+   "reference-editor-processor-provider"
+  ]
  },
  {
   "id": "i19134-agent",
@@ -9297,7 +10444,10 @@
    "reference-processors-processor-interface": 1,
    "reference-processors-cyber-refusal-handler": 1,
    "reference-editor-processor-provider": 0
-  }
+  },
+  "secondRound": [
+   "reference-editor-processor-provider"
+  ]
  },
  {
   "id": "i17885-raw",
@@ -9329,7 +10479,12 @@
    "reference-signals-webhook-signal-provider": 0,
    "reference-processors-token-limiter-processor": 0,
    "docs-signals-signal-providers": 0
-  }
+  },
+  "secondRound": [
+   "reference-signals-webhook-signal-provider",
+   "reference-processors-token-limiter-processor",
+   "docs-signals-signal-providers"
+  ]
  },
  {
   "id": "i17885-agent",
@@ -9361,7 +10516,12 @@
    "reference-signals-webhook-signal-provider": 0,
    "reference-processors-token-limiter-processor": 0,
    "docs-signals-signal-providers": 0
-  }
+  },
+  "secondRound": [
+   "reference-signals-webhook-signal-provider",
+   "reference-processors-token-limiter-processor",
+   "docs-signals-signal-providers"
+  ]
  },
  {
   "id": "i17157-raw",
@@ -9396,7 +10556,11 @@
    "reference-workflows-workflow": 1,
    "reference-workflows-workflow-state-reader": 0,
    "docs-workflows-overview": 1
-  }
+  },
+  "secondRound": [
+   "reference-workflows-workflow-state-reader",
+   "docs-workflows-overview"
+  ]
  },
  {
   "id": "i17157-agent",
@@ -9431,7 +10595,11 @@
    "reference-workflows-workflow": 1,
    "reference-workflows-workflow-state-reader": 0,
    "docs-workflows-overview": 1
-  }
+  },
+  "secondRound": [
+   "reference-workflows-workflow-state-reader",
+   "docs-workflows-overview"
+  ]
  },
  {
   "id": "i16536-raw",
@@ -9599,7 +10767,14 @@
    "docs-memory-message-history": 1,
    "reference-processors-message-history-processor": 0,
    "reference-processors-provider-history-compat": 0
-  }
+  },
+  "secondRound": [
+   "reference-acp-acp-agent",
+   "reference-tools-create-tool",
+   "docs-memory-message-history",
+   "reference-processors-message-history-processor",
+   "reference-processors-provider-history-compat"
+  ]
  },
  {
   "id": "i14931-agent",
@@ -9629,7 +10804,14 @@
    "docs-memory-message-history": 1,
    "reference-processors-message-history-processor": 0,
    "reference-processors-provider-history-compat": 0
-  }
+  },
+  "secondRound": [
+   "reference-acp-acp-agent",
+   "reference-tools-create-tool",
+   "docs-memory-message-history",
+   "reference-processors-message-history-processor",
+   "reference-processors-provider-history-compat"
+  ]
  },
  {
   "id": "i14209-raw",
@@ -9706,7 +10888,11 @@
    "reference-agents-channels": 0,
    "reference-file-based-agents-tools": 1,
    "reference-processors-tool-call-filter": 0
-  }
+  },
+  "secondRound": [
+   "reference-file-based-agents-tools",
+   "reference-processors-tool-call-filter"
+  ]
  },
  {
   "id": "i13576-agent",
@@ -9729,7 +10915,11 @@
    "reference-agents-channels": 0,
    "reference-file-based-agents-tools": 1,
    "reference-processors-tool-call-filter": 0
-  }
+  },
+  "secondRound": [
+   "reference-file-based-agents-tools",
+   "reference-processors-tool-call-filter"
+  ]
  },
  {
   "id": "i11315-raw",
@@ -9825,7 +11015,11 @@
    "docs-harness-durable-agents": 0,
    "reference-workflows-dynamic-workflow-definition": 0,
    "reference-workflows-workflow": 1
-  }
+  },
+  "secondRound": [
+   "reference-workflows-dynamic-workflow-definition",
+   "reference-workflows-workflow"
+  ]
  },
  {
   "id": "i11017-agent",
@@ -9855,7 +11049,11 @@
    "docs-harness-durable-agents": 0,
    "reference-workflows-dynamic-workflow-definition": 0,
    "reference-workflows-workflow": 1
-  }
+  },
+  "secondRound": [
+   "reference-workflows-dynamic-workflow-definition",
+   "reference-workflows-workflow"
+  ]
  },
  {
   "id": "i10582-raw",
@@ -9950,7 +11148,12 @@
    "integrations-databases-mongodb": 0,
    "docs-connections-sdk-agents": 0,
    "reference-streaming-workflows-timeTravelStream": 0
-  }
+  },
+  "secondRound": [
+   "integrations-databases-mongodb",
+   "docs-connections-sdk-agents",
+   "reference-streaming-workflows-timeTravelStream"
+  ]
  },
  {
   "id": "i9114-agent",
@@ -9989,7 +11192,12 @@
    "integrations-databases-mongodb": 0,
    "docs-connections-sdk-agents": 0,
    "reference-streaming-workflows-timeTravelStream": 0
-  }
+  },
+  "secondRound": [
+   "integrations-databases-mongodb",
+   "docs-connections-sdk-agents",
+   "reference-streaming-workflows-timeTravelStream"
+  ]
  },
  {
   "id": "i8575-raw",
@@ -10075,7 +11283,13 @@
    "reference-server-routes": 1,
    "reference-streaming-smoothStream": 0,
    "reference-ai-sdk-overview": 1
-  }
+  },
+  "secondRound": [
+   "docs-guides-multi-agent-systems",
+   "reference-server-routes",
+   "reference-streaming-smoothStream",
+   "reference-ai-sdk-overview"
+  ]
  },
  {
   "id": "i8057-agent",
@@ -10109,7 +11323,13 @@
    "reference-server-routes": 1,
    "reference-streaming-smoothStream": 0,
    "reference-ai-sdk-overview": 1
-  }
+  },
+  "secondRound": [
+   "docs-guides-multi-agent-systems",
+   "reference-server-routes",
+   "reference-streaming-smoothStream",
+   "reference-ai-sdk-overview"
+  ]
  },
  {
   "id": "i7581-raw",
@@ -10133,7 +11353,11 @@
    "reference-configuration": 0,
    "integrations-agentic-ui-copilotkit": 0,
    "docs-studio-deployment": 1
-  }
+  },
+  "secondRound": [
+   "integrations-agentic-ui-copilotkit",
+   "docs-studio-deployment"
+  ]
  },
  {
   "id": "i7581-agent",
@@ -10157,7 +11381,11 @@
    "reference-configuration": 0,
    "integrations-agentic-ui-copilotkit": 0,
    "docs-studio-deployment": 1
-  }
+  },
+  "secondRound": [
+   "integrations-agentic-ui-copilotkit",
+   "docs-studio-deployment"
+  ]
  },
  {
   "id": "i7178-raw",
@@ -10186,7 +11414,10 @@
    "reference-workflows-run-methods-timeTravel": 0,
    "reference-configuration": 1,
    "docs-agents-structured-output": 0
-  }
+  },
+  "secondRound": [
+   "docs-agents-structured-output"
+  ]
  },
  {
   "id": "i7178-agent",
@@ -10215,7 +11446,10 @@
    "reference-workflows-run-methods-timeTravel": 0,
    "reference-configuration": 1,
    "docs-agents-structured-output": 0
-  }
+  },
+  "secondRound": [
+   "docs-agents-structured-output"
+  ]
  },
  {
   "id": "i6539-raw",
@@ -10251,7 +11485,11 @@
    "docs-studio-observability": 1,
    "docs-evals-evals-with-memory": 1,
    "reference-rag-overview": 0
-  }
+  },
+  "secondRound": [
+   "docs-evals-evals-with-memory",
+   "reference-rag-overview"
+  ]
  },
  {
   "id": "i6539-agent",
@@ -10287,7 +11525,11 @@
    "docs-studio-observability": 1,
    "docs-evals-evals-with-memory": 1,
    "reference-rag-overview": 0
-  }
+  },
+  "secondRound": [
+   "docs-evals-evals-with-memory",
+   "reference-rag-overview"
+  ]
  },
  {
   "id": "i6198-raw",
@@ -10316,7 +11558,11 @@
    "reference-agents-durable-agent": 0,
    "reference-processors-tool-call-filter": 1,
    "docs-connections-a2a": 0
-  }
+  },
+  "secondRound": [
+   "reference-processors-tool-call-filter",
+   "docs-connections-a2a"
+  ]
  },
  {
   "id": "i6198-agent",
@@ -10345,7 +11591,11 @@
    "reference-agents-durable-agent": 0,
    "reference-processors-tool-call-filter": 1,
    "docs-connections-a2a": 0
-  }
+  },
+  "secondRound": [
+   "reference-processors-tool-call-filter",
+   "docs-connections-a2a"
+  ]
  },
  {
   "id": "i5519-raw",
@@ -10375,7 +11625,10 @@
    "reference-agents-agent": 0,
    "docs-guides-streaming": 0,
    "docs-server-overview": 2
-  }
+  },
+  "secondRound": [
+   "docs-server-overview"
+  ]
  },
  {
   "id": "i5519-agent",
@@ -10405,7 +11658,10 @@
    "reference-agents-agent": 0,
    "docs-guides-streaming": 0,
    "docs-server-overview": 2
-  }
+  },
+  "secondRound": [
+   "docs-server-overview"
+  ]
  },
  {
   "id": "i4985-raw",

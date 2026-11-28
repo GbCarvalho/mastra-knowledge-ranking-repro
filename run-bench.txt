@@ -1,7 +1,7 @@
 486 doc pages, 327 queries
 
 synthetic · keyword (109 queries)                                                      top 3    MRR@10
-  today (LibSQLStore as shipped)                                           87%    0.778
+  today (LibSQLStore as shipped)                                           87%    0.772
   today, mean of 200 tie orders                                            87%    0.766
   proposed order                                                           94%    0.861
   workspace BM25                                                           94%    0.845
@@ -69,6 +69,7 @@ synthetic · paraphrase (109 queries), simpler alternatives                     
   proposed − today (mean tie order), MRR@10: +0.101 [0.060, 0.146]; proposed better on 31, worse on 4, same on 74
   median body of the top 3 (corpus median 5732 chars): today (LibSQLStore as shipped) 34759 · today, mean of 200 tie orders 34289 · proposed order 17712 · workspace BM25 16596 · LibSQL FTS5 bm25 15769 · LibSQL FTS5 bm25 (prefix terms) 15769
 
+one-word queries: 389 distinct words in the keyword queries, 386 match some page; the top 5 differs from today's (pages written in slug order) for 363; median body of the top 3: today 10638, proposed 7758 chars
 486 doc pages, 338 queries
 
 real · user's question (169 queries)                                                   answer in top 5   nDCG@5   ungraded top-5 slots
@@ -93,6 +94,7 @@ real · user's question (169 queries), simpler alternatives                     
   today across the 200 tie orders: answer in top 5 from 36.0 to 41.2
   proposed − today (mean tie order), answer in top 5: +0.278 [0.194, 0.362]; proposed better on 35, worse on 2, same on 77
   proposed − today (mean tie order), nDCG@5: +0.257 [0.219, 0.297]; proposed better on 135, worse on 22, same on 12
+  first-round grades only, answer in top 5: proposed order 76 of 113 (67.3%) · today, mean of 200 tie orders 44.3 of 113 (39.2%)
   median body of the top 3 (corpus median 5732 chars): today (LibSQLStore as shipped) 36868 · today, mean of 200 tie orders 33887 · proposed order 18505 · workspace BM25 15769 · LibSQL FTS5 bm25 13054 · LibSQL FTS5 bm25 (prefix terms) 13054
 
 real · agent query (169 queries)                                                       answer in top 5   nDCG@5   ungraded top-5 slots
@@ -117,4 +119,16 @@ real · agent query (169 queries), simpler alternatives                         
   today across the 200 tie orders: answer in top 5 from 67.5 to 73.7
   proposed − today (mean tie order), answer in top 5: +0.126 [0.048, 0.206]; proposed better on 27, worse on 10, same on 77
   proposed − today (mean tie order), nDCG@5: +0.181 [0.143, 0.220]; proposed better on 130, worse on 29, same on 10
+  first-round grades only, answer in top 5: proposed order 95 of 113 (84.1%) · today, mean of 200 tie orders 80.5 of 113 (71.2%)
   median body of the top 3 (corpus median 5732 chars): today (LibSQLStore as shipped) 21921 · today, mean of 200 tie orders 22883 · proposed order 13054 · workspace BM25 11564 · LibSQL FTS5 bm25 11317 · LibSQL FTS5 bm25 (prefix terms) 11564
+
+example "Valkey support Redis compatible storage backend" (i21336-agent), pages that contain each word: valkey 11, support 270, redis 33, compatible 47, storage 237, backend 62
+  today, pages written in slug order (a tie goes to the later one): 1. docs-storage (10306 chars, grade 1), 5 words, 7 points · 2. reference-agents-durable-agent (43378 chars, grade 0), 5 words, 5 points · 3. docs-signals-running-across-processes (10135 chars, grade 1), 5 words, 5 points · 4. docs-harness-durable-agents (37992 chars, grade 0), 5 words, 5 points · 5. docs-deployment-workers (22242 chars, grade 0), 5 words, 5 points · 6. reference-pubsub-redis-streams (17067 chars, grade 1), 4 words, 6 points · 7. integrations-databases-valkey (2508 chars, grade 2), 4 words, 6 points
+  proposed: 1. integrations-databases-valkey (2508 chars, grade 2), score 22.34, today's rank 7 · 2. reference-pubsub-valkey-streams (5368 chars, grade 2), score 19.40, today's rank 27 · 3. docs-storage (10306 chars, grade 1), score 15.74, today's rank 1 · 4. docs-deployment-workers (22242 chars, grade 0), score 14.63, today's rank 5 · 5. docs-signals-running-across-processes (10135 chars, grade 1), score 14.58, today's rank 3
+  docs-storage                             score 15.74; terms: valkey: body hit, 2 occurrences, 5.12; support: body hit, 8 occurrences, 1.22; redis: body hit, 2 occurrences, 3.66; storage: name hit, 49 occurrences, 5.23; backend: body hit, 8 occurrences, 4.25
+  reference-agents-durable-agent           score 7.25; terms: valkey: body hit, 1 occurrence, 1.38; support: body hit, 9 occurrences, 0.90; redis: body hit, 13 occurrences, 4.64; storage: body hit, 15 occurrences, 1.30; backend: body hit, 1 occurrence, 0.76
+  docs-signals-running-across-processes    score 14.58; terms: valkey: body hit, 2 occurrences, 5.15; support: body hit, 2 occurrences, 0.81; redis: body hit, 13 occurrences, 5.94; storage: body hit, 12 occurrences, 1.58; backend: body hit, 13 occurrences, 4.56
+  docs-harness-durable-agents              score 11.41; terms: valkey: body hit, 4 occurrences, 4.12; support: body hit, 10 occurrences, 0.97; redis: body hit, 17 occurrences, 5.15; storage: body hit, 15 occurrences, 1.34; backend: body hit, 5 occurrences, 2.54
+  docs-deployment-workers                  score 14.63; terms: valkey: body hit, 5 occurrences, 5.75; support: body hit, 4 occurrences, 0.82; redis: body hit, 18 occurrences, 5.70; storage: body hit, 16 occurrences, 1.50; backend: body hit, 17 occurrences, 4.33
+  integrations-databases-valkey            score 22.34; terms: valkey: name hit, 30 occurrences, 26.76; support: body hit, 1 occurrence, 0.87; redis: body hit, 4 occurrences, 5.71; storage: body hit, 9 occurrences, 1.67
+  reference-pubsub-valkey-streams          score 19.40; terms: valkey: name hit, 27 occurrences, 26.62; support: body hit, 2 occurrences, 0.97; redis: body hit, 8 occurrences, 5.92

@@ -2,8 +2,11 @@
 // docs/knowledge/load-your-content shows (one page per doc, name = title, body = markdown). Needs @mastra/core and
 // @mastra/libsql; the pages are the docs of the @mastra/* packages in package.json:
 //   node bench.mjs queries.json [--json out.json]
-// queries.json: [{ id, query, style, page?: "<doc slug>" (synthetic: the page it was written from), grades?: { "<slug>": 0|1|2 } }]
+// queries.json: [{ id, query, style, page?: "<doc slug>" (synthetic: the page it was written from), grades?: { "<slug>": 0|1|2 },
+//   secondRound?: ["<slug>"] (the pages among grades that the second blind round graded) }]
 // Synthetic queries are scored against their page (hit@3, MRR@10); graded queries by "a page graded 2 in the top 5" and nDCG@5.
+// After the tables it prints the other numbers the README and the issue quote: the gain with first-round grades only, the
+// one-word queries, and the Valkey example word by word.
 import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -62,7 +65,8 @@ main[`today, mean of ${TIE_ORDERS} tie orders`] = async (q) => {
   })
 }
 main['proposed order'] = proposed()
-const todayFixed = (q, words) => todayKeys(q, words).sort((a, b) => a.t - b.t || b.m - a.m || b.s - a.s || b.p.i - a.p.i).slice(0, 10).map((x) => x.p.slug)
+const todayRanked = (q, words) => todayKeys(q, words).sort((a, b) => a.t - b.t || b.m - a.m || b.s - a.s || b.p.i - a.p.i)
+const todayFixed = (q, words) => todayRanked(q, words).slice(0, 10).map((x) => x.p.slug)
 ablation['today + punctuation trim'] = async (q) => todayFixed(clean(q), queryWords(clean(q)))
 // simpler alternatives on today's order (with the trim): drop English function words, or drop words most pages contain
 const STOP = new Set('a about an and are as at be been but by can could do does did for from has have how i if in into is it its may me might my no not of on or our should so than that the their them then there these they this to us was we were what when where which who why will with would you your'.split(' '))
@@ -141,10 +145,60 @@ for (const style of [...new Set(queries.map((q) => q.style))]) {
     const label = graded ? (j === 1 ? 'answer in top 5' : 'nDCG@5') : 'MRR@10'
     console.log(`  proposed − today (mean tie order), ${label}: ${d >= 0 ? '+' : ''}${d.toFixed(3)} [${lo.toFixed(3)}, ${hi.toFixed(3)}]; proposed better on ${better}, worse on ${worse}, same on ${pairs.length - better - worse}`)
   }
+  if (graded) { // answer in top 5 for the proposal and today's mean, with the second round's grades dropped: the pages it graded count as ungraded (0)
+    const firstRound = qs.map((q) => ({ ...q, grades: Object.fromEntries(Object.entries(q.grades).filter(([s]) => !q.secondRound?.includes(s))) }))
+    const parts = []
+    for (const name of [mine, base]) {
+      const hits = []
+      for (const q of firstRound) {
+        const res = await main[name](q.query), lists = Array.isArray(res[0]) ? res : [res], ms = lists.map((t) => metrics(q, t)[1])
+        if (ms[0] !== null) hits.push(avg(ms))
+      }
+      const n = hits.reduce((a, b) => a + b, 0)
+      parts.push(`${name} ${+n.toFixed(1)} of ${hits.length} (${((n / hits.length) * 100).toFixed(1)}%)`)
+    }
+    console.log(`  first-round grades only, answer in top 5: ${parts.join(' · ')}`)
+  }
   console.log(`  median body of the top 3 (corpus median ${median(pages.map((p) => p.body.length))} chars): ` + Object.keys(main).map((n) => `${n} ${median(top3[n])}`).join(' · '))
   // today's state: query words used and pages matched, per query
   const matched = qs.map((q) => [queryWords(clean(q.query), { trim: false }).length, todayKeys(clean(q.query)).length])
   const lens = pages.map((p) => p.body.length).sort((a, b) => a - b), at = (f) => lens[Math.floor(f * (lens.length - 1))]
   out[style] = { per, top3, spread, matched, corpus: { pages: pages.length, p25: at(0.25), median: at(0.5), p75: at(0.75) } }
+}
+
+// One-word queries: each distinct word of the keyword queries, searched alone. There are no relevance labels for them, so
+// this only counts how often the order changes and how long the top pages are.
+const oneWords = [...new Set(queries.filter((q) => q.style.includes('keyword')).flatMap((q) => queryWords(clean(q.query))))]
+if (oneWords.length) {
+  const hit = oneWords.filter((w) => todayKeys(w, [w]).length), lt = [], lp = []
+  let diff = 0
+  for (const w of hit) {
+    const a = todayFixed(w, [w]), b = await main['proposed order'](w)
+    if (a.slice(0, 5).join() !== b.slice(0, 5).join()) diff++
+    lt.push(...a.slice(0, 3).map((s) => bodyLen.get(s))); lp.push(...b.slice(0, 3).map((s) => bodyLen.get(s)))
+  }
+  console.log(`\none-word queries: ${oneWords.length} distinct words in the keyword queries, ${hit.length} match some page; the top 5 differs from today's (pages written in slug order) for ${diff}; median body of the top 3: today ${median(lt)}, proposed ${median(lp)} chars`)
+}
+
+// The issue's Example Use Case, word by word: each term is the word's share of the proposed score (the score of that word
+// searched alone); the page's score is the sum of its terms × coverage.
+const EXAMPLE = 'Valkey support Redis compatible storage backend'
+const ex = queries.find((q) => q.query === EXAMPLE)
+if (ex) {
+  const ws = queryWords(EXAMPLE), score = proposedScorer(EXAMPLE, corpus), bySlug = new Map(corpus.map((p) => [p.slug, p]))
+  const row = (s) => `${s} (${bodyLen.get(s)} chars${s in ex.grades ? `, grade ${ex.grades[s]}` : ''})`
+  const today = todayRanked(EXAMPLE), prop = await main['proposed order'](EXAMPLE), rankToday = (s) => today.findIndex((x) => x.p.slug === s) + 1
+  console.log(`\nexample "${EXAMPLE}" (${ex.id}), pages that contain each word: ${ws.map((w) => `${w} ${corpus.filter((p) => p.low.some((f) => f.includes(w))).length}`).join(', ')}`)
+  // today's rows down to the proposal's first page, so the tie it sits in shows
+  console.log(`  today, pages written in slug order (a tie goes to the later one): ${today.slice(0, Math.max(5, rankToday(prop[0]))).map((x, i) => `${i + 1}. ${row(x.p.slug)}, ${x.m} words, ${x.s} points`).join(' · ')}`)
+  console.log(`  proposed: ${prop.slice(0, 5).map((s, i) => `${i + 1}. ${row(s)}, score ${score(bySlug.get(s)).toFixed(2)}, today's rank ${rankToday(s)}`).join(' · ')}`)
+  for (const s of new Set([...today.slice(0, 5).map((x) => x.p.slug), ...prop.slice(0, 5)])) {
+    const p = bySlug.get(s), terms = ws.map((w) => {
+      const t = proposedScorer(w, corpus)(p)
+      const tf = p.low.reduce((n, f) => n + f.split(w).length - 1, 0)
+      return t ? `${w}: ${p.low[0].includes(w) ? 'name' : 'body'} hit, ${tf} occurrence${tf === 1 ? '' : 's'}, ${t.toFixed(2)}` : null
+    })
+    console.log(`  ${s.padEnd(40)} score ${score(p).toFixed(2)}; terms: ${terms.filter(Boolean).join('; ')}`)
+  }
 }
 if (jsonOut) writeFileSync(jsonOut, JSON.stringify(out))
