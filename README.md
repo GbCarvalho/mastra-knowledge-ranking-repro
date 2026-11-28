@@ -29,20 +29,22 @@ The weak point is that a common word counts as much as a rare one. Agent queries
 
 ## Terms
 
-- **BM25:** the standard ranking formula of keyword search engines. Lucene and Elasticsearch use it by default. It scores a page by how rare each query word is (idf), how often it occurs (tf, with diminishing returns) and how long the page is.
-- **idf (inverse document frequency):** high for a word found in few pages, near zero for one found in most. Here `log(1 + (N − df + 0.5) / (df + 0.5))`, with `N` pages, of which `df` contain the word.
-- **tf (term frequency) and saturation:** how many times the word occurs in the page. With `k1 = 1.5`, the 10th occurrence adds far less than the 1st.
-- **Length normalization (`b`):** a hit in a long body counts less than the same hit in a short one. Here it applies to body hits only.
+Standard terms, with a reference for each:
+- **[BM25](https://en.wikipedia.org/wiki/Okapi_BM25):** the standard ranking formula of keyword search. It weighs each query word by its rarity ([idf](https://en.wikipedia.org/wiki/Tf%E2%80%93idf)), its occurrences in the page (tf, saturated by `k1`) and the page's length (normalized by `b`).
+- **[FTS5 and `bm25()`](https://www.sqlite.org/fts5.html):** SQLite's full-text search, available in LibSQL, with its built-in BM25 ranking. It needs an index table kept in sync with writes.
+- **[`tsvector`](https://www.postgresql.org/docs/current/datatype-textsearch.html):** Postgres' full-text search type. Mentioned as an alternative, not run.
+- **[RRF](https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf) (reciprocal rank fusion):** how Knowledge's hybrid search merges the keyword and semantic lists, with k = 60.
+- **Metrics** ([MRR](https://en.wikipedia.org/wiki/Mean_reciprocal_rank), [nDCG](https://en.wikipedia.org/wiki/Discounted_cumulative_gain)), **intervals** ([bootstrap](https://en.wikipedia.org/wiki/Bootstrapping_(statistics))) and **agreement** ([Cohen's κ](https://en.wikipedia.org/wiki/Cohen%27s_kappa)): how this bench uses them is in [How to read the numbers](#how-to-read-the-numbers).
+
+Terms of this proposal and this bench:
 - **Coverage:** not part of BM25. The share of the query's total idf that a page contains, so a page with more of the rare words stays ahead of one that repeats a single word.
 - **Phrase tier:** today's rule, kept as is. A page whose canonical name (the normalized name Knowledge stores) contains the whole query comes first.
 - **Workspace BM25:** Mastra's own BM25 search for Workspace files ([Workspace search](https://mastra.ai/docs/sandbox/search)), a process-local index of whole words. The bench indexes the same 486 pages in it, as a reference for what a standard BM25 reaches.
-- **FTS5 and `bm25()`:** SQLite's full-text search extension, available in LibSQL, and its built-in BM25 ranking. It needs a virtual table kept in sync with writes. The bench runs it as a second reference, also with prefix terms (`refund*` matching "refunds").
-- **`tsvector`:** Postgres' full-text search type. Mentioned as an alternative, not run.
-- **RRF (reciprocal rank fusion):** how Knowledge's hybrid search merges the keyword and semantic lists. Each list gives a page 1 / (k + rank), with k = 60.
+- **FTS5 reference:** the bench also runs FTS5 `bm25()` on the same pages, with and without prefix terms (`refund*` matching "refunds").
 - **Tie order:** the order today gives to pages with the same words matched and points: `updatedAt`, then id. "Today" is averaged over 200 random tie orders.
+- **Answer in the top 5:** among the questions with a page graded 2 (it answers the question), how many have one among the first 5 results.
 - **Contract suite:** the shared page-store tests (`stores/_test-utils/src/domains/knowledge/pages.ts`) that every storage adapter runs.
 - **Ablation:** the proposal built up one part at a time, to show what each part adds.
-- **Metrics** (top 3, MRR@10, answer in the top 5, nDCG@5), **intervals** and **Cohen's κ:** see [How to read the numbers](#how-to-read-the-numbers).
 
 ## Why today's order fails on long queries
 
@@ -139,13 +141,13 @@ The query sets have two kinds of answer key, so there are two kinds of metric.
 
 **Known answer.** For a synthetic query, the answer is the page it was written from. For the real documents, it is the document the question was about.
 - **Top 3 (hit@3):** the share of queries whose answer is among the first 3 results.
-- **MRR@10:** each query scores 1 / the rank of its answer (1st: 1, 2nd: 0.5, 4th: 0.25, not in the top 10: 0), averaged over the queries.
+- **MRR@10** ([mean reciprocal rank](https://en.wikipedia.org/wiki/Mean_reciprocal_rank)): each query scores 1 / the rank of its answer (1st: 1, 2nd: 0.5, 4th: 0.25, not in the top 10: 0), averaged over the queries.
   - It weighs the top of the list most, which is what an agent reads first.
   - 0.86 means the answer is almost always first.
 
 **Graded answers.** For a real question, several pages can answer. A judge graded every page that any engine put in its top 5: 2 answers the question, 1 helps partly, 0 does not.
 - **Answer in the top 5:** among the questions where some page got a 2 (114 of 169), the share where one of those pages is among the first 5 results. An agent reads few results; for it, an answer below them is as good as missing.
-- **nDCG@5:** the quality of the whole top 5.
+- **nDCG@5** ([normalized discounted cumulative gain](https://en.wikipedia.org/wiki/Discounted_cumulative_gain)): the quality of the whole top 5.
   - Each page earns (2^grade − 1) / log2(rank + 1): a 2 at rank 1 earns 3, at rank 3 it earns 1.5.
   - The sum is divided by the best top 5 possible for that question, so 1.0 is the ideal order.
   - Example, for a question with one page graded 2 and two graded 1: grades `[2, 0, 1, 0, 0]` score 0.85; `[0, 0, 2, 1, 0]` score 0.47.
