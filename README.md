@@ -39,7 +39,7 @@ Standard terms, with a reference for each:
 Terms of this proposal and this bench:
 - **Coverage:** not part of BM25. The share of the query's total idf that a page contains, so a page with more of the rare words stays ahead of one that repeats a single word.
 - **Phrase tier:** today's rule, kept as is. A page whose canonical name (the normalized name Knowledge stores) contains the whole query comes first.
-- **Workspace BM25:** Mastra's own BM25 search for Workspace files ([Workspace search](https://mastra.ai/docs/sandbox/search)), a process-local index of whole words. The bench indexes the same 486 pages in it, as a reference for what a standard BM25 reaches.
+- **Workspace BM25:** Mastra's own BM25 search for Workspace files ([Workspace search](https://mastra.ai/docs/sandbox/search)), a process-local index of whole words. The bench indexes the same 486 pages in it, as a reference for what a standard BM25 reaches. The proposal uses its idf formula ([`#computeIDF` in `bm25.ts`](https://github.com/mastra-ai/mastra/blob/39a7550d/packages/core/src/workspace/search/bm25.ts#L527-L530)) and its defaults, k1 1.5 and b 0.75 ([same file](https://github.com/mastra-ai/mastra/blob/39a7550d/packages/core/src/workspace/search/bm25.ts#L283-L284)). Its tokenizer also drops 26 English stopwords (`DEFAULT_STOPWORDS`, same file); the proposal drops none.
 - **FTS5 reference:** the bench also runs FTS5 `bm25()` on the same pages, with and without prefix terms (`refund*` matching "refunds").
 - **Tie order:** the order today gives to pages with the same words matched and points: `updatedAt`, then id. "Today" is averaged over 200 random tie orders.
 - **Answer in the top 5:** among the questions with a page graded 2 (it answers the question), how many have one among the first 5 results.
@@ -107,7 +107,7 @@ From `bench.mjs` (ablation rows) and `contract-search.mjs`. The first row is the
 
 ## Simpler alternatives we measured
 
-On today's order with the trim and pages written in slug order, same queries (from `bench.mjs`). This is one fixed tie order, so the first row differs from the averaged ≈ 81 in the Summary.
+On today's order with the trim and pages written in slug order, same queries (from `bench.mjs`). This is one fixed tie order, so the first row differs from the averaged ≈ 81 in the Summary. The last row drops the same stopwords from the proposal's query words.
 
 | | Agent query: answer in top 5, of 114 | Whole question: answer in top 5, of 114 | Question (synthetic): MRR@10 |
 |---|---|---|---|
@@ -115,8 +115,9 @@ On today's order with the trim and pages written in slug order, same queries (fr
 | Today, English stopwords removed | 81 (71.1%) | 55 (48.2%) | 0.383 |
 | Today, words found in over half the pages dropped | 76 (66.7%) | 50 (43.9%) | 0.263 |
 | Proposed | 95 (83.3%) | 76 (66.7%) | 0.558 |
+| Proposed, English stopwords removed | 95 (83.3%) | 78 (68.4%) | 0.633 |
 
-- **Stopwords** help (4 and 10 more questions), but they need a list per language, and the common words that remain still decide by count.
+- **Stopwords** help today's order (4 and 10 more questions), but they need a list per language, and the common words that remain still decide by count. On the proposal, the same list (66 English function words, in `bench.mjs`) changes nothing on agent queries and adds 2 whole questions, still 5 below Workspace BM25's 83. On synthetic questions it lifts MRR@10 from 0.558 to 0.633, level with Workspace BM25 (0.637); on paraphrases, from 0.175 to 0.192, against 0.293. The ask leaves the list out, since it would need one per language (the real documents are half Portuguese).
 - **Asking the agent for key words** was not measured. The agent queries above are already key words (median 8), and today's order loses on them.
 - **FTS5 or `tsvector`** need an index kept in sync with writes, lose mid-word matching (`tool` no longer finds `createTool`), and differ by adapter. FTS5 `bm25()` is below the proposal on agent queries (90 of 114, against 95) and above it on whole questions (79 against 76).
 - **Workspace BM25** is an in-memory index; adopting it would change matching to whole tokens.
@@ -158,7 +159,7 @@ The query sets have two kinds of answer key, so there are two kinds of metric.
 - **Per question:** both orders run on the same questions, and we count where each one is better. An average cannot hide a few large losses this way.
 - **Paired bootstrap 95% CI:** the questions are resampled with replacement 4,000 times and the difference is recomputed each time; the bracket is the middle 95%. When it excludes zero, the gain does not depend on which questions happened to be in the set.
 - **Small sets, wide intervals:** each "answer in the top 5" figure is out of 114 questions, so one question is 0.9 points, and each top-3 figure is out of 109. The intervals show that a gain is not zero; with sets this size they cannot pin down its exact size.
-- **Ungraded pages** count as 0. Under random tie orders, today's top 5 holds some pages no engine put in its fixed top 5 (7.8% of slots on agent queries); in the earlier re-grade, under 1% of such pages answered the question. In the ablation and alternatives tables, on whole questions, ungraded slots are 6.4% (today + trim), 2.6% (proposed without the trim), 6.6% (stopwords) and 8.9% (common words dropped), and on agent queries 3.2% for common words dropped; elsewhere they are at most 0.2% (the `LibSQLStore as shipped` rows move a little between runs, with their tie order). So those rows are slightly low.
+- **Ungraded pages** count as 0. Under random tie orders, today's top 5 holds some pages no engine put in its fixed top 5 (7.8% of slots on agent queries); in the earlier re-grade, under 1% of such pages answered the question. In the ablation and alternatives tables, on whole questions, ungraded slots are 6.4% (today + trim), 2.6% (proposed without the trim), 6.6% (today, stopwords), 2.5% (proposed, stopwords) and 8.9% (common words dropped), and on agent queries 3.2% for common words dropped; elsewhere they are at most 0.2% (the `LibSQLStore as shipped` rows move a little between runs, with their tie order). So those rows are slightly low.
 
 **Not relevance:**
 - Contract assertions that pass unchanged: what the team decided on purpose.
@@ -188,7 +189,7 @@ The query sets have two kinds of answer key, so there are two kinds of metric.
   - Whole questions: answer in the top 5 +27.8 points [19.4, 36.2], about 32 more (between 22 and 41); nDCG@5 +0.257 [0.219, 0.297], better on 135, worse on 22, equal on 12.
   - Synthetic, MRR@10: keyword +0.096 [0.052, 0.143] (better on 39, worse on 8); question +0.357 [0.288, 0.427] (73 / 7); paraphrase +0.101 [0.060, 0.146] (31 / 4).
 - **Real documents:** MRR@10 0.597 → 0.651, +0.055 [0.026, 0.087]; better on 46 of the 255 queries, worse on 20, the same on 189. English and Portuguese gain about the same (+0.054, +0.057).
-- **Where BM25 is still ahead:** long natural-language input. A tokenized BM25 drops stopwords and matches whole words, while substring matching still lets "a" and "do" reach every page. The proposal closes most of the gap on questions and less of it on paraphrases. On agent queries it is level with BM25.
+- **Where BM25 is still ahead:** long natural-language input. A tokenized BM25 drops stopwords and matches whole words, while substring matching still lets "a" and "do" reach every page. The proposal closes most of the gap on questions and less of it on paraphrases. On agent queries it is level with BM25. Dropping stopwords from the proposal's query words closes the rest of the gap on synthetic questions (MRR@10 0.633 against 0.637), but on whole questions only 2 of the 7 (78 against 83; [Simpler alternatives](#simpler-alternatives-we-measured)).
 - **The synthetic keyword queries are the tuning set**, so their gain is not evidence on its own.
 
 ![Per question: today against the proposal](charts/3-per-question.png)

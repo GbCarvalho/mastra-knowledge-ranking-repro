@@ -39,8 +39,8 @@ function todayKeys(q, words = queryWords(q, { trim: false })) {
     return { p, m, s, t: p.canon.includes(phrase) ? 0 : 1 }
   }).filter((x) => x.m).sort((a, b) => a.t - b.t || b.m - a.m || b.s - a.s)
 }
-const proposed = (opts) => async (q0) => {
-  const q = clean(q0), phrase = phraseOf(q), score = proposedScorer(q, corpus, opts)
+const proposed = (opts, keep) => async (q0) => { // keep: a filter on the query words (the stopwords row); the phrase tier still uses the whole query
+  const q = clean(q0), phrase = phraseOf(q), ws = keep ? queryWords(q).filter(keep) : [], score = proposedScorer(ws.length ? ws.join(' ') : q, corpus, opts)
   return corpus.map((p) => ({ p, s: score(p), t: p.canon.includes(phrase) ? 0 : 1 })).filter((x) => x.s > 0)
     .sort((a, b) => a.t - b.t || b.s - a.s || b.p.i - a.p.i).slice(0, 10).map((x) => x.p.slug)
 }
@@ -68,11 +68,13 @@ main['proposed order'] = proposed()
 const todayRanked = (q, words) => todayKeys(q, words).sort((a, b) => a.t - b.t || b.m - a.m || b.s - a.s || b.p.i - a.p.i)
 const todayFixed = (q, words) => todayRanked(q, words).slice(0, 10).map((x) => x.p.slug)
 ablation['today + punctuation trim'] = async (q) => todayFixed(clean(q), queryWords(clean(q)))
-// simpler alternatives on today's order (with the trim): drop English function words, or drop words most pages contain
+// simpler alternatives on today's order (with the trim): drop English function words, or drop words most pages contain;
+// and the proposal with the same stopwords dropped
 const STOP = new Set('a about an and are as at be been but by can could do does did for from has have how i if in into is it its may me might my no not of on or our should so than that the their them then there these they this to us was we were what when where which who why will with would you your'.split(' '))
 alternatives['today, English stopwords removed'] = async (q0) => { const q = clean(q0), ws = queryWords(q).filter((w) => !STOP.has(w)); return todayFixed(q, ws.length ? ws : queryWords(q)) }
 const dfShare = (w) => corpus.filter((p) => p.low.some((f) => f.includes(w))).length / corpus.length
 alternatives['today, words in over half the pages dropped'] = async (q0) => { const q = clean(q0), ws = queryWords(q).filter((w) => dfShare(w) <= 0.5); return todayFixed(q, ws.length ? ws : queryWords(q)) }
+alternatives['proposed, English stopwords removed'] = proposed(undefined, (w) => !STOP.has(w))
 ablation['rarity × field weight'] = proposed({ occurrences: false, coverage: false })
 ablation['+ occurrences, length norm on every field'] = proposed({ coverage: false, normEveryField: true })
 ablation['+ coverage, length norm on every field'] = proposed({ normEveryField: true })
