@@ -1,20 +1,20 @@
 # Knowledge keyword search: order matches by rarity and occurrences
 
-Reproduction and full write-up for a Mastra Knowledge feature request (the issue link goes here once it is open). No LLM and no API key: the runs need only Node, and the charts Python with matplotlib.
+Reproduction and full write-up for a Mastra Knowledge feature request (the issue link goes here once it is open). No LLM and no API key: everything runs on Node. Python (matplotlib) is only needed to redraw the four charts, which are committed in `charts/`.
 
 ## Summary
 
-`knowledge_search` keyword results are ordered by how many query words a page contains (substring matches), then by field points, then by `updatedAt`. That design has real strengths: it behaves the same on every adapter, needs no index, matches "as part of any word" as documented, and works for code identifiers and languages written without spaces. Nothing below asks to give those up.
+`knowledge_search` keyword results are ordered by how many query words a page contains (substring matches: `tool` matches `createTool`), then by field points, then by `updatedAt`, newest first. That design has real strengths: it behaves the same on every adapter, needs no index, matches "as part of any word" as documented, and works for code identifiers and languages written without spaces. Nothing below asks to give those up.
 
-The weak point is that a common word counts as much as a rare one. Agent queries of 5 to 10 words, and whole questions, match most pages through words like "agent", "how" or "a", and a page that contains more of those words ranks higher. Those are the longest pages: for 21-word questions, the median page in today's top 3 has 35k characters, against 5.7k for the corpus.
+The weak point is that a common word counts as much as a rare one. Agent queries of 5 to 10 words, and whole questions, match most pages through words like "agent", "how" or "a", and a page that contains more of those words ranks higher. Those pages are the longest ones: for whole questions (median 21 words), the median body in today's top 3 has 36.9k characters (`LibSQLStore` as shipped), against 5.7k for the corpus.
 
-**The ask:** order the matching pages with the ingredients of BM25, computed over today's substring matches: rarity (idf), saturated occurrences, and the share of the query a page covers. Keep today's field weights and phrase tier. Also trim sentence punctuation off the query words ("configure?" → "configure"), which changes matching slightly. It takes one SQL statement per adapter and no index.
+**The ask:** order the matching pages with the ingredients of BM25, computed over today's substring matches: rarity (idf), saturated occurrences, and coverage (the share of the query's rarity a page contains). Keep today's field weights and phrase tier. Also trim sentence punctuation off the query words ("configure?" → "configure"), which changes matching slightly. It takes one SQL statement per adapter and no index.
 
 | | Today | Proposed | Workspace BM25 (reference) |
 |---|---|---|---|
 | Agent query, Mastra docs: answer in the top 5 | ≈ 81 of 114 (70.8%) | 95 of 114 (83.3%) | 94 of 114 (82.5%) |
 | Whole question as the query, Mastra docs: answer in the top 5 | ≈ 44 of 114 (38.9%) | 76 of 114 (66.7%) | 83 of 114 (72.8%) |
-| Real documents (not public), 4,373 sections, queries a real agent sent: MRR@10 | 0.597 | 0.651 | 0.650 |
+| Real documents (cannot be shared), 4,373 sections, queries a real agent sent: MRR@10 | 0.597 | 0.651 | 0.650 |
 
 - **114 questions:** of the 169 questions restated from issues, 114 have a page in the docs that fully answers them. "Answer in the top 5" counts how many of those 114 have such a page among the first 5 results. The set is small, so the 95% intervals below are wide: on agent queries the gain is about 14 questions, somewhere between 5 and 23.
 - **Today is averaged over 200 random tie orders,** so its counts are averages (≈). Pages written in the same millisecond tie and are ordered by id, so today's result depends on write order. On agent queries it ranges from 77 to 84 of the 114 questions (67.5% to 73.7%); the proposal, at 95, is above every one of those orders.
@@ -23,8 +23,37 @@ The weak point is that a common word counts as much as a rare one. Agent queries
 - **The strongest case:** on agent-style queries the proposal is level with Workspace BM25. It needs no index, no tokenizer and no stopword list per language, and it keeps substring matching for code identifiers.
 - **Your tests:** 19 of the 20 search assertions in the shared page-store contract suite pass. No other test among the 170 Knowledge test files changes. But the documented order ("more of the query's words ranks higher", "then most recently updated") is replaced, so two doc passages and one test title need rewriting (listed below).
 - **Cost:** on LibSQL with 486 pages, a query takes 111 ms (median) against 47 ms for today's order, both reading lowercase copies of name, description and body stored at write time. Today's adapter lowercases at query time and takes 86 ms. Storing lowercase copies is also one way to fix the non-ASCII case bug, [mastra-ai/mastra#31774](https://github.com/mastra-ai/mastra/issues/31774).
+- **Reading the numbers:** terms such as BM25, idf and Workspace BM25 are explained in [Terms](#terms), and the metrics, sets and intervals in [How to read the numbers](#how-to-read-the-numbers).
 
 ![Where today stands, and where the proposal lands](charts/1-today-and-proposed.png)
+
+## Terms
+
+- **BM25:** the standard ranking formula of keyword search engines. Lucene and Elasticsearch use it by default. It scores a page by how rare each query word is (idf), how often it occurs (tf, with diminishing returns) and how long the page is.
+- **idf (inverse document frequency):** high for a word found in few pages, near zero for one found in most. Here `log(1 + (N − df + 0.5) / (df + 0.5))`, with `N` pages, of which `df` contain the word.
+- **tf (term frequency) and saturation:** how many times the word occurs in the page. With `k1 = 1.5`, the 10th occurrence adds far less than the 1st.
+- **Length normalization (`b`):** a hit in a long body counts less than the same hit in a short one. Here it applies to body hits only.
+- **Coverage:** not part of BM25. The share of the query's total idf that a page contains, so a page with more of the rare words stays ahead of one that repeats a single word.
+- **Phrase tier:** today's rule, kept as is. A page whose canonical name (the normalized name Knowledge stores) contains the whole query comes first.
+- **Workspace BM25:** Mastra's own BM25 search for Workspace files ([Workspace search](https://mastra.ai/docs/sandbox/search)), a process-local index of whole words. The bench indexes the same 486 pages in it, as a reference for what a standard BM25 reaches.
+- **FTS5 and `bm25()`:** SQLite's full-text search extension, available in LibSQL, and its built-in BM25 ranking. It needs a virtual table kept in sync with writes. The bench runs it as a second reference, also with prefix terms (`refund*` matching "refunds").
+- **`tsvector`:** Postgres' full-text search type. Mentioned as an alternative, not run.
+- **RRF (reciprocal rank fusion):** how Knowledge's hybrid search merges the keyword and semantic lists. Each list gives a page 1 / (k + rank), with k = 60.
+- **Tie order:** the order today gives to pages with the same words matched and points: `updatedAt`, then id. "Today" is averaged over 200 random tie orders.
+- **Contract suite:** the shared page-store tests (`stores/_test-utils/src/domains/knowledge/pages.ts`) that every storage adapter runs.
+- **Ablation:** the proposal built up one part at a time, to show what each part adds.
+- **Metrics** (top 3, MRR@10, answer in the top 5, nDCG@5), **intervals** and **Cohen's κ:** see [How to read the numbers](#how-to-read-the-numbers).
+
+## Why today's order fails on long queries
+
+![Pages matched today, by query length](charts/2-pages-matched-today.png)
+
+![Length of the pages in the top 3](charts/4-top3-page-length.png)
+
+- **Every page matches a question.** Common short words are substrings of almost any text. In 107 of the 109 synthetic questions and in all 169 restated questions, every one of the 486 pages matches at least one word.
+- **So the longest pages win.** A long page contains more of the query's words. `reference-configuration` is in today's top 3 for 34 of the 109 synthetic questions, against 4 with the proposal (2 with Workspace BM25).
+- **Nothing tells the agent why.** When results fill the limit, `knowledge_search` adds "narrow the query, raise the limit … or browse with knowledge_list". Nothing says that common words are the cause, and with every page matching, that hint appears on every long query. The proposal keeps today's matching, so it leaves this hint as it is.
+- **Hybrid search inherits part of it.** With `vector` + `embedder`, keyword and semantic hits are merged by rank with equal weight (RRF, k = 60), so the keyword list can fill up to half of the merged results. Hybrid search was not measured.
 
 ## The proposed order
 
@@ -35,14 +64,16 @@ for each query word w the page contains:
   f    = 3 if w is in the name, 2 if in the description, 1 if only in the body        (today's points)
   idf  = log(1 + (N − df + 0.5) / (df + 0.5))      df: pages that contain w, by the same substring rule
   tf   = occurrences of w in name + description + body
-  norm = 1 − b + b · bodyLength / meanBodyLength  if f = 1,  else 1                      (k1 = 1.5, b = 0.75)
-  term(w) = idf · f · tf · (k1 + 1) / (tf + k1 · norm)
+  norm = 1 − b + b · bodyLength / meanBodyLength  if f = 1,  else 1
+  term(w) = idf · f · tf · (k1 + 1) / (tf + k1 · norm)     k1 = 1.5, b = 0.75 (Workspace BM25's defaults)
 
-score = Σ term(w) × (Σ idf of the words the page contains) / (Σ idf of all query words)
+coverage = (Σ idf of the words the page contains) / (Σ idf of all query words)
+score    = Σ term(w) × coverage
 order: phrase in canonical name first (as today), then score, then updatedAt, then id
 ```
 
-- **Statistics:** `N`, `df` and the mean body length are counted over the pages the run can read, never the whole table, so one tenant's content does not change another's ranking.
+- **In words:** a word found in few pages counts more. Repeats count, with diminishing returns. A body hit counts less in a long body. A page that covers more of the query's rare words stays ahead.
+- **Statistics:** `N`, `df` and the mean body length are counted over the pages the caller can read (the search's own scope filter), never the whole table, so one tenant's content does not change another's ranking.
 - **Query words:** today's split (whitespace, lowercase, distinct, first 16), with punctuation trimmed: opening brackets and quotes off the start, closing ones and `? ! . , ; :` off the end.
   - `configure?` → `configure`, `(createTool),` → `createtool`, `e.g.` → `e.g`.
   - `.env`, `50%` and `a_b` stay as they are.
@@ -51,15 +82,15 @@ order: phrase in canonical name first (as today), then score, then updatedAt, th
 - **The phrase tier** still compares the untrimmed query, as today.
 - **Notes** keep their place after pages.
 
-`proposed-order.mjs` is the reference implementation (about 50 lines). `sql.mjs` has the same order as one LibSQL statement and checks that both return the same top 10.
+`proposed-order.mjs` is the reference implementation (under 60 lines). `sql.mjs` has the same order as one LibSQL statement and checks that both return the same top 10.
 
 ### Why each part is there
 
-From `bench.mjs` (ablation rows) and `contract-search.mjs`:
+From `bench.mjs` (ablation rows) and `contract-search.mjs`. The first row is the store as shipped, whose ties follow the ids it generates, so it can move slightly between runs; the other rows break ties by slug order.
 
 | | Agent query: answer in top 5, of 114 | Whole question: answer in top 5, of 114 | Question (synthetic): MRR@10 | Contract assertions |
 |---|---|---|---|---|
-| Today (fixed tie order) | 76 (66.7%) | 44 (38.6%) | 0.204 | 20 / 20 |
+| Today (`LibSQLStore` as shipped) | 76 (66.7%) | 44 (38.6%) | 0.204 | 20 / 20 |
 | Today + punctuation trim | 77 (67.5%) | 45 (39.5%) | 0.221 | — |
 | Rarity × field weight (with the trim) | 93 (81.6%) | 72 (63.2%) | 0.483 | 17 / 20 |
 | + saturated occurrences, length norm on every field | 91 (79.8%) | 80 (70.2%) | 0.625 | 17 / 20 |
@@ -67,42 +98,39 @@ From `bench.mjs` (ablation rows) and `contract-search.mjs`:
 | + length norm only for body hits (proposed) | 95 (83.3%) | 76 (66.7%) | 0.558 | 19 / 20 |
 | Proposed without the trim | 95 (83.3%) | 71 (62.3%) | 0.520 | 19 / 20 |
 
-Ungraded top-5 slots count as 0; they are 6.4% for "today + punctuation trim" and 2.6% for "proposed without the trim" on whole questions, and under 0.2% elsewhere.
-
 - **The trim alone** does almost nothing for today's order. It matters once rare words count, on inputs that end in "?".
 - **Rarity alone** breaks `ranks the page that has every query word above newer pages that match one word in their name`: the page with all three words goes last, because each one-word page earns idf × 3 from its name.
-- **Occurrences without coverage** are best on whole questions, but below today on the real documents (MRR 0.591 against 0.596, our replica), where long pages repeat one query word many times. Coverage keeps a page with more of the query's rare words ahead.
+- **Occurrences without coverage** are best on whole questions, but below today on the real documents (MRR 0.591 against 0.596 for today's order in the same run of our replica), where long pages repeat one query word many times. Coverage keeps a page with more of the query's rare words ahead.
 - **Length normalization only for body hits:** names and descriptions are short fields. Normalizing them by the body's length gave a page with an empty body 1.8× the weight of a page with an average body, for the same name hit. That broke `refund approval` (an empty-bodied "Refund window" passed "Billing", whose body has both words) and the order of the one-word pages in the podcast test.
 
 ## Simpler alternatives we measured
 
-On today's order, with the trim, same queries (from `bench.mjs`):
+On today's order with the trim and pages written in slug order, same queries (from `bench.mjs`). This is one fixed tie order, so the first row differs from the averaged ≈ 81 in the Summary.
 
 | | Agent query: answer in top 5, of 114 | Whole question: answer in top 5, of 114 | Question (synthetic): MRR@10 |
 |---|---|---|---|
+| Today + punctuation trim | 77 (67.5%) | 45 (39.5%) | 0.221 |
 | Today, English stopwords removed | 81 (71.1%) | 55 (48.2%) | 0.383 |
 | Today, words found in over half the pages dropped | 76 (66.7%) | 50 (43.9%) | 0.263 |
 | Proposed | 95 (83.3%) | 76 (66.7%) | 0.558 |
 
-Ungraded top-5 slots count as 0: on whole questions they are 6.6% (stopwords) and 8.9% (common words dropped), so those two rows are slightly low there.
-
-- **Stopwords** need a list per language and still let the remaining common words decide by count.
+- **Stopwords** help (4 and 10 more questions), but they need a list per language, and the common words that remain still decide by count.
 - **Asking the agent for key words** was not measured. The agent queries above are already key words (median 8), and today's order loses on them.
-- **FTS5 or `tsvector`** need an index kept in sync with writes, lose mid-word matching (`tool` no longer finds `createTool`), and differ by adapter. FTS5 `bm25()` scored below the proposal on agent queries.
+- **FTS5 or `tsvector`** need an index kept in sync with writes, lose mid-word matching (`tool` no longer finds `createTool`), and differ by adapter. FTS5 `bm25()` is below the proposal on agent queries (90 of 114, against 95) and above it on whole questions (79 against 76).
 - **Workspace BM25** is an in-memory index; adopting it would change matching to whole tokens.
 
 ## How it was tested
 
 Everything below runs from this repository (see *Run it*). The engines need `@mastra/core` and `@mastra/libsql`; the corpus is the docs shipped with eight `@mastra/*` packages, all pinned in `package.json`.
 
-- **Corpus:** the 486 docs that the `@mastra/*` packages in `package.json` install (`dist/docs/references`, deduplicated by file name), one page per doc, with name = title and body = markdown, as *Load your content* shows. Measured on `@mastra/core` 1.85.0 and `@mastra/libsql` 1.31.1; the contract tests come from upstream main at 39a7550d, where they also pass 20/20 on 1.85.0.
+- **Corpus:** the 486 docs that the `@mastra/*` packages in `package.json` install (`dist/docs/references`, deduplicated by file name), one page per doc, with name = title and body = markdown, as [Load your content](https://mastra.ai/docs/knowledge/load-your-content) shows. Measured on `@mastra/core` 1.85.0 and `@mastra/libsql` 1.31.1; the contract tests come from upstream main at 39a7550d, where they also pass 20/20 on 1.85.0.
 - **Knowledge as shipped:** `LibSQLStore`, through the same `searchPages()` call (and quote handling) that `knowledge_search` makes. Search by meaning is off.
 - **Synthetic queries:** for 109 sampled pages, an agent read the page, picked one fact, and wrote three inputs for it: a keyword query (median 5 words), a developer question (median 21) and a paraphrase without the page's API names (median 26). Each is scored against its own page. In 41 of 43 judged items the source page was confirmed as an answer.
 - **Real questions:** an agent read 304 issues from this repository and kept 175 it judged answerable from the docs. For each it wrote a one- or two-sentence restatement of the question (median 21 words) and the query it would pass to `knowledge_search` (median 8 words). Both are LLM-written from the issue; no live agent run was recorded. Six near-duplicate issues are left out (169 questions, 114 with an answer page).
-- **Grading:** the top 5 of every engine were pooled per question, shuffled so the judge could not tell which engine returned what, and graded 0/1/2 by Claude Sonnet. The judge reads the title, up to 25 headings and the first 900 characters, and opens the file when unsure.
-  - **Second judge:** Claude Opus re-graded 614 pairs (Cohen's κ 0.76). On its subset it was kinder to today's order (today 71% against 56% under the first judge; BM25 88% under both). The sign did not change.
-  - **Second round:** the pages the proposal brought into its top 5 were graded blind in a second round (350 pairs). The gain does not depend on it: with first-round grades only, the proposal has an answer in the top 5 for 84.1% of agent queries and 67.3% of whole questions.
-- **Real documents (where this started):** 4,373 sections of publicly available guides and standards (RFCs, NIST, Brazilian federal audit and comptroller guides), one page per section, English and Portuguese. Its 255 queries are those an agent sent to `knowledge_search` while answering exam questions, scored against the document the question was about (any section of it counts). Not all of them are in the public domain, so the corpus is not in this repository, and the Mastra docs stand in for it. Its numbers come from our Python replica of each order, which returned the same top 10 as `proposed-order.mjs` on all 677 Mastra docs queries.
+- **Grading:** the top 5 of every engine were pooled per question, shuffled so the judge could not tell which engine returned what, and graded 0/1/2 by Claude Sonnet. The judge reads the title, up to 25 headings and the first 900 characters, and opens the file when unsure. A judge that reads the start of a page can under-grade long pages, which today's order favors; the synthetic queries and the real documents have known answers, involve no judge, and point the same way.
+  - **Second judge:** in an earlier round that compared today's order with Workspace BM25, Claude Opus re-graded 614 pairs (25 agent questions and 4 synthetic items): Cohen's κ 0.76 (1 is full agreement, 0 is chance). On those 25 questions, about 16 of which have an answer page, Opus was kinder to today (answer in the top 5 for 71%, against 56% under Sonnet; BM25 88% under both). The proposal was not part of that round.
+  - **Second round:** the pages the proposal brought into its top 5 were graded blind in a second round (350 pairs). The gain does not depend on it: with first-round grades only, the proposal has an answer in the top 5 for 95 of 113 agent queries (84.1%) and 76 of 113 whole questions (67.3%). One question has an answer page only thanks to the second round.
+- **Real documents (where this started):** 4,373 sections of publicly available guides and standards (RFCs, NIST, Brazilian federal audit and comptroller guides), one page per section, English and Portuguese. Its 255 queries are those an agent sent to `knowledge_search` while answering exam questions, scored against the document the question was about (any section of it counts). Not all of them are in the public domain, so the corpus is not in this repository, and the Mastra docs stand in for it. Its numbers come from our Python replica of each order, which returned the same top 10 as `proposed-order.mjs` on all 677 Mastra docs queries (the 665 plus the 12 near-duplicates).
 - **Tuning:** variants and constants were compared on the synthetic queries. Four finalists then went to the real questions and the real documents, and the proposal is the one that was most consistent there. The last two adjustments (body-only length normalization, the trim's exact characters) were made to keep the contract assertions, then checked not to lose on those sets. So the real-question numbers are not a fully blind test; they lean slightly toward the proposal.
 
 ## How to read the numbers
@@ -127,7 +155,7 @@ The query sets have two kinds of answer key, so there are two kinds of metric.
 - **Per question:** both orders run on the same questions, and we count where each one is better. An average cannot hide a few large losses this way.
 - **Paired bootstrap 95% CI:** the questions are resampled with replacement 4,000 times and the difference is recomputed each time; the bracket is the middle 95%. When it excludes zero, the gain does not depend on which questions happened to be in the set.
 - **Small sets, wide intervals:** each "answer in the top 5" figure is out of 114 questions, so one question is 0.9 points, and each top-3 figure is out of 109. The intervals show that a gain is not zero; with sets this size they cannot pin down its exact size.
-- **Ungraded pages** count as 0. Under random tie orders, today's top 5 holds some pages no engine put in its fixed top 5 (7.8% of slots on agent queries); in the earlier re-grade, under 1% of such pages answered the question.
+- **Ungraded pages** count as 0. Under random tie orders, today's top 5 holds some pages no engine put in its fixed top 5 (7.8% of slots on agent queries); in the earlier re-grade, under 1% of such pages answered the question. In the ablation and alternatives tables, on whole questions, ungraded slots are 6.4% (today + trim), 2.6% (proposed without the trim), 6.6% (stopwords) and 8.9% (common words dropped), and on agent queries 3.2% for common words dropped; elsewhere they are under 0.2%. So those rows are slightly low.
 
 **Not relevance:**
 - Contract assertions that pass unchanged: what the team decided on purpose.
@@ -198,7 +226,7 @@ The query sets have two kinds of answer key, so there are two kinds of metric.
 
 - **Per query, not on average:** on agent queries, the proposal's nDCG@5 is lower than today's on 29 of the 169 questions (higher on 130). The losses spread over plain-word queries and queries with code identifiers. Against today's fixed tie order, of the 10 largest losses, 7 are questions where neither order has an answer in the top 5 (6 have no answer page at all); in 2, the proposal drops an answer that today shows.
 - **Recency matters less.** Today `updatedAt` decides among the many pages that tie on words matched and points: on the synthetic set, the first relevant page shares its sort key with other pages in 227 of 327 queries. With a continuous score, exact ties are rare, so a newer page beats an older one only when their scores are equal. If recency should keep a role, it can enter as a small decay in the score; we did not measure that.
-- **One-word queries change, unmeasured.** Over the 379 distinct words of the keyword queries, the top 5 differs from today for 353. Today's one-word order is field, then recency. The proposal's is field, then occurrences (a name hit with many body occurrences scores up to 2.5× one with a single occurrence), with shorter pages first for body hits (median top-3 body 10.6k → 7.5k). We have no relevance labels for one-word queries.
+- **One-word queries change, unmeasured.** Over the 386 distinct words of the keyword queries that match some page, the top 5 differs from today (pages written in slug order) for 363. Today's one-word order is field, then recency. The proposal's is field, then occurrences (a name hit with many body occurrences scores up to 2.5× one with a single occurrence), with shorter pages first for body hits (median top-3 body 10.6k → 7.8k). We have no relevance labels for one-word queries.
 - **Snippets:** upstream main (not 1.85.0, which we measured) attaches a body snippet centred on the densest window of query words. It should use the same trimmed words, or a page found through "configure" for "configure?" would show no highlighted match.
 
 ## Cost and implementation
@@ -211,7 +239,7 @@ The query sets have two kinds of answer key, so there are two kinds of metric.
 | Today, with stored lowercase columns | 47 ms | 65 ms |
 | Proposed, with stored lowercase columns | 111 ms | 123 ms |
 
-- **Same lists:** the statement returns the same top 10 as `proposed-order.mjs` on 665 of 665 queries. On the real documents, whose pages all have descriptions, it matched on 255 of 255 queries.
+- **Same lists:** the statement returns the same top 10 as `proposed-order.mjs` on all 665 queries (near-duplicates skipped). On the real documents, whose pages all have descriptions, it matched on 255 of 255 queries.
 - **On the real documents (4,373 pages, 11.4 M characters):** today 254 ms median (p90 359), today with stored lowercase 166 ms (242), proposed 235 ms (332).
 - **How it runs:** the statement reads the matching pages once. `df` comes from them (a page that contains a word matches), `N` and the mean body length from a count and an average, and occurrences from `length(x) − length(replace(x, w, ''))` on the matching pages only. In the adapter, the count and the average take the same scope filter as the search; `sql.mjs` leaves scopes out on both sides.
 - **The stored lowercase columns** roughly double the stored text. They are one way to fix the non-ASCII case bug. The proposed order without them was not timed.
@@ -222,17 +250,6 @@ The query sets have two kinds of answer key, so there are two kinds of metric.
   - SQLite's `ln()` needs math functions, which libsql has.
 - **One scorer for every adapter:** a per-adapter formula can drift, as today's case handling already does. Another option is for each store to return, per matching page, which field holds each word and how many times. One shared function would then compute the order.
 
-## Why today's order fails on long queries
-
-![Pages matched today, by query length](charts/2-pages-matched-today.png)
-
-![Length of the pages in the top 3](charts/4-top3-page-length.png)
-
-- **Every page matches a question.** Common short words are substrings of almost any text. In 107 of the 109 synthetic questions and in all 175 restated questions, every one of the 486 pages matches at least one word.
-- **So the longest pages win.** A long page contains more of the query's words. `reference-configuration` is in today's top 3 for 34 of the 109 synthetic questions, against 4 with the proposal (2 with Workspace BM25).
-- **Nothing tells the agent why.** When results fill the limit, `knowledge_search` adds "narrow the query, raise the limit … or browse with knowledge_list". Nothing says that common words are the cause, and with every page matching, that hint appears on every long query.
-- **Hybrid search inherits part of it.** With `vector` + `embedder`, keyword and semantic hits are merged by rank with equal weight (RRF, k = 60), so the keyword list can fill up to half of the merged results. Hybrid search was not measured.
-
 ## Not covered
 
 - Search by meaning and the hybrid merge.
@@ -242,6 +259,7 @@ The query sets have two kinds of answer key, so there are two kinds of metric.
 - Postgres, MySQL and MongoDB (no run).
 - Chinese and Japanese text.
 - Relevance of one-word queries.
+- Corpora larger than 4,373 pages.
 
 ## Run it
 
@@ -250,7 +268,7 @@ npm install
 npm run bench      # relevance: both query files; writes bench-*.json for the charts
 npm run contract   # the contract search tests under each order, then the three other order-sensitive tests
 npm run sql        # the order as one LibSQL statement, checked against proposed-order.mjs and timed
-npm run charts     # the four charts, from bench-*.json (Python 3 with matplotlib)
+npm run charts     # optional: redraws the four committed charts from bench-*.json (Python 3 with matplotlib)
 ```
 
 `run-bench.txt`, `run-contract.txt` and `run-sql.txt` are the outputs quoted above. `npm run contract` reads the support-agent template's dataset from GitHub at `39a7550d`; the rest needs no network after install. Timings will differ by machine. The `today (LibSQLStore as shipped)` row can move slightly from run to run, because its ties follow the ids the store generates; the mean over 200 tie orders and every other row come out the same.
